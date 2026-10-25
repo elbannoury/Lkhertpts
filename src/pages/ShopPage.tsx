@@ -1,18 +1,28 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import Shell from '@/components/Shell';
 import ProductCard from '@/components/ProductCard';
 import SEO from '@/components/SEO';
 import { useI18n } from '@/contexts/I18nContext';
+import { resolveSecretRoute } from '@/lib/secretSearch';
 
 const ShopPage: React.FC = () => {
   const { lang } = useI18n();
+  const navigate = useNavigate();
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState('');
   const [type, setType] = useState('all');
   const [sort, setSort] = useState('random');
+
+  // Hidden shortcut: certain exact words typed in the search box open a private page.
+  const onSearchChange = (value: string) => {
+    const secret = resolveSecretRoute(value);
+    if (secret) { setQ(''); navigate(secret); return; }
+    setQ(value);
+  };
 
   // Fisher–Yates — shuffles once per page load so the grid feels different
   // each visit instead of always leading with whatever was added last.
@@ -89,12 +99,12 @@ const ShopPage: React.FC = () => {
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between py-6 border-b border-[#eee] dark:border-[#1c1c1c]">
           <div className="relative flex-1 max-w-md">
-            <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9b9b9b]" />
+            <Search size={17} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#9b9b9b]" />
             <input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => onSearchChange(e.target.value)}
               placeholder={lang === 'en' ? 'Search artwork…' : 'ابحث عن لوحة…'}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-[#141414] dark:text-[#F4F1E9] outline-none focus:border-[#FF6A00] text-sm"
+              className="w-full ps-10 pe-4 py-2.5 rounded-full border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-[#141414] dark:text-[#F4F1E9] outline-none focus:border-[#FF6A00] text-sm"
             />
           </div>
           <div className="flex flex-wrap gap-2 items-center">
