@@ -97,10 +97,10 @@ const CustomPoster: React.FC = () => {
   };
 
   const inputCls =
-    'w-full bg-white/5 border border-[#E5B53C]/25 rounded-xl px-4 py-3 text-[#F4F1E9] placeholder:text-white/40 outline-none focus:border-[#1FBF6B] focus:ring-2 focus:ring-[#1FBF6B]/30 transition';
+    'w-full bg-white/5 border border-[#E5B53C]/25 rounded-xl px-4 py-3 text-[#F4F1E9] placeholder:text-white/40 outline-none focus:border-[#D4A017] focus:ring-2 focus:ring-[#D4A017]/30 transition';
 
   return (
-    <div className="min-h-screen bg-[#0A0E0C] text-[#F4F1E9]" dir="rtl">
+    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#0B0B0B]" dir="rtl">
       <SEO
         title="تصميم لوحة مخصصة"
         description="اطلب لوحة فنية مخصصة من بيتسيكي — صمّم لوحتك الخاصة بخامات فاخرة وتوصيل لكل مدن المغرب."
@@ -108,10 +108,10 @@ const CustomPoster: React.FC = () => {
       />
       <Header />
       {/* hero */}
-      <section className="relative mesh-bg py-24 px-6 overflow-hidden">
+      <section className="relative mesh-bg text-[#F4F1E9] py-24 px-6 overflow-hidden">
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <span className="deer-bob text-5xl">🦌</span>
-          <p className="mt-4 text-xs tracking-[0.35em] uppercase text-[#1FBF6B]">PITSIKY · CUSTOM STUDIO</p>
+          <p className="mt-4 text-xs tracking-[0.35em] uppercase text-[#D4A017]">PITSIKY · CUSTOM STUDIO</p>
           <h1 className="font-serif text-4xl md:text-6xl mt-3 pk-grad-text">باغي تصميم مخصص؟</h1>
           <p className="text-white/75 max-w-xl mx-auto mt-5 text-lg">
             عبّر على الفكرة لي فراسك، وحنا نحوّلوها ليك لوحة فنية فاخرة بخامات عالية الجودة. شاركنا التفاصيل و رينا الإلهام ديالك 👇
@@ -121,7 +121,7 @@ const CustomPoster: React.FC = () => {
 
       <section className="max-w-3xl mx-auto px-6 py-16">
         {done ? (
-          <div className="glass-dark rounded-2xl p-10 text-center">
+          <div className="glass-dark !bg-[#141414] text-[#F4F1E9] rounded-2xl p-10 text-center">
             <span className="text-5xl deer-bob inline-block">🎉</span>
             <h2 className="font-serif text-3xl mt-4 pk-grad-text">توصّلنا بفكرتك!</h2>
             <p className="text-white/75 mt-4">غادي نتواصلو معاك قريباً باش نكمّلو التفاصيل. تقدر تسرّع الأمور عبر الواتساب.</p>
@@ -133,46 +133,46 @@ const CustomPoster: React.FC = () => {
             </div>
           </div>
         ) : (
-          <form onSubmit={submit} className="glass-dark rounded-2xl p-7 md:p-10 space-y-5">
+          <form onSubmit={submit} className="glass-dark !bg-[#141414] text-[#F4F1E9] rounded-2xl p-7 md:p-10 space-y-5">
             <div className="grid md:grid-cols-2 gap-5">
               <div>
-                <label className="text-xs text-[#1FBF6B] mb-2 block">الاسم</label>
+                <label className="text-xs text-[#D4A017] mb-2 block">الاسم</label>
                 <input className={inputCls} placeholder="اسمك الكريم" value={form.name} onChange={(e) => set('name', e.target.value)} />
               </div>
               <div>
-                <label className="text-xs text-[#1FBF6B] mb-2 block">البريد الإلكتروني *</label>
+                <label className="text-xs text-[#D4A017] mb-2 block">البريد الإلكتروني *</label>
                 <input type="email" required className={inputCls} placeholder="example@mail.com" value={form.email} onChange={(e) => set('email', e.target.value)} />
               </div>
             </div>
 
             <div className="grid md:grid-cols-2 gap-5">
               <div>
-                <label className="text-xs text-[#1FBF6B] mb-2 block">رقم الهاتف (اختياري)</label>
+                <label className="text-xs text-[#D4A017] mb-2 block">رقم الهاتف (اختياري)</label>
                 <input type="tel" className={inputCls} placeholder="06xxxxxxxx" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
               </div>
               <div>
-                <label className="text-xs text-[#1FBF6B] mb-2 block">الميزانية التقريبية (اختياري)</label>
+                <label className="text-xs text-[#D4A017] mb-2 block">الميزانية التقريبية (اختياري)</label>
                 <input className={inputCls} placeholder="مثال: 400 درهم" value={form.budget} onChange={(e) => set('budget', e.target.value)} />
               </div>
             </div>
 
             <div className="grid md:grid-cols-2 gap-5">
               <div>
-                <label className="text-xs text-[#1FBF6B] mb-2 block">نوع التصميم</label>
+                <label className="text-xs text-[#D4A017] mb-2 block">نوع التصميم</label>
                 <select className={inputCls} value={form.poster_type} onChange={(e) => set('poster_type', e.target.value)}>
-                  {TYPES.map((t) => <option key={t} className="bg-[#0A0E0C]" value={t}>{t}</option>)}
+                  {TYPES.map((t) => <option key={t} className="bg-[#0B0B0B]" value={t}>{t}</option>)}
                 </select>
               </div>
               <div>
-                <label className="text-xs text-[#1FBF6B] mb-2 block">المقاس</label>
+                <label className="text-xs text-[#D4A017] mb-2 block">المقاس</label>
                 <select className={inputCls} value={form.size} onChange={(e) => set('size', e.target.value)}>
-                  {SIZES.map((s) => <option key={s} className="bg-[#0A0E0C]" value={s}>{s}</option>)}
+                  {SIZES.map((s) => <option key={s} className="bg-[#0B0B0B]" value={s}>{s}</option>)}
                 </select>
               </div>
             </div>
 
             <div>
-              <label className="text-xs text-[#1FBF6B] mb-2 block">اشرح فكرتك بالتفصيل *</label>
+              <label className="text-xs text-[#D4A017] mb-2 block">اشرح فكرتك بالتفصيل *</label>
               <textarea
                 required rows={5} className={inputCls}
                 placeholder="وصف الألوان، الأسلوب، الكلمات أو الآية، الصورة لي بغيتي... كل التفاصيل لي تخطر فبالك."
@@ -181,7 +181,7 @@ const CustomPoster: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs text-[#1FBF6B] mb-2 block">صورة مرجعية (اختياري)</label>
+              <label className="text-xs text-[#D4A017] mb-2 block">صورة مرجعية (اختياري)</label>
               <div className="flex items-center gap-4">
                 <label className="btn-pk-ghost px-5 py-3 text-sm cursor-pointer">
                   اختر صورة

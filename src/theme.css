@@ -1,0 +1,104 @@
+/* Night mode for pages written with fixed light colours. :where() keeps any explicit dark: class in charge. */
+:root.dark { color-scheme: dark; }
+:where(.dark) .bg-white { background-color:#14110f; }
+:where(.dark) .bg-white\/95 { background-color:rgba(20,17,15,.93); }
+:where(.dark) .bg-white\/90 { background-color:rgba(20,17,15,.93); }
+:where(.dark) .bg-\[\#FAF7F2\] { background-color:#0B0B0B; }
+:where(.dark) .bg-\[\#F2ECE6\] { background-color:#1f1a16; }
+:where(.dark) .bg-\[\#f5f1ea\] { background-color:#1f1a16; }
+:where(.dark) .bg-\[\#faf8f5\] { background-color:#1f1a16; }
+:where(.dark) .bg-\[\#F3EDE1\] { background-color:#1f1a16; }
+:where(.dark) .bg-gray-50 { background-color:#1f1a16; }
+:where(.dark) .bg-\[\#F4F1EA\] { background-color:#1f1a16; }
+:where(.dark) .bg-\[\#f5f5f5\] { background-color:#1f1a16; }
+:where(.dark) .bg-\[\#EBE7DF\] { background-color:#1f1a16; }
+:where(.dark) .hover\:bg-\[\#faf8f5\]:hover { background-color:#1f1a16; }
+:where(.dark) .hover\:bg-\[\#f5f5f5\]:hover { background-color:#1f1a16; }
+:where(.dark) .bg-\[\#1D1D1D\] { background-color:#2b231c; }
+:where(.dark) .text-\[\#1D1D1D\] { color:#F4F1E9; }
+:where(.dark) .text-\[\#141414\] { color:#F4F1E9; }
+:where(.dark) .text-\[\#0B0B0B\] { color:#F4F1E9; }
+:where(.dark) .text-black { color:#F4F1E9; }
+:where(.dark) .text-\[\#222\] { color:#F4F1E9; }
+:where(.dark) .text-\[\#333\] { color:#F4F1E9; }
+:where(.dark) .hover\:text-\[\#1D1D1D\]:hover { color:#F4F1E9; }
+:where(.dark) .hover\:text-\[\#444\]:hover { color:#F4F1E9; }
+:where(.dark) .text-\[\#444\] { color:#bdb4a8; }
+:where(.dark) .text-\[\#4a4a4a\] { color:#bdb4a8; }
+:where(.dark) .text-\[\#555\] { color:#bdb4a8; }
+:where(.dark) .text-\[\#5f5a52\] { color:#bdb4a8; }
+:where(.dark) .text-\[\#666\] { color:#bdb4a8; }
+:where(.dark) .text-\[\#6b6b6b\] { color:#bdb4a8; }
+:where(.dark) .text-\[\#777\] { color:#bdb4a8; }
+:where(.dark) .text-gray-600 { color:#bdb4a8; }
+:where(.dark) .text-gray-700 { color:#bdb4a8; }
+:where(.dark) .border-\[\#ddd\] { border-color:#362c23; }
+:where(.dark) .border-\[\#eee\] { border-color:#362c23; }
+:where(.dark) .border-\[\#e6e6e6\] { border-color:#362c23; }
+:where(.dark) .border-\[\#e0d8cf\] { border-color:#362c23; }
+:where(.dark) .border-\[\#e5ded3\] { border-color:#362c23; }
+:where(.dark) .border-\[\#f0f0f0\] { border-color:#362c23; }
+:where(.dark) .border-\[\#f2f2f2\] { border-color:#362c23; }
+:where(.dark) .border-\[\#f3f3f3\] { border-color:#362c23; }
+:where(.dark) .border-\[\#f4f4f4\] { border-color:#362c23; }
+:where(.dark) .border-\[\#eadfce\] { border-color:#362c23; }
+:where(.dark) .border-\[\#E7DFD6\] { border-color:#362c23; }
+:where(.dark) .border-\[\#E7DFD0\] { border-color:#362c23; }
+:where(.dark) .border-\[\#E2D8C5\] { border-color:#362c23; }
+:where(.dark) .border-\[\#1D1D1D\] { border-color:#362c23; }
+:where(.dark) .border-black\/5 { border-color:#362c23; }
+:where(.dark) .border-gray-200 { border-color:#362c23; }
+:where(.dark) .bg-amber-50 { background-color:rgba(251,191,36,.14); }
+:where(.dark) .bg-red-50 { background-color:rgba(248,113,113,.14); }
+:where(.dark) .bg-green-50 { background-color:rgba(74,222,128,.14); }
+:where(.dark) .bg-emerald-50 { background-color:rgba(52,211,153,.14); }
+:where(.dark) .bg-blue-50 { background-color:rgba(96,165,250,.14); }
+:where(.dark) .bg-indigo-50 { background-color:rgba(129,140,248,.14); }
+
+/* Day sky / night space used by the portal sections */
+.pt-space { color:#141414; background:
+  radial-gradient(60% 55% at 28% 45%, rgba(242,94,0,.20), transparent 70%),
+  radial-gradient(40% 40% at 85% 10%, rgba(212,160,23,.18), transparent 70%),
+  radial-gradient(50% 45% at 70% 100%, rgba(242,94,0,.10), transparent 70%), #FAF7F2; }
+.dark .pt-space { color:#F4F1E9; background-color:#0B0B0B; }
+
+/* Every page: an orbit under section titles, titles rising into view, cards that glow */
+main section h2 { position:relative; }
+main section h2::after { content:''; display:block; width:120px; height:10px; margin:10px auto 0; border-radius:50%;
+  border-bottom:2px solid #F25E00; background:radial-gradient(circle at 82% 80%, #D4A017 0 3px, transparent 4px); }
+main section .flex > div > h2::after { margin-inline:0; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section h2, main section .grid > a { animation:ptRise both linear; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+  }
+}
+@keyframes ptRise { from { opacity:0; translate:0 28px; } }
+main a.group.rounded-2xl:hover, main a.group.rounded-md:hover { box-shadow:0 0 34px -8px rgba(242,94,0,.75); }
+
+/* Slim sky at the top of inner pages */
+.pt-band { position:relative; height:9rem; overflow:hidden; border-bottom:1px solid rgba(212,160,23,.3); }
+.pt-band-ring { position:absolute; left:50%; top:50%; width:min(80vw,34rem); height:5.5rem; translate:-50% -50%; rotate:-8deg; border-radius:50%; border:1.5px solid rgba(242,94,0,.55); box-shadow:0 0 24px rgba(242,94,0,.35), inset 0 0 24px rgba(212,160,23,.25); }
+.pt-band-planet { position:absolute; left:50%; top:50%; width:4.5rem; height:4.5rem; translate:-50% -50%; border-radius:50%; background:radial-gradient(circle at 32% 30%, #ffd08a, #F25E00 48%, #3a1602); box-shadow:0 0 40px rgba(242,94,0,.6); }
+.pt-band-ship { position:absolute; left:50%; top:50%; color:#D4A017; offset-path:ellipse(min(40vw,17rem) 2.75rem at 0 0); offset-rotate:0deg; rotate:-8deg; animation:ptOrbit 16s linear infinite; }
+
+/* Take-a-trip entrance */
+.pt-trip { position:fixed; inset:0; z-index:110; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.25rem; padding:1.5rem; text-align:center; transition:opacity .5s ease; }
+.pt-trip.gone { opacity:0; pointer-events:none; }
+.pt-ship { width:min(94vw,38rem, 74vh); overflow:visible; filter:drop-shadow(0 24px 40px rgba(242,94,0,.35)); animation:ptShip 6s ease-in-out infinite; }
+@keyframes ptShip { 0%,100% { transform:translate(0,0) rotate(-2deg); } 50% { transform:translate(0,-14px) rotate(2deg); } }
+.pt-core { animation:ptCore 1.8s ease-in-out infinite; transform-origin:center; transform-box:fill-box; }
+@keyframes ptCore { 50% { opacity:.6; scale:.86; } }
+.pt-beamfall { animation:ptCore 3s ease-in-out infinite; }
+.pt-shine { animation:ptShine 4.5s ease-in-out infinite; }
+@keyframes ptShine { 0% { transform:translateX(0) skewX(-20deg); } 55%,100% { transform:translateX(900px) skewX(-20deg); } }
+.pt-trip { gap:.25rem !important; }
+.pt-trip h2::after { display:none; }
+.pt-trip.launch .pt-ship { animation:ptLaunch 1s cubic-bezier(.6,-.2,.8,.4) forwards; }
+.pt-trip.launch .pt-trip-text { opacity:0; transition:opacity .3s; }
+@keyframes ptLaunch { 35% { transform:translateY(30px) scale(1.12); } 100% { transform:translateY(-60vh) scale(0); } }
+
+/* Gradient headings: leave room for Arabic dots */
+.pk-grad-text { line-height:1.6 !important; padding-block:.1em .35em; }
+
+/* Short screens (phones held sideways): keep the launch and skip buttons visible */
+@media (max-height: 580px) { .pt-ship { width:min(70vw, 52vh); } .pt-trip h2 { font-size:2.25rem; } .pt-trip .btn-pk { margin-top:.5rem; padding-block:.6rem; } .pt-trip .btn-pk + button { margin-top:.5rem; } }

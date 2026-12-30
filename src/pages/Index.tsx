@@ -2,6 +2,7 @@ import React from 'react';
 import Shell from '@/components/Shell';
 import AppLayout from '@/components/AppLayout';
 import SEO from '@/components/SEO';
+import TripIntro from '@/components/portal/TripIntro';
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from '@/lib/jsonld';
 import { useI18n } from '@/contexts/I18nContext';
 
@@ -21,6 +22,7 @@ const Index: React.FC = () => {
         path="/"
         jsonLd={[buildOrganizationJsonLd(), buildWebsiteJsonLd()]}
       />
+      <TripIntro />
       <AppLayout />
     </Shell>
   );

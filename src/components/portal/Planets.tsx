@@ -16,7 +16,7 @@ const Planets: React.FC<{ items: PlanetItem[] }> = ({ items }) => {
   const { lang } = useI18n();
   const en = lang === 'en';
   return (
-    <section className="dark pt-space relative overflow-hidden text-[#F4F1E9]">
+    <section className="pt-space relative overflow-hidden">
       <Starfield density={130} />
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 lg:px-10">
       <Reveal className="text-center">
@@ -24,7 +24,7 @@ const Planets: React.FC<{ items: PlanetItem[] }> = ({ items }) => {
         <h2 className="mt-5 font-serif text-4xl font-extrabold md:text-6xl">
           {en ? 'Shop by ' : 'تسوق حسب '}<span className="text-[#F25E00]">{en ? 'planet' : 'الكوكب'}</span>
         </h2>
-        <p className="mt-4 text-sm text-[#bdb9ad]">{en ? 'Pick your planet and dress your walls.' : 'اختر كوكبك وزيّن جدرانك.'}</p>
+        <p className="mt-4 text-sm text-[#6f6a62] dark:text-[#bdb9ad]">{en ? 'Pick your planet and dress your walls.' : 'اختر كوكبك وزيّن جدرانك.'}</p>
       </Reveal>
       <Reveal>
         <ul className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-10">

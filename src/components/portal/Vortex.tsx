@@ -1,17 +1,20 @@
 import React, { useEffect, useRef } from 'react';
+import { useTheme } from '@/components/theme-provider';
 
-const COLORS = ['#F25E00', '#FF8A3D', '#D4A017', '#FFE3A3', '#FAF7F2'];
+const NIGHT = ['#F25E00', '#FF8A3D', '#D4A017', '#FFE3A3', '#FAF7F2'];
+// light backgrounds need deeper tones and normal blending
+const DAY = ['#F25E00', '#C24A00', '#D4A017', '#9C7410', '#5a2c08'];
 const TAU = Math.PI * 2;
 const ARMS = 4;
 const TWIST = 7.5;
 
 /** Soft spiral arms, painted once and then only rotated each frame. */
-const paintArms = (size: number, inner: number) => { // inner is a share of the disc radius
+const paintArms = (size: number, inner: number, day: boolean) => { // inner is a share of the disc radius
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d')!;
   const half = size / 2;
-  g.globalCompositeOperation = 'lighter';
+  if (!day) g.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 1100; i++) {
     const k = Math.random();
     const r = inner + Math.pow(k, 1.4) * (0.98 - inner);
@@ -19,7 +22,7 @@ const paintArms = (size: number, inner: number) => { // inner is a share of the 
     const x = half + Math.cos(a) * r * half, y = half + Math.sin(a) * r * half;
     const rad = size * (0.008 + Math.random() * 0.028);
     const grad = g.createRadialGradient(x, y, 0, x, y, rad);
-    const hue = k < 0.3 ? '255,190,110' : k < 0.65 ? '242,94,0' : '212,160,23';
+    const hue = k < 0.3 ? (day ? '242,130,20' : '255,190,110') : k < 0.65 ? '242,94,0' : '212,160,23';
     grad.addColorStop(0, `rgba(${hue},${0.13 * (1 - k * 0.7)})`);
     grad.addColorStop(1, `rgba(${hue},0)`);
     g.fillStyle = grad;
@@ -49,6 +52,7 @@ interface Props {
 /** A spiral galaxy falling into its centre. Pauses off-screen; static for reduced motion. */
 const Vortex: React.FC<Props> = ({ inner = 0.6, speed = 1, prey = [], className = '', tilt = 1, roll = 0, outer = 1, bleed = 1, frontRef }) => {
   const ref = useRef<HTMLCanvasElement>(null);
+  const day = useTheme().theme === 'light';
   const preyKey = prey.join('|');
 
   useEffect(() => {
@@ -59,12 +63,13 @@ const Vortex: React.FC<Props> = ({ inner = 0.6, speed = 1, prey = [], className 
     const small = window.innerWidth < 640;
     const front = frontRef?.current;
     const fctx = front?.getContext('2d') || null;
-    const arms = paintArms(small ? 600 : 900, inner / outer);
+    const arms = paintArms(small ? 600 : 900, inner / outer, day);
+    const palette = day ? DAY : NIGHT;
     const span = outer - inner;
 
     const spawn = (r = inner + span * (0.65 + Math.random() * 0.35)) => ({
       r, a: (Math.floor(Math.random() * ARMS) / ARMS) * TAU + (r / outer) * TWIST + (Math.random() - 0.5) * 0.9,
-      w: Math.random() * 1.7 + 0.5, c: COLORS[Math.floor(Math.random() * COLORS.length)], v: 0.6 + Math.random() * 0.8,
+      w: Math.random() * 1.7 + 0.5, c: palette[Math.floor(Math.random() * palette.length)], v: 0.6 + Math.random() * 0.8,
       lift: tilt < 1 ? (Math.random() - 0.5) * 0.07 : 0, // disc thickness
     });
     const dust = Array.from({ length: small ? 380 : 900 }, () => spawn(inner + Math.random() * span));
@@ -99,7 +104,7 @@ const Vortex: React.FC<Props> = ({ inner = 0.6, speed = 1, prey = [], className 
         g.globalAlpha = alpha;
         g.drawImage(arms, -R * outer, -R * outer, R * outer * 2, R * outer * 2);
         g.restore();
-        g.globalCompositeOperation = 'lighter';
+        g.globalCompositeOperation = day ? 'source-over' : 'lighter';
         g.lineCap = 'round';
       }
 
@@ -159,7 +164,7 @@ const Vortex: React.FC<Props> = ({ inner = 0.6, speed = 1, prey = [], className 
     });
     io.observe(canvas);
     return () => { io.disconnect(); cancelAnimationFrame(frame); };
-  }, [inner, speed, preyKey, tilt, roll, outer, bleed, frontRef]);
+  }, [inner, speed, preyKey, tilt, roll, outer, bleed, frontRef, day]);
 
   return <canvas ref={ref} aria-hidden className={`pointer-events-none ${className}`} />;
 };

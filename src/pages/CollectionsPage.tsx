@@ -99,7 +99,7 @@ const GalleryTile: React.FC<{ tile: Tile }> = ({ tile }) => {
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center text-center p-4">
               <span className="text-[9px] tracking-[0.25em] uppercase text-[#8D8D8D] mb-2">Collection</span>
-              <span className="font-serif text-xl md:text-2xl text-[#1D1D1D]">{c.title}</span>
+              <span className="font-serif text-xl md:text-2xl" style={{ color: '#1D1D1D' }}>{c.title}</span>
               {typeof c.count === 'number' && c.count > 0 && (
                 <span className="mt-2 text-[10px] tracking-wide text-[#8D8D8D] bg-black/5 rounded-full px-2 py-0.5">
                   {c.count} {c.count === 1 ? 'piece' : 'pieces'}

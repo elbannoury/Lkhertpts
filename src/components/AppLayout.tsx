@@ -53,7 +53,7 @@ const AppLayout: React.FC = () => {
   return (
     <div>
       <PortalHero products={lovedProducts} />
-      <div className="dark bg-[#0B0B0B] border-y border-[#D4A017]/20"><TrustStrip /></div>
+      <div className="bg-[#FAF7F2] dark:bg-[#0B0B0B] border-y border-[#D4A017]/20"><TrustStrip /></div>
       <Categories products={products} />
       <ArWall products={lovedProducts} />
       <MeteorProducts products={lovedProducts} />

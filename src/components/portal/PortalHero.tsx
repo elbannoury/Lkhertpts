@@ -43,7 +43,7 @@ const PortalHero: React.FC<{ products: any[] }> = ({ products }) => {
 
   const Card = ({ p, className = '', delay = 0 }: { p: any; className?: string; delay?: number }) => (
     <Link to={`/products/${p.handle}`} style={{ animationDelay: `${delay}s` }}
-      className={`pt-float block rounded-2xl border border-[#D4A017]/35 bg-[#0B0B0B]/75 p-2 text-[#F4F1E9] shadow-[0_0_30px_-8px_rgba(242,94,0,.6)] backdrop-blur-md ${className}`}>
+      className={`pt-float block rounded-2xl border border-[#D4A017]/35 bg-white/85 p-2 text-[#141414] dark:bg-[#0B0B0B]/75 dark:text-[#F4F1E9] shadow-[0_0_30px_-8px_rgba(242,94,0,.6)] backdrop-blur-md ${className}`}>
       <img src={p.images[0]} alt={p.name} className="aspect-square w-full rounded-xl object-cover" />
       <span className="mt-2 block truncate text-xs font-semibold">{p.name}</span>
       {sizeLabels(p)[0] && <span className="block text-[10px] text-[#8D8D8D]" dir="ltr">{sizeLabels(p)[0]}</span>}
@@ -52,21 +52,21 @@ const PortalHero: React.FC<{ products: any[] }> = ({ products }) => {
   );
 
   return (
-    <section className="dark pt-space relative overflow-hidden text-[#F4F1E9]">
+    <section className="pt-space relative overflow-hidden">
       {warping && <Warp />}
       <Starfield density={200} />
       <span className="pt-comet" /><span className="pt-comet pt-comet-2" />
       <div className="relative mx-auto grid max-w-[1400px] items-center gap-8 px-5 py-8 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[5fr_6fr] lg:px-10 lg:py-6">
         {/* Words and buy path first in the DOM: visible immediately on phones */}
         <div className="text-center lg:text-start">
-          <p className="reveal-up inline-block rounded-full border border-[#D4A017]/50 bg-white/5 px-5 py-2 text-xs font-medium text-[#FFE3A3] backdrop-blur">
+          <p className="reveal-up inline-block rounded-full border border-[#D4A017]/50 bg-white/60 px-5 py-2 text-xs font-medium text-[#7a5708] dark:bg-white/5 dark:text-[#FFE3A3] backdrop-blur">
             {en ? 'Luxury wall art · An authentic Moroccan touch' : 'لوحات جدارية فاخرة • لمسة مغربية أصيلة'}
           </p>
           <h1 className="reveal-up d1 mt-5 font-serif text-5xl font-extrabold leading-[1.4] sm:text-6xl sm:leading-[1.4] xl:text-7xl xl:leading-[1.4]">
             {en ? 'Your walls…' : 'جدرانك...'}<br />
             {en ? 'from another ' : 'من كوكب '}<span className="pt-title-glow text-[#F25E00]">{en ? 'planet' : 'آخر'}</span>
           </h1>
-          <p className="reveal-up d2 mx-auto mt-5 max-w-md text-base leading-loose text-[#cfcabd] lg:mx-0">
+          <p className="reveal-up d2 mx-auto mt-5 max-w-md text-base leading-loose text-[#3c3a37] dark:text-[#cfcabd] lg:mx-0">
             {en ? 'Moroccan wall art that turns your room into another world.' : 'اكتشف لوحات جدارية مغربية تحوّل غرفتك إلى عالم آخر.'}
           </p>
           <div className="reveal-up d3 mt-7 flex flex-wrap items-center justify-center gap-4 lg:justify-start">

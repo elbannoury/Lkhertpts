@@ -10,7 +10,7 @@ const Starfield: React.FC<{ density?: number; className?: string }> = ({ density
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const stars = Array.from({ length: density }, (_, i) => ({
       x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.4, s: Math.random() * 0.00018 + 0.00004,
-      c: i % 3 === 0 ? '#F25E00' : '#D4A017', p: Math.random() * 6.28,
+      c: i % 3 === 0 ? '#F25E00' : '#C08F0C', p: Math.random() * 6.28,
     }));
     let frame = 0;
     let visible = true;

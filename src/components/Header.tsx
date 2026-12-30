@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Menu, X, Moon, Sun, Globe, PackageSearch } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { useTheme } from '@/components/theme-provider';
@@ -23,7 +23,6 @@ const Header: React.FC = () => {
   }, []);
 
   const isDark = theme === 'dark';
-  const inSpace = useLocation().pathname === '/';
   const navItems = [
     { title: lang === 'en' ? 'Home' : 'الرئيسية', to: '/' },
     { title: lang === 'en' ? 'Shop' : 'المتجر', to: '/shop' },
@@ -39,8 +38,8 @@ const Header: React.FC = () => {
       <img src={settings.header_logo} alt="PITSIKY" className={`${small ? 'h-7' : 'h-10'} w-auto object-contain`} />
     ) : (
       <span className="flex items-center gap-2" dir="ltr">
-        <img src="/portal/deer.png" alt="" className={small ? 'h-7' : 'h-10'} />
-        <span className={`keep-tracking font-serif font-bold ${small ? 'text-lg' : 'text-xl sm:text-[22px]'} tracking-[0.2em] text-[#0B0B0B] dark:text-[#F4F1E9]`}>PITSIKY</span>
+        <img src="/portal/deer.png" alt="" className={small ? 'h-7' : 'h-8 sm:h-10'} />
+        <span className={`keep-tracking font-serif font-bold ${small ? 'text-base sm:text-lg' : 'text-base sm:text-[22px]'} tracking-[0.2em] text-[#0B0B0B] dark:text-[#F4F1E9]`}>PITSIKY</span>
       </span>
     );
 
@@ -52,13 +51,13 @@ const Header: React.FC = () => {
     >
       <Globe size={15} className="text-[#F25E00] group-hover:text-white transition-colors" />
       <span className="text-[11px] font-bold tracking-[0.08em] text-[#141414] dark:text-[#F4F1E9] group-hover:text-white transition-colors">
-        {lang === 'en' ? 'AR | عربي' : 'EN | English'}
+        <span className="sm:hidden">{lang === 'en' ? 'ع' : 'EN'}</span><span className="hidden sm:inline">{lang === 'en' ? 'AR | عربي' : 'EN | English'}</span>
       </span>
     </button>
   );
 
   return (
-    <header className={`sticky top-0 z-40 ${inSpace ? 'dark text-[#F4F1E9]' : ''}`}>
+    <header className="sticky top-0 z-40">
       <div
         className={`transition-all duration-300 border-b ${
           scrolled
@@ -88,9 +87,9 @@ const Header: React.FC = () => {
               ))}
             </nav>
 
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-2.5 sm:gap-3.5">
               <LangPill />
-              <button onClick={() => setTheme(isDark ? 'light' : 'dark')} className={`hidden sm:block ${IconBtn}`} aria-label="Toggle dark mode">
+              <button onClick={() => setTheme(isDark ? 'light' : 'dark')} className={IconBtn} aria-label={isDark ? (lang === 'en' ? 'Day mode' : 'وضع النهار') : (lang === 'en' ? 'Night mode' : 'وضع الليل')}>
                 {isDark ? <Sun size={19} /> : <Moon size={19} />}
               </button>
               <Link to="/custom" className="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-[11px] font-bold tracking-[0.1em] uppercase text-white bg-gradient-to-r from-[#F25E00] to-[#E04E00] hover:shadow-[0_10px_28px_-10px_rgba(242,94,0,0.7)] hover:-translate-y-0.5 transition-all" aria-label="Custom design">

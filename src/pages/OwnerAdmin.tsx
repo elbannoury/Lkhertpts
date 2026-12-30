@@ -17,6 +17,7 @@ import { cms } from '@/components/admin/cms';
 import AdminHome from '@/components/admin/AdminHome';
 import Starfield from '@/components/portal/Starfield';
 import { SaucerIcon } from '@/components/portal/Saucer';
+import { useTheme } from '@/components/theme-provider';
 
 
 const CHAT_COLORS = ['#7C3AED', '#06B6D4', '#F59E0B', '#EF4444', '#10B981', '#EC4899', '#3B82F6', '#8B5CF6'];
@@ -24,6 +25,7 @@ const CHAT_EMOJIS = ['🦊', '🐬', '🦉', '🐢', '🦁', '🐼', '🦅', '�
 
 const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner' }) => {
   const [authed, setAuthed] = useState(false);
+  const { theme, setTheme } = useTheme();
   const [role, setRole] = useState<'owner' | 'admin'>('admin');
   const [creds, setCreds] = useState({ username: '', password: '' });
   const [err, setErr] = useState('');
@@ -341,6 +343,9 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
     );
   }
 
+  const night = theme === 'dark';
+  const toggleTheme = () => setTheme(night ? 'light' : 'dark');
+
   const signOut = () => {
     setAuthed(false); localStorage.removeItem(AUTH_KEY); localStorage.removeItem('pts_auth'); localStorage.removeItem('pts_role'); localStorage.removeItem('pts_identity'); setCreds({ username: '', password: '' });
   };
@@ -396,6 +401,7 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
         >
           <Bell size={14} /> {pushEnabled ? 'Alerts on' : 'Enable alerts'}
         </button>
+        <button onClick={toggleTheme} className="mt-2 w-full px-3 py-2.5 text-xs rounded border border-white/15 text-[#aaa] hover:text-white text-start">{night ? '☀️ Day mode' : '🌙 Night mode'}</button>
         <button onClick={signOut} className="mt-8 text-xs tracking-[0.15em] uppercase text-[#666] hover:text-white">Sign Out</button>
       </aside>
 
@@ -411,6 +417,7 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
             );
           })}
           <button onClick={pushEnabled ? disablePush : enablePush} className="px-4 py-2 text-xs uppercase whitespace-nowrap bg-[#F2ECE6]">{pushEnabled ? 'Alerts on' : 'Enable alerts'}</button>
+          <button onClick={toggleTheme} aria-label={night ? 'Day mode' : 'Night mode'} className="px-4 py-2 text-xs bg-[#F2ECE6]">{night ? '☀️' : '🌙'}</button>
           <button onClick={signOut} className="px-4 py-2 text-xs uppercase whitespace-nowrap border border-[#0B0B0B]/30">Sign out</button>
         </div>
         <h2 key={`h-${tab}`} className="reveal-up font-serif text-3xl font-bold mb-8 capitalize">{tabs.find((t) => t.id === tab)?.label}</h2>

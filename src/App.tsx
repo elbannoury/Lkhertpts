@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { captureRefFromUrl } from "@/lib/affiliate";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -18,18 +19,20 @@ import RoomPage from "./pages/RoomPage";
 import ProductPage from "./pages/ProductPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import OrderConfirmed from "./pages/OrderConfirmed";
-import OwnerAdmin from "./pages/OwnerAdmin";
 import OrderTracking from "./pages/OrderTracking";
 import CustomPoster from "./pages/CustomPoster";
 import ShopPage from "./pages/ShopPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
-import AffiliateDashboard from "./pages/AffiliateDashboard";
 import NoIndex from "@/components/NoIndex";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsPage from "./pages/TermsPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
 
+
+// Private consoles are downloaded only by the people who open them.
+const OwnerAdmin = lazy(() => import("./pages/OwnerAdmin"));
+const AffiliateDashboard = lazy(() => import("./pages/AffiliateDashboard"));
 
 const queryClient = new QueryClient();
 
@@ -46,7 +49,7 @@ captureRefFromUrl();
 
 const App = () => (
   <HelmetProvider>
-    <ThemeProvider defaultTheme="light">
+    <ThemeProvider defaultTheme="dark">
       <I18nProvider>
         <CartProvider>
           <QueryClientProvider client={queryClient}>
@@ -54,6 +57,7 @@ const App = () => (
               <Toaster />
               <Sonner />
               <BrowserRouter>
+                <Suspense fallback={<div className="min-h-screen bg-[#0B0B0B]" />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/shop" element={<ShopPage />} />
@@ -79,6 +83,7 @@ const App = () => (
 
                   <Route path="*" element={<><NoIndex /><NotFound /></>} />
                 </Routes>
+                </Suspense>
               </BrowserRouter>
             </TooltipProvider>
           </QueryClientProvider>
