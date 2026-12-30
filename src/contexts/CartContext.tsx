@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { flyToSaucer } from '@/components/portal/Saucer';
 
 export interface CartItem {
   product_id: string;
@@ -58,7 +59,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return [...prev, { ...item, quantity: qty }];
     });
-    setOpen(true);
+    flyToSaucer(item.image).then(() => setOpen(true));
   };
 
   const removeFromCart = (product_id: string, variant_id?: string) =>

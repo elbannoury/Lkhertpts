@@ -16,7 +16,7 @@ const CartDrawer: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50">
       <div className="absolute inset-0 bg-black/30" onClick={() => setOpen(false)} />
-      <div className={`absolute top-0 h-full w-full max-w-md bg-[#FAF8F5] flex flex-col shadow-2xl ${en ? 'right-0' : 'left-0'}`}>
+      <div className={`absolute top-0 h-full w-full max-w-md bg-[#FAF7F2] flex flex-col shadow-2xl ${en ? 'right-0' : 'left-0'}`}>
         <div className="flex items-center justify-between p-6 border-b border-[#E7DFD6]">
           <h2 className="font-serif text-xl tracking-wide">{en ? 'Your Selection' : 'سلتك'}</h2>
           <button onClick={() => setOpen(false)}><X size={22} /></button>
@@ -25,7 +25,7 @@ const CartDrawer: React.FC = () => {
         {cart.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
             <p className="text-[#8D8D8D] mb-6">{en ? 'Your gallery wall awaits.' : 'جدارك الفني في انتظارك.'}</p>
-            <button onClick={() => setOpen(false)} className="text-xs tracking-[0.2em] uppercase border-b border-[#6E44FF] pb-1">
+            <button onClick={() => setOpen(false)} className="text-xs tracking-[0.2em] uppercase border-b border-[#F25E00] pb-1">
               {en ? 'Explore Collections' : 'اكتشف المجموعات'}
             </button>
           </div>
@@ -61,7 +61,7 @@ const CartDrawer: React.FC = () => {
               </p>
               <button
                 onClick={() => { setOpen(false); navigate('/checkout'); }}
-                className="w-full bg-[#1D1D1D] text-white py-4 text-xs tracking-[0.25em] uppercase hover:bg-[#6E44FF] transition-colors"
+                className="w-full bg-[#1D1D1D] text-white py-4 text-xs tracking-[0.25em] uppercase hover:bg-[#F25E00] transition-colors"
               >
                 {en ? 'Place Your Order' : 'أتمم طلبك'}
               </button>

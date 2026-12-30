@@ -222,7 +222,7 @@ const CollectionsPage: React.FC = () => {
         path="/collections"
       />
       <div className="max-w-[1500px] mx-auto px-6 lg:px-10 pt-16 pb-6 text-center">
-        <p className="text-xs tracking-[0.3em] uppercase text-[#6E44FF] mb-3">PITSIKY Gallery Wall</p>
+        <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-3">PITSIKY Gallery Wall</p>
         <h1 className="font-serif text-4xl md:text-6xl text-[#1D1D1D] dark:text-[#F4F1E9]">
           {lang === 'ar' ? 'كل المجموعات' : 'Every Collection'}
         </h1>
@@ -233,7 +233,7 @@ const CollectionsPage: React.FC = () => {
         </p>
         <button
           onClick={() => setSeed((s) => s + 1)}
-          className="mt-6 inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase border border-[#ddd] hover:border-[#6E44FF] hover:text-[#6E44FF] rounded-full px-5 py-2.5 transition-colors"
+          className="mt-6 inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase border border-[#ddd] hover:border-[#F25E00] hover:text-[#F25E00] rounded-full px-5 py-2.5 transition-colors"
         >
           <Shuffle size={14} /> {lang === 'ar' ? 'أعد ترتيب الجدار' : 'Rehang the wall'}
         </button>

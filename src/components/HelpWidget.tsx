@@ -67,7 +67,7 @@ const HelpWidget: React.FC = () => {
   return (
     <div className="fixed z-40 bottom-24 md:bottom-6 right-4 md:right-6 flex flex-col items-end gap-3">
       {open && (
-        <div className="w-[calc(100vw-2rem)] max-w-sm bg-[#FBF8F2] dark:bg-[#141414] text-[#141414] dark:text-[#F4F1E9] rounded-2xl shadow-2xl overflow-hidden border border-black/5">
+        <div className="w-[calc(100vw-2rem)] max-w-sm bg-[#FAF7F2] dark:bg-[#141414] text-[#141414] dark:text-[#F4F1E9] rounded-2xl shadow-2xl overflow-hidden border border-black/5">
           <div className="flex items-start justify-between p-4 pb-2">
             <p className="font-serif text-base leading-snug pr-4">{text}</p>
             <button onClick={() => setOpen(false)} className="shrink-0 text-[#999] hover:text-[#141414] dark:hover:text-white">
@@ -132,7 +132,7 @@ const HelpWidget: React.FC = () => {
       )}
 
       {!open && showTeaser && text && (
-        <div className="max-w-[240px] bg-[#FBF8F2] dark:bg-[#141414] text-[#141414] dark:text-[#F4F1E9] rounded-2xl rounded-br-sm shadow-xl px-4 py-3 flex items-start gap-2 cursor-pointer animate-in fade-in slide-in-from-bottom-2 duration-300" onClick={openPanel}>
+        <div className="max-w-[240px] bg-[#FAF7F2] dark:bg-[#141414] text-[#141414] dark:text-[#F4F1E9] rounded-2xl rounded-br-sm shadow-xl px-4 py-3 flex items-start gap-2 cursor-pointer animate-in fade-in slide-in-from-bottom-2 duration-300" onClick={openPanel}>
           <p className="text-sm leading-snug flex-1">{text}</p>
           <button
             onClick={(e) => { e.stopPropagation(); dismissTeaser(); }}

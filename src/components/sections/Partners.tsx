@@ -7,8 +7,8 @@ const Row: React.FC<{ items: Partner[]; direction: 'ltr' | 'rtl'; lang: string }
 
   return (
     <div className="relative overflow-hidden py-3">
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-28 bg-gradient-to-r from-[#FBF8F2] dark:from-[#0C0C0C] to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-28 bg-gradient-to-l from-[#FBF8F2] dark:from-[#0C0C0C] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-28 bg-gradient-to-r from-[#FAF7F2] dark:from-[#0C0C0C] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-28 bg-gradient-to-l from-[#FAF7F2] dark:from-[#0C0C0C] to-transparent z-10" />
       <div className={`flex w-max gap-14 md:gap-20 ${direction === 'ltr' ? 'animate-partners-ltr' : 'animate-partners-rtl'}`}>
         {track.map((p, i) => {
           const name = (lang === 'ar' ? p.name_ar : p.name) || p.name || '';

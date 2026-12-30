@@ -30,7 +30,7 @@ const AboutPage: React.FC = () => {
       <section className="relative mesh-bg py-28 px-6 text-center">
         <div className="absolute inset-0 bg-[#0B0B0B]/45" />
         <div className="relative z-10 max-w-3xl mx-auto">
-          <p className="text-xs tracking-[0.3em] uppercase text-[#FF6A00] mb-4">{en ? 'Our Story' : 'قصتنا'}</p>
+          <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-4">{en ? 'Our Story' : 'قصتنا'}</p>
           <h1 className="font-serif text-4xl md:text-6xl pk-grad-text mb-6">PITSIKY</h1>
           <p className="text-white/85 text-lg leading-relaxed">
             {en
@@ -48,8 +48,8 @@ const AboutPage: React.FC = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {values.map((v) => (
             <div key={v.t} className="bg-white dark:bg-[#121212] border border-[#eee] dark:border-[#1f1f1f] rounded-2xl p-7 text-center lux-card">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF6A00]/10 flex items-center justify-center mb-4">
-                <v.icon size={22} className="text-[#FF6A00]" />
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#F25E00]/10 flex items-center justify-center mb-4">
+                <v.icon size={22} className="text-[#F25E00]" />
               </div>
               <h3 className="font-serif text-lg mb-2 text-[#1D1D1D] dark:text-[#F4F1E9]">{v.t}</h3>
               <p className="text-sm text-[#7a7a7a] dark:text-[#9b9b9b] leading-relaxed">{v.d}</p>
@@ -58,7 +58,7 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="bg-[#0B0B0B] py-20 text-center border-t border-[#FF6A00]/20">
+      <section className="bg-[#0B0B0B] py-20 text-center border-t border-[#F25E00]/20">
         <h2 className="font-serif text-3xl md:text-4xl pk-grad-text mb-4">{en ? 'Ready to transform your space?' : 'جاهز لتغيير مساحتك؟'}</h2>
         <Link to="/contact" className="inline-block btn-pk px-10 py-4 text-xs uppercase mt-4">{en ? 'Get in touch' : 'تواصل معنا'}</Link>
       </section>

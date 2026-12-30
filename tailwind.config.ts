@@ -67,7 +67,8 @@ export default {
       },
       fontFamily: {
         mono: ['JetBrains Mono', 'monospace'],
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'IBM Plex Sans Arabic', 'sans-serif'],
+        serif: ['Alexandria', 'sans-serif'],
       },
       borderRadius: {
         lg: 'calc(var(--radius) + 2px)',

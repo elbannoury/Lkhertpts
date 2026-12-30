@@ -144,10 +144,10 @@ const MediaPanel: React.FC = () => {
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#bbb]" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search media…" className="w-full border border-[#ddd] pl-9 pr-3 py-2 text-sm rounded-lg" />
         </div>
-        <button onClick={() => (selectMode ? exitSelect() : setSelectMode(true))} className={`px-4 py-2 flex items-center gap-1.5 text-sm rounded-lg border ${selectMode ? 'bg-[#1D1D1D] text-white border-[#1D1D1D]' : 'border-[#ddd] text-[#444] hover:border-[#6E44FF]'}`}>
+        <button onClick={() => (selectMode ? exitSelect() : setSelectMode(true))} className={`px-4 py-2 flex items-center gap-1.5 text-sm rounded-lg border ${selectMode ? 'bg-[#1D1D1D] text-white border-[#1D1D1D]' : 'border-[#ddd] text-[#444] hover:border-[#F25E00]'}`}>
           {selectMode ? <><X size={15} /> Done</> : <><CheckSquare size={15} /> Select</>}
         </button>
-        <button onClick={() => fileRef.current?.click()} className="bg-[#6E44FF] text-white px-4 py-2 flex items-center gap-1 text-sm rounded-lg disabled:opacity-50" disabled={uploading}>
+        <button onClick={() => fileRef.current?.click()} className="bg-[#F25E00] text-white px-4 py-2 flex items-center gap-1 text-sm rounded-lg disabled:opacity-50" disabled={uploading}>
           <Upload size={15} /> {uploading ? 'Uploading…' : 'Bulk Upload'}
         </button>
         <input ref={fileRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={(e) => onFiles(e.target.files)} />
@@ -156,15 +156,15 @@ const MediaPanel: React.FC = () => {
       {/* Selection toolbar */}
       {selectMode && (
         <div className="sticky top-2 z-10 mb-5 flex items-center gap-3 flex-wrap bg-white border border-[#e6e0ff] shadow-sm rounded-xl px-4 py-3">
-          <button onClick={selectAll} className="text-sm flex items-center gap-1.5 text-[#444] hover:text-[#6E44FF]">
-            {allSelected ? <CheckSquare size={16} className="text-[#6E44FF]" /> : <Square size={16} />} {allSelected ? 'Unselect all' : 'Select all'}
+          <button onClick={selectAll} className="text-sm flex items-center gap-1.5 text-[#444] hover:text-[#F25E00]">
+            {allSelected ? <CheckSquare size={16} className="text-[#F25E00]" /> : <Square size={16} />} {allSelected ? 'Unselect all' : 'Select all'}
           </button>
           <span className="text-sm text-[#888]">{selected.size} selected</span>
           <div className="flex items-center gap-2 ml-auto">
-            <button onClick={createProduct} disabled={!selected.size || bulkBusy} className="bg-[#C9A23F] text-black font-medium px-3.5 py-2 flex items-center gap-1.5 text-sm rounded-lg disabled:opacity-40 hover:bg-[#E8C766]">
+            <button onClick={createProduct} disabled={!selected.size || bulkBusy} className="bg-[#D4A017] text-black font-medium px-3.5 py-2 flex items-center gap-1.5 text-sm rounded-lg disabled:opacity-40 hover:bg-[#E8C766]">
               <PackagePlus size={15} /> Create product
             </button>
-            <button onClick={bulkDownload} disabled={!selected.size || bulkBusy} className="border border-[#ddd] px-3.5 py-2 flex items-center gap-1.5 text-sm rounded-lg disabled:opacity-40 hover:border-[#6E44FF]">
+            <button onClick={bulkDownload} disabled={!selected.size || bulkBusy} className="border border-[#ddd] px-3.5 py-2 flex items-center gap-1.5 text-sm rounded-lg disabled:opacity-40 hover:border-[#F25E00]">
               <Download size={15} /> Download
             </button>
             <button onClick={bulkDelete} disabled={!selected.size || bulkBusy} className="border border-red-200 text-red-500 px-3.5 py-2 flex items-center gap-1.5 text-sm rounded-lg disabled:opacity-40 hover:bg-red-50">
@@ -179,7 +179,7 @@ const MediaPanel: React.FC = () => {
         {filtered.map((m) => {
           const isSel = selected.has(m.id);
           return (
-            <div key={m.id} className={`bg-white border rounded-xl overflow-hidden transition-shadow ${isSel ? 'border-[#6E44FF] ring-2 ring-[#6E44FF]/30' : 'border-[#eee]'} ${busy === m.id ? 'opacity-50 pointer-events-none' : ''}`}>
+            <div key={m.id} className={`bg-white border rounded-xl overflow-hidden transition-shadow ${isSel ? 'border-[#F25E00] ring-2 ring-[#F25E00]/30' : 'border-[#eee]'} ${busy === m.id ? 'opacity-50 pointer-events-none' : ''}`}>
               <div
                 className={`relative aspect-square bg-[#0c0c0c] ${selectMode ? 'cursor-pointer' : ''}`}
                 onClick={() => selectMode && toggle(m.id)}
@@ -189,7 +189,7 @@ const MediaPanel: React.FC = () => {
                   : <img src={m.url} className="w-full h-full object-cover" loading="lazy" />}
                 {isVideo(m) && <span className="absolute top-2 left-2 bg-black/60 text-white rounded-full p-1"><Film size={12} /></span>}
                 {selectMode && (
-                  <span className={`absolute top-2 right-2 w-6 h-6 rounded-md grid place-items-center ${isSel ? 'bg-[#6E44FF] text-white' : 'bg-white/80 text-[#888]'}`}>
+                  <span className={`absolute top-2 right-2 w-6 h-6 rounded-md grid place-items-center ${isSel ? 'bg-[#F25E00] text-white' : 'bg-white/80 text-[#888]'}`}>
                     {isSel ? <Check size={15} /> : <Square size={14} />}
                   </span>
                 )}
@@ -197,10 +197,10 @@ const MediaPanel: React.FC = () => {
               <div className="flex items-center justify-between px-2 py-2 gap-1">
                 <p className="text-[11px] text-[#999] truncate flex-1" title={m.name || ''}>{m.name || 'untitled'}</p>
                 <div className="flex items-center gap-1 shrink-0">
-                  <button onClick={() => copy(m.url)} title="Copy link" className="w-7 h-7 grid place-items-center rounded-md text-[#888] hover:bg-[#f3f0ff] hover:text-[#6E44FF]">
+                  <button onClick={() => copy(m.url)} title="Copy link" className="w-7 h-7 grid place-items-center rounded-md text-[#888] hover:bg-[#f3f0ff] hover:text-[#F25E00]">
                     {copied === m.url ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
                   </button>
-                  <button onClick={() => download(m)} title="Download" className="w-7 h-7 grid place-items-center rounded-md text-[#888] hover:bg-[#f3f0ff] hover:text-[#6E44FF]">
+                  <button onClick={() => download(m)} title="Download" className="w-7 h-7 grid place-items-center rounded-md text-[#888] hover:bg-[#f3f0ff] hover:text-[#F25E00]">
                     <Download size={14} />
                   </button>
                   <button onClick={() => del(m)} title="Delete" className="w-7 h-7 grid place-items-center rounded-md text-[#bbb] hover:bg-red-50 hover:text-red-500">

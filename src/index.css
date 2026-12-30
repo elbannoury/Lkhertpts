@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -118,14 +118,14 @@
 
 /* ============ PITSIKY SIGNATURE DESIGN SYSTEM — ORANGE · WHITE · BLACK ============ */
 :root {
-  --pk-orange: #FF6A00;      /* signature orange */
+  --pk-orange: #F25E00;      /* signature orange */
   --pk-orange-soft: #FF9438; /* warm soft orange */
   --pk-orange-deep: #E04E00; /* deep ember */
   --pk-orange-glow: #FFB36B;
   --pk-ink: #0B0B0B;         /* true black */
   --pk-ink-2: #141414;
   --pk-paper: #FAF7F2;       /* off white */
-  --aurora-1: #FF6A00;
+  --aurora-1: #F25E00;
   --aurora-2: #141414;
   --aurora-3: #FF9438;
   --ink: #0B0B0B;
@@ -150,11 +150,11 @@
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.12em;
-  box-shadow: 0 12px 38px -12px rgba(255,106,0,0.65);
+  box-shadow: 0 12px 38px -12px rgba(242,94,0,0.65);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.5s ease;
   overflow: hidden;
 }
-.btn-pk:hover { transform: translateY(-3px); background-position: 100% 0; box-shadow: 0 18px 50px -10px rgba(255,106,0,0.7); }
+.btn-pk:hover { transform: translateY(-3px); background-position: 100% 0; box-shadow: 0 18px 50px -10px rgba(242,94,0,0.7); }
 .btn-pk::after {
   content:''; position:absolute; top:0; left:-120%; width:60%; height:100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
@@ -167,27 +167,27 @@
   position: relative; border-radius: 0.85rem;
   background: linear-gradient(110deg, #1a1a1a, #000);
   background-size: 200% 100%; color: var(--pk-orange-glow); font-weight: 700; letter-spacing: 0.12em;
-  border: 1px solid rgba(255,106,0,0.5);
+  border: 1px solid rgba(242,94,0,0.5);
   box-shadow: 0 12px 38px -12px rgba(0,0,0,0.6);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.5s ease, color .25s ease;
 }
-.btn-pk-purple:hover { transform: translateY(-3px); color:#fff; box-shadow: 0 18px 50px -10px rgba(255,106,0,0.55); border-color: var(--pk-orange); }
+.btn-pk-purple:hover { transform: translateY(-3px); color:#fff; box-shadow: 0 18px 50px -10px rgba(242,94,0,0.55); border-color: var(--pk-orange); }
 
 .btn-pk-ghost {
   border-radius: 0.85rem;
-  border: 1px solid rgba(255,106,0,0.6);
+  border: 1px solid rgba(242,94,0,0.6);
   color: var(--pk-orange-glow); letter-spacing: 0.12em; font-weight: 600;
   background: rgba(255,255,255,0.03); backdrop-filter: blur(6px);
   transition: all 0.25s ease;
 }
-.btn-pk-ghost:hover { transform: translateY(-3px); border-color: var(--pk-orange); color:#fff; background: rgba(255,106,0,0.12); }
+.btn-pk-ghost:hover { transform: translateY(-3px); border-color: var(--pk-orange); color:#fff; background: rgba(242,94,0,0.12); }
 
-/* WhatsApp pill */
+/* WhatsApp pill (brand black + gold, no neon green) */
 .btn-wa {
-  border-radius: 9999px; background:#25D366; color:#062a16; font-weight:700;
-  box-shadow: 0 12px 34px -10px rgba(37,211,102,0.6); transition: transform .2s ease, box-shadow .2s ease;
+  border-radius: 9999px; background:#0B0B0B; color:#F4F1E9; font-weight:700; border:1px solid #D4A017;
+  box-shadow: 0 12px 34px -10px rgba(212,160,23,0.45); transition: transform .2s ease, box-shadow .2s ease;
 }
-.btn-wa:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 46px -10px rgba(37,211,102,0.7); }
+.btn-wa:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 46px -10px rgba(212,160,23,0.6); }
 
 /* ===== BEAUTIFUL 3D PRODUCT CARD — orange / black / white ===== */
 .card3d { perspective: 1100px; }
@@ -201,11 +201,11 @@
 }
 .dark .card3d-inner {
   background: linear-gradient(180deg, #161616, #0B0B0B);
-  border-color: rgba(255,106,0,0.18);
+  border-color: rgba(242,94,0,0.18);
 }
 .card3d:hover .card3d-inner {
-  box-shadow: 0 14px 28px -16px rgba(255,106,0,0.22), 0 8px 18px -14px rgba(11,11,11,0.3);
-  border-color: rgba(255,106,0,0.55);
+  box-shadow: 0 14px 28px -16px rgba(242,94,0,0.22), 0 8px 18px -14px rgba(11,11,11,0.3);
+  border-color: rgba(242,94,0,0.55);
 }
 .card3d-glare {
   position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s ease;
@@ -228,12 +228,12 @@
 .pk-img.loaded { opacity: 1; transform: scale(1); }
 /* tiny deer loader */
 .pk-loader { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
-.pk-loader span { font-size: 1.6rem; animation: deerBob 1.4s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(255,106,0,0.4)); }
+.pk-loader span { font-size: 1.6rem; animation: deerBob 1.4s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(242,94,0,0.4)); }
 
 /* full-screen / block PITSIKY loader */
 .pk-spinner {
   width: 46px; height: 46px; border-radius: 9999px;
-  border: 3px solid rgba(255,106,0,0.18);
+  border: 3px solid rgba(242,94,0,0.18);
   border-top-color: var(--pk-orange);
   animation: pkSpin 0.85s linear infinite;
 }
@@ -259,10 +259,10 @@
   position: relative; border-radius: 0.85rem;
   background: linear-gradient(110deg, var(--pk-orange), var(--pk-orange-deep));
   background-size: 200% 100%; color: #fff; font-weight: 600; letter-spacing: 0.12em;
-  box-shadow: 0 10px 40px -12px rgba(255,106,0,0.6);
+  box-shadow: 0 10px 40px -12px rgba(242,94,0,0.6);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.5s ease; overflow: hidden;
 }
-.btn-aurora:hover { transform: translateY(-3px); background-position: 100% 0; box-shadow: 0 18px 50px -10px rgba(255,106,0,0.55); }
+.btn-aurora:hover { transform: translateY(-3px); background-position: 100% 0; box-shadow: 0 18px 50px -10px rgba(242,94,0,0.55); }
 .btn-aurora::after {
   content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
@@ -271,22 +271,22 @@
 .btn-aurora:hover::after { left: 140%; }
 
 .btn-ghost-lux {
-  border-radius: 0.85rem; border: 1px solid rgba(255,106,0,0.55); color: var(--pk-orange-glow);
+  border-radius: 0.85rem; border: 1px solid rgba(242,94,0,0.55); color: var(--pk-orange-glow);
   letter-spacing: 0.12em; transition: all 0.25s ease; background: rgba(255,255,255,0.02); backdrop-filter: blur(6px);
 }
-.btn-ghost-lux:hover { transform: translateY(-3px); border-color: var(--pk-orange); color: #fff; background: rgba(255,106,0,0.14); }
+.btn-ghost-lux:hover { transform: translateY(-3px); border-color: var(--pk-orange); color: #fff; background: rgba(242,94,0,0.14); }
 
 /* Glass surfaces */
 .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.10); }
-.glass-dark { background: rgba(11,11,11,0.6); backdrop-filter: blur(18px); border: 1px solid rgba(255,106,0,0.16); }
+.glass-dark { background: rgba(11,11,11,0.6); backdrop-filter: blur(18px); border: 1px solid rgba(242,94,0,0.16); }
 
 /* Animated mesh background — orange embers on black */
 .mesh-bg {
   background:
-    radial-gradient(at 18% 20%, rgba(255,106,0,0.35) 0px, transparent 45%),
+    radial-gradient(at 18% 20%, rgba(242,94,0,0.35) 0px, transparent 45%),
     radial-gradient(at 82% 10%, rgba(255,148,56,0.22) 0px, transparent 45%),
     radial-gradient(at 70% 80%, rgba(224,78,0,0.28) 0px, transparent 45%),
-    radial-gradient(at 25% 90%, rgba(255,106,0,0.22) 0px, transparent 45%),
+    radial-gradient(at 25% 90%, rgba(242,94,0,0.22) 0px, transparent 45%),
     #0B0B0B;
   background-size: 160% 160%; animation: meshMove 18s ease infinite;
 }
@@ -298,8 +298,8 @@
 
 .glow-pulse { animation: glowPulse 3.5s ease-in-out infinite; }
 @keyframes glowPulse {
-  0%,100% { box-shadow: 0 0 0 0 rgba(255,106,0,0.0); }
-  50% { box-shadow: 0 0 50px -6px rgba(255,106,0,0.45); }
+  0%,100% { box-shadow: 0 0 0 0 rgba(242,94,0,0.0); }
+  50% { box-shadow: 0 0 50px -6px rgba(242,94,0,0.45); }
 }
 
 .reveal-up { animation: revealUp 0.9s cubic-bezier(0.22,1,0.36,1) both; }
@@ -315,18 +315,18 @@
 
 /* Card hover lift */
 .lux-card { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease; }
-.lux-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -24px rgba(255,106,0,0.4); }
+.lux-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -24px rgba(242,94,0,0.4); }
 
 /* Shimmer line divider */
 .shimmer-line {
-  height: 1px; background: linear-gradient(90deg, transparent, rgba(255,106,0,0.75), transparent);
+  height: 1px; background: linear-gradient(90deg, transparent, rgba(242,94,0,0.75), transparent);
   background-size: 200% 100%; animation: shimmerMove 4s linear infinite;
 }
 @keyframes shimmerMove { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* Status timeline pulse dot */
 .dot-live { animation: dotLive 1.6s ease-in-out infinite; }
-@keyframes dotLive { 0%,100% { box-shadow: 0 0 0 0 rgba(255,106,0,0.6); } 50% { box-shadow: 0 0 0 8px rgba(255,106,0,0); } }
+@keyframes dotLive { 0%,100% { box-shadow: 0 0 0 0 rgba(242,94,0,0.6); } 50% { box-shadow: 0 0 0 8px rgba(242,94,0,0); } }
 
 /* News ticker marquee — scrolls one full duplicated block then loops seamlessly */
 .animate-news-scroll { animation: newsScroll 38s linear infinite; }
@@ -344,10 +344,10 @@
 .fd-card {
   border-radius: 1.5rem; overflow: hidden; position: relative;
   box-shadow: 0 30px 60px -28px rgba(11,11,11,0.6);
-  border: 1px solid rgba(255,106,0,0.18);
+  border: 1px solid rgba(242,94,0,0.18);
   transition: transform .5s cubic-bezier(0.22,1,0.36,1), box-shadow .5s ease;
 }
-.fd-card:hover { box-shadow: 0 44px 80px -30px rgba(255,106,0,0.5); }
+.fd-card:hover { box-shadow: 0 44px 80px -30px rgba(242,94,0,0.5); }
 .fd-slash-r { transform: skewY(-4deg) translateY(-10px); }
 .fd-slash-l { transform: skewY(4deg) translateY(10px); }
 .fd-float-1 { animation: fdFloat 6s ease-in-out infinite; }
@@ -369,8 +369,8 @@
 @keyframes studioSpin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
 .studio-face {
   position: absolute; inset: 0; border-radius: 1.25rem; overflow: hidden;
-  border: 2px solid rgba(255,106,0,0.45);
-  box-shadow: 0 0 40px -8px rgba(255,106,0,0.4);
+  border: 2px solid rgba(242,94,0,0.45);
+  box-shadow: 0 0 40px -8px rgba(242,94,0,0.4);
   backface-visibility: hidden;
 }
 .studio-face img { width: 100%; height: 100%; object-fit: cover; }

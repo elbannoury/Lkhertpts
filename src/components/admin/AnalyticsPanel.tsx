@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { cms } from './cms';
+import CountUp from './CountUp';
+import { SaucerIcon } from '@/components/portal/Saucer';
 import { formatMAD } from '@/data/catalog';
 import { TrendingUp, Package, FolderTree, Users, ShoppingBag, MapPin, BarChart3 } from 'lucide-react';
 
@@ -9,11 +11,13 @@ const RANGE_LABEL: Record<Range, string> = { day: 'Daily', week: 'Weekly', month
 const AnalyticsPanel: React.FC = () => {
   const [a, setA] = useState<any>(null);
   const [range, setRange] = useState<Range>('day');
-  useEffect(() => { cms('cms_analytics').then((r) => setA(r.analytics)); }, []);
-  if (!a) return <p className="text-[#8D8D8D]">Loading insights…</p>;
+  const [failed, setFailed] = useState('');
+  useEffect(() => { cms('cms_analytics').then((r) => setA(r.analytics)).catch((e) => setFailed(e?.message || 'Could not load insights.')); }, []);
+  if (failed) return <p className="text-red-600">{failed}</p>;
+  if (!a) return <p className="flex items-center gap-3 text-[#8D8D8D]"><SaucerIcon size={36} className="pt-float" /> Loading insights…</p>;
 
   const cards = [
-    { label: 'Revenue (est.)', value: formatMAD(a.revenue), icon: TrendingUp },
+    { label: 'Revenue (est.)', value: a.revenue, format: formatMAD, icon: TrendingUp },
     { label: 'Orders', value: a.orders, icon: ShoppingBag },
     { label: 'Customers', value: a.customers, icon: Users },
     { label: 'Artworks', value: a.products, icon: Package },
@@ -32,10 +36,10 @@ const AnalyticsPanel: React.FC = () => {
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        {cards.map((c) => (
-          <div key={c.label} className="bg-white border border-[#eee] p-5 rounded-xl">
-            <c.icon size={18} className="text-[#6E44FF] mb-3" />
-            <p className="font-serif text-2xl">{c.value}</p>
+        {cards.map((c, i) => (
+          <div key={c.label} style={{ animationDelay: `${i * 80}ms` }} className="ops-card bg-white border border-[#eee] p-5 rounded-xl">
+            <c.icon size={18} className="text-[#F25E00] mb-3" />
+            <p className="font-serif text-2xl font-bold"><CountUp value={c.value} format={c.format} /></p>
             <p className="text-xs uppercase tracking-wide text-[#aaa] mt-1">{c.label}</p>
           </div>
         ))}
@@ -44,10 +48,10 @@ const AnalyticsPanel: React.FC = () => {
       {/* Orders chart with day / week / month / year toggle */}
       <div className="bg-white border border-[#eee] p-6 rounded-xl">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <h3 className="font-serif text-lg flex items-center gap-2"><BarChart3 size={17} className="text-[#6E44FF]" /> Orders · {RANGE_LABEL[range]}</h3>
+          <h3 className="font-serif text-lg flex items-center gap-2"><BarChart3 size={17} className="text-[#F25E00]" /> Orders · {RANGE_LABEL[range]}</h3>
           <div className="flex gap-1 bg-[#F4F1EA] rounded-lg p-1">
             {(['day', 'week', 'month', 'year'] as Range[]).map((r) => (
-              <button key={r} onClick={() => setRange(r)} className={`px-3 py-1.5 text-xs uppercase tracking-wide rounded-md transition ${range === r ? 'bg-[#6E44FF] text-white' : 'text-[#777] hover:text-[#1D1D1D]'}`}>
+              <button key={r} onClick={() => setRange(r)} className={`px-3 py-1.5 text-xs uppercase tracking-wide rounded-md transition ${range === r ? 'bg-[#F25E00] text-white' : 'text-[#777] hover:text-[#1D1D1D]'}`}>
                 {r === 'day' ? 'Day' : r === 'week' ? 'Week' : r === 'month' ? 'Month' : 'Year'}
               </button>
             ))}
@@ -64,7 +68,7 @@ const AnalyticsPanel: React.FC = () => {
                   </span>
                 </div>
                 <div
-                  className={`w-full rounded-t transition-all ${hasOrders ? 'bg-gradient-to-t from-[#6E44FF] to-[#9B7BFF]' : 'bg-[#EBE7DF] border-t border-dashed border-[#D8D2C6]'}`}
+                  className={`ops-bar w-full rounded-t transition-all ${hasOrders ? 'bg-gradient-to-t from-[#F25E00] to-[#FF8A3D]' : 'bg-[#EBE7DF] border-t border-dashed border-[#D8D2C6]'}`}
                   style={{ height: hasOrders ? `${(d.orders / maxVal) * 100}%` : '3%', minHeight: hasOrders ? 4 : 3 }}
                 />
                 <span className={`text-[9px] mt-1.5 truncate w-full text-center ${hasOrders ? 'text-[#777]' : 'text-[#bbb]'}`}>{fmtLabel(d.label)}</span>
@@ -80,7 +84,7 @@ const AnalyticsPanel: React.FC = () => {
           {a.topCities.length === 0 && <p className="text-sm text-[#bbb]">No data yet.</p>}
           {a.topCities.map((c: any) => (
             <div key={c.city} className="flex items-center justify-between text-sm border-b border-[#f4f4f4] py-1">
-              <span>{c.city}</span><span className="text-[#6E44FF] font-medium">{c.count}</span>
+              <span>{c.city}</span><span className="text-[#F25E00] font-medium">{c.count}</span>
             </div>
           ))}
         </div>

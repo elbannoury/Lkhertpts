@@ -32,7 +32,7 @@ const Breadcrumbs: React.FC<{ items: Crumb[]; className?: string }> = ({ items, 
                 {last ? (
                   <span aria-current="page" className="text-[#1D1D1D] dark:text-[#F4F1E9] font-medium">{c.label}</span>
                 ) : (
-                  <Link to={c.path} className="hover:text-[#FF6A00] transition-colors">{c.label}</Link>
+                  <Link to={c.path} className="hover:text-[#F25E00] transition-colors">{c.label}</Link>
                 )}
                 {!last && <span aria-hidden className="text-[#c9c1b5] rtl:rotate-180">›</span>}
               </li>

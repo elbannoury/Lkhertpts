@@ -43,14 +43,14 @@ const MessagesPanel: React.FC = () => {
         <div className="bg-white border border-[#eee] rounded-xl p-8 text-center text-[#8D8D8D]">No messages yet.</div>
       )}
       {messages.map((m) => (
-        <div key={m.id} className={`bg-white border rounded-xl p-4 ${m.is_read ? 'border-[#eee]' : 'border-[#6E44FF]'}`}>
+        <div key={m.id} className={`bg-white border rounded-xl p-4 ${m.is_read ? 'border-[#eee]' : 'border-[#F25E00]'}`}>
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 text-xs text-[#8D8D8D] mb-1.5 flex-wrap">
                 {m.name && <span className="flex items-center gap-1"><User size={12} /> {m.name}</span>}
                 {m.contact && <span className="flex items-center gap-1"><Phone size={12} /> {m.contact}</span>}
                 <span>{new Date(m.created_at).toLocaleString()}</span>
-                {!m.is_read && <span className="text-[#6E44FF] font-medium">New</span>}
+                {!m.is_read && <span className="text-[#F25E00] font-medium">New</span>}
               </div>
               <p className="text-sm text-[#1D1D1D] whitespace-pre-wrap">{m.message}</p>
               {m.page_url && <p className="text-xs text-[#bbb] mt-1.5 truncate">{m.page_url}</p>}

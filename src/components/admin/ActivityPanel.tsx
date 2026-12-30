@@ -29,7 +29,7 @@ const META: Record<string, { label: (d: any) => string; icon: any; tint: string 
   admin_password_changed: { label: () => `reset an admin password`, icon: ShieldCheck, tint: '#2563eb' },
   admin_deleted: { label: () => `removed an admin`, icon: ShieldCheck, tint: '#dc2626' },
   settings_updated: { label: () => `updated site settings`, icon: Settings, tint: '#7c3aed' },
-  challenge_saved: { label: (d) => `set up the challenge “${d?.title || ''}”`, icon: Trophy, tint: '#C9A23F' },
+  challenge_saved: { label: (d) => `set up the challenge “${d?.title || ''}”`, icon: Trophy, tint: '#D4A017' },
   affiliate_created: { label: (d) => `added affiliator “${d?.code || ''}”`, icon: Briefcase, tint: '#0891b2' },
   product_commission_set: { label: () => `set a product commission`, icon: Briefcase, tint: '#0891b2' },
   chat_deleted: { label: () => `removed a chat message`, icon: Activity, tint: '#dc2626' },
@@ -98,11 +98,11 @@ const ActivityPanel: React.FC = () => {
       <div className="flex flex-wrap items-center gap-2 mb-6">
         {FILTERS.map((f) => (
           <button key={f.id} onClick={() => setFilter(f.id)}
-            className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition ${filter === f.id ? 'bg-[#1D1D1D] text-white border-[#1D1D1D]' : 'border-[#ddd] text-[#777] hover:border-[#6E44FF]'}`}>
+            className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition ${filter === f.id ? 'bg-[#1D1D1D] text-white border-[#1D1D1D]' : 'border-[#ddd] text-[#777] hover:border-[#F25E00]'}`}>
             {f.label}
           </button>
         ))}
-        <button onClick={load} className="ml-auto flex items-center gap-1.5 text-sm text-[#666] hover:text-[#6E44FF]">
+        <button onClick={load} className="ml-auto flex items-center gap-1.5 text-sm text-[#666] hover:text-[#F25E00]">
           <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Refresh
         </button>
       </div>
@@ -136,7 +136,7 @@ const ActivityPanel: React.FC = () => {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-[#333] leading-snug">
                           <span className="font-semibold" style={{ color }}>{l.actor_name || 'Someone'}</span>
-                          {l.actor_role && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-white px-1.5 py-0.5 rounded" style={{ background: l.actor_role === 'owner' ? '#FF6A00' : '#6E44FF' }}>{l.actor_role}</span>}
+                          {l.actor_role && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-white px-1.5 py-0.5 rounded" style={{ background: l.actor_role === 'owner' ? '#F25E00' : '#F25E00' }}>{l.actor_role}</span>}
                           <span className="text-[#555]"> {m ? m.label(l.detail) : l.event.replace(/_/g, ' ')}</span>
                         </p>
                         <p className="text-[11px] text-[#aaa] mt-1 flex items-center gap-1.5">

@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
-import Hero from '@/components/sections/Hero';
 import Categories from '@/components/sections/Categories';
+import PortalHero from '@/components/portal/PortalHero';
+import ArWall from '@/components/portal/ArWall';
+import { MeteorProducts, LimitedEditions } from '@/components/portal/Meteors';
 import Rooms from '@/components/sections/Rooms';
 import ProductRow from '@/components/sections/ProductRow';
 import Inspiration from '@/components/sections/Inspiration';
 import VideoShowcase from '@/components/sections/VideoShowcase';
 import FeaturedDesigns from '@/components/sections/FeaturedDesigns';
-import SomePaintings from '@/components/sections/SomePaintings';
 import StudioSection from '@/components/sections/StudioSection';
 import AlwaysFresh from '@/components/sections/AlwaysFresh';
 import Partners from '@/components/sections/Partners';
@@ -51,13 +52,13 @@ const AppLayout: React.FC = () => {
 
   return (
     <div>
-      <Hero />
+      <PortalHero products={lovedProducts} />
+      <div className="dark bg-[#0B0B0B] border-y border-[#D4A017]/20"><TrustStrip /></div>
+      <Categories products={products} />
+      <ArWall products={lovedProducts} />
+      <MeteorProducts products={lovedProducts} />
       <NewsTicker />
-      <TrustStrip />
-
       <FeaturedDesigns />
-      <SomePaintings products={lovedProducts} />
-      <Categories />
 
       <ProductRow eyebrow={t('best.eyebrow')} title={t('best.title')} products={tagged('bestseller')} link="/collections/best-sellers" />
       <StudioSection />
@@ -94,15 +95,7 @@ const AppLayout: React.FC = () => {
         </div>
       </section>
 
-      {/* ===== LIMITED EDITIONS ===== */}
-      <section className="bg-[#0B0B0B] py-28 text-center border-t border-[#FF6A00]/20">
-        <p className="text-xs tracking-[0.3em] uppercase text-[#FF6A00] mb-4">{t('limited.eyebrow')}</p>
-        <h2 className="font-serif text-4xl md:text-5xl pk-grad-text mb-5">{t('limited.title')}</h2>
-        <p className="text-[#9a9a9a] max-w-md mx-auto mb-8">{t('limited.sub')}</p>
-        <Link to="/collections/limited-editions" className="inline-block btn-pk px-10 py-4 text-xs uppercase">
-          {t('limited.cta')}
-        </Link>
-      </section>
+      <LimitedEditions products={products} />
     </div>
   );
 };

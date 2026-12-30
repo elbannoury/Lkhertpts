@@ -68,7 +68,7 @@ const WelcomePopup: React.FC = () => {
       onClick={close}
     >
       <div
-        className="relative w-full max-w-md bg-[#FBF8F2] dark:bg-[#141414] text-[#141414] dark:text-[#F4F1E9] rounded-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
+        className="relative w-full max-w-md bg-[#FAF7F2] dark:bg-[#141414] text-[#141414] dark:text-[#F4F1E9] rounded-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -92,7 +92,7 @@ const WelcomePopup: React.FC = () => {
           {settings.popup_discount_code && (
             <button
               onClick={copyCode}
-              className="mb-5 inline-flex items-center gap-2 border border-dashed border-[#6E44FF] text-[#6E44FF] rounded-full px-4 py-2 text-sm tracking-wide"
+              className="mb-5 inline-flex items-center gap-2 border border-dashed border-[#F25E00] text-[#F25E00] rounded-full px-4 py-2 text-sm tracking-wide"
             >
               {settings.popup_discount_code}
               {copied ? <Check size={14} /> : <Copy size={14} />}

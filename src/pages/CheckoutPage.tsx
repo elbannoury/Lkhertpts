@@ -182,7 +182,7 @@ const CheckoutPage: React.FC = () => {
               </span>
             </label>
             {error && <p className="text-red-500 text-sm">{error}</p>}
-            <button disabled={submitting} className="w-full bg-[#1D1D1D] text-white py-4 text-xs tracking-[0.25em] uppercase hover:bg-[#6E44FF] transition-colors disabled:opacity-50">
+            <button disabled={submitting} className="w-full bg-[#1D1D1D] text-white py-4 text-xs tracking-[0.25em] uppercase hover:bg-[#F25E00] transition-colors disabled:opacity-50">
               {submitting ? (en ? 'Placing order…' : 'جارٍ تأكيد الطلب…') : (en ? 'Confirm Order' : 'تأكيد الطلب')}
             </button>
           </form>

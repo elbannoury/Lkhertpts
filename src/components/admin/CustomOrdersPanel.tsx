@@ -118,7 +118,7 @@ const CustomOrdersPanel: React.FC = () => {
                 <select value={r.status} onChange={(e) => setReqStatus(r.id, e.target.value)} disabled={saving === r.id} className="border border-[#ddd] px-3 py-2 text-sm rounded-lg disabled:opacity-50">
                   {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
                 </select>
-                {saving === r.id && <span className="text-[11px] text-[#6E44FF]">Saving…</span>}
+                {saving === r.id && <span className="text-[11px] text-[#F25E00]">Saving…</span>}
                 {r.phone && (
                   <a href={`https://wa.me/${r.phone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#1FBF6B] underline whitespace-nowrap">
                     WhatsApp

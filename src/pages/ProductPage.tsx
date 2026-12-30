@@ -148,7 +148,7 @@ const ProductPage: React.FC = () => {
           path={`/products/${handle || ''}`}
         />
         <div className="py-32 max-w-md mx-auto text-center px-6">
-          <AlertCircle size={40} className="mx-auto text-[#FF6A00] mb-5" />
+          <AlertCircle size={40} className="mx-auto text-[#F25E00] mb-5" />
           <h1 className="font-serif text-2xl text-[#1D1D1D] dark:text-[#F4F1E9] mb-3">
             {loadState === 'not-found'
               ? (en ? 'This piece could not be found' : 'تعذر العثور على هذه القطعة')
@@ -163,7 +163,7 @@ const ProductPage: React.FC = () => {
                 ? 'We couldn\u2019t load this product right now. Please try again in a moment.'
                 : 'تعذر تحميل هذا المنتج حالياً. يرجى المحاولة مرة أخرى بعد قليل.')}
           </p>
-          <Link to="/shop" className="inline-block px-8 py-3 bg-[#1D1D1D] text-white text-xs tracking-[0.2em] uppercase rounded-lg hover:bg-[#FF6A00] transition-colors">
+          <Link to="/shop" className="inline-block px-8 py-3 bg-[#1D1D1D] text-white text-xs tracking-[0.2em] uppercase rounded-lg hover:bg-[#F25E00] transition-colors">
             {en ? 'Back to Shop' : 'العودة للمتجر'}
           </Link>
         </div>
@@ -281,7 +281,7 @@ const ProductPage: React.FC = () => {
                   key={i}
                   onClick={() => setActiveImage(i)}
                   aria-label={`${product.name} ${i + 1}`}
-                  className={`bg-[#F2ECE6] dark:bg-[#161616] rounded-xl overflow-hidden aspect-square flex items-center justify-center border-2 transition-colors ${activeImage === i ? 'border-[#FF6A00]' : 'border-transparent hover:border-[#FF6A00]/40'}`}
+                  className={`bg-[#F2ECE6] dark:bg-[#161616] rounded-xl overflow-hidden aspect-square flex items-center justify-center border-2 transition-colors ${activeImage === i ? 'border-[#F25E00]' : 'border-transparent hover:border-[#F25E00]/40'}`}
                 >
                   <img
                     src={img}
@@ -318,7 +318,7 @@ const ProductPage: React.FC = () => {
         </div>
 
         <div>
-          {product.product_type && <p className="text-xs tracking-[0.2em] uppercase text-[#FF6A00] mb-2">{product.product_type}</p>}
+          {product.product_type && <p className="text-xs tracking-[0.2em] uppercase text-[#F25E00] mb-2">{product.product_type}</p>}
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1D1D1D] dark:text-[#F4F1E9] leading-tight">{product.name}</h1>
 
           <div className="mt-5 flex items-baseline gap-3 flex-wrap">
@@ -343,7 +343,7 @@ const ProductPage: React.FC = () => {
                   const selected = size === s;
                   return (
                     <button key={s} onClick={() => onSize(s)} aria-pressed={selected}
-                      className={`min-w-[108px] px-4 py-3 rounded-xl border-2 text-center transition-all ${selected ? 'border-[#FF6A00] bg-[#FF6A00]/10 shadow-[0_10px_24px_-14px_rgba(255,106,0,0.7)]' : 'border-[#e5ded3] dark:border-[#2a2a2a] hover:border-[#FF6A00]/60'}`}>
+                      className={`min-w-[108px] px-4 py-3 rounded-xl border-2 text-center transition-all ${selected ? 'border-[#F25E00] bg-[#F25E00]/10 shadow-[0_10px_24px_-14px_rgba(242,94,0,0.7)]' : 'border-[#e5ded3] dark:border-[#2a2a2a] hover:border-[#F25E00]/60'}`}>
                       <span className="block text-sm font-semibold text-[#1D1D1D] dark:text-[#F4F1E9]">{formatSize(s, l)}</span>
                       {sPrice > 0 && <span className="block text-xs text-[#8D8D8D] mt-0.5">{formatMAD(sPrice)}</span>}
                     </button>
@@ -359,7 +359,7 @@ const ProductPage: React.FC = () => {
               <div className="flex flex-wrap gap-2.5">
                 {materials.map((m) => (
                   <button key={m} onClick={() => onMat(m)} aria-pressed={material === m}
-                    className={`px-4 py-3 text-sm rounded-xl border-2 transition-colors ${material === m ? 'border-[#FF6A00] bg-[#FF6A00]/10' : 'border-[#e5ded3] dark:border-[#2a2a2a] hover:border-[#FF6A00]/60'}`}>
+                    className={`px-4 py-3 text-sm rounded-xl border-2 transition-colors ${material === m ? 'border-[#F25E00] bg-[#F25E00]/10' : 'border-[#e5ded3] dark:border-[#2a2a2a] hover:border-[#F25E00]/60'}`}>
                     {m}
                   </button>
                 ))}
@@ -375,9 +375,9 @@ const ProductPage: React.FC = () => {
                   const on = addons[a.label];
                   return (
                     <button key={a.label} onClick={() => toggleAddon(a.label)} aria-pressed={!!on}
-                      className={`px-4 py-3 text-sm border-2 rounded-xl transition-colors flex items-center gap-2 ${on ? 'bg-[#FF6A00] text-white border-[#FF6A00]' : 'border-[#e5ded3] dark:border-[#2a2a2a] hover:border-[#FF6A00]'}`}>
+                      className={`px-4 py-3 text-sm border-2 rounded-xl transition-colors flex items-center gap-2 ${on ? 'bg-[#F25E00] text-white border-[#F25E00]' : 'border-[#e5ded3] dark:border-[#2a2a2a] hover:border-[#F25E00]'}`}>
                       {a.label}
-                      {a.price > 0 && <span className={`text-xs ${on ? 'text-white/85' : 'text-[#FF6A00]'}`}>+{formatMAD(a.price)}</span>}
+                      {a.price > 0 && <span className={`text-xs ${on ? 'text-white/85' : 'text-[#F25E00]'}`}>+{formatMAD(a.price)}</span>}
                     </button>
                   );
                 })}
@@ -402,10 +402,10 @@ const ProductPage: React.FC = () => {
           </button>
 
           <ul className="mt-8 grid gap-3 text-sm text-[#5f5a52] dark:text-[#bdb9ad]">
-            <li className="flex items-center gap-3"><Truck size={18} className="text-[#FF6A00] shrink-0" /> {en ? 'Free delivery across Morocco · 3–5 business days' : 'توصيل مجاني لكل مدن المغرب · 3 إلى 5 أيام عمل'}</li>
-            <li className="flex items-center gap-3"><Wallet size={18} className="text-[#FF6A00] shrink-0" /> {en ? 'Pay 50% now, 50% on delivery' : 'ادفع 50% الآن و50% عند الاستلام'}</li>
-            <li className="flex items-center gap-3"><RotateCcw size={18} className="text-[#FF6A00] shrink-0" /> {en ? '7-day exchange · print quality guaranteed' : 'استبدال خلال 7 أيام · جودة الطباعة مضمونة'}</li>
-            <li className="flex items-center gap-3"><ShieldCheck size={18} className="text-[#FF6A00] shrink-0" /> {en ? 'Order confirmed by phone before production' : 'نؤكد طلبك هاتفياً قبل التنفيذ'}</li>
+            <li className="flex items-center gap-3"><Truck size={18} className="text-[#F25E00] shrink-0" /> {en ? 'Free delivery across Morocco · 3–5 business days' : 'توصيل مجاني لكل مدن المغرب · 3 إلى 5 أيام عمل'}</li>
+            <li className="flex items-center gap-3"><Wallet size={18} className="text-[#F25E00] shrink-0" /> {en ? 'Pay 50% now, 50% on delivery' : 'ادفع 50% الآن و50% عند الاستلام'}</li>
+            <li className="flex items-center gap-3"><RotateCcw size={18} className="text-[#F25E00] shrink-0" /> {en ? '7-day exchange · print quality guaranteed' : 'استبدال خلال 7 أيام · جودة الطباعة مضمونة'}</li>
+            <li className="flex items-center gap-3"><ShieldCheck size={18} className="text-[#F25E00] shrink-0" /> {en ? 'Order confirmed by phone before production' : 'نؤكد طلبك هاتفياً قبل التنفيذ'}</li>
           </ul>
 
           <ProductDetails

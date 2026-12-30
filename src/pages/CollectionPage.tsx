@@ -161,8 +161,8 @@ const CollectionPage: React.FC = () => {
         </div>
       ) : (
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-16 pb-6 text-center">
-          {category?.icon && <img src={category.icon} alt="" className="w-20 h-20 rounded-full object-cover border-2 border-[#C9A23F] bg-black mx-auto mb-5 shadow-md" />}
-          <p className="text-xs tracking-[0.3em] uppercase text-[#FF6A00] mb-3">{en ? 'PITSIKY Collection' : 'مجموعة بيتسيكي'}</p>
+          {category?.icon && <img src={category.icon} alt="" className="w-20 h-20 rounded-full object-cover border-2 border-[#D4A017] bg-black mx-auto mb-5 shadow-md" />}
+          <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-3">{en ? 'PITSIKY Collection' : 'مجموعة بيتسيكي'}</p>
           <h1 className="font-serif text-4xl md:text-6xl text-[#1D1D1D] dark:text-[#F4F1E9]">{(en ? category?.title : category?.title_ar || category?.title) || (en ? 'Collection' : 'مجموعة')}</h1>
           {(en ? category?.title_ar : category?.title_ar ? category?.title : '') && <p className="font-serif text-2xl text-[#8D8D8D] mt-2" dir={en ? 'rtl' : 'ltr'}>{en ? category?.title_ar : category?.title}</p>}
         </div>
@@ -192,7 +192,7 @@ const CollectionPage: React.FC = () => {
           <div className="flex flex-wrap gap-2.5 pt-6 pb-2">
             <button
               onClick={() => setActiveSub(null)}
-              className={`px-5 py-2 rounded-full text-sm transition-colors ${!activeSub ? 'bg-[#FF6A00] text-white border border-[#FF6A00]' : 'border border-[#E0D8CF] text-[#555] hover:border-[#FF6A00] hover:text-[#FF6A00]'}`}
+              className={`px-5 py-2 rounded-full text-sm transition-colors ${!activeSub ? 'bg-[#F25E00] text-white border border-[#F25E00]' : 'border border-[#E0D8CF] text-[#555] hover:border-[#F25E00] hover:text-[#F25E00]'}`}
             >
               {en ? 'All' : 'الكل'}
             </button>
@@ -203,7 +203,7 @@ const CollectionPage: React.FC = () => {
                 <button
                   key={s.id}
                   onClick={() => setActiveSub(s.id)}
-                  className={`ps-1.5 pe-5 py-1.5 rounded-full text-sm transition-colors flex items-center gap-2 ${active ? 'bg-[#FF6A00] text-white border border-[#FF6A00]' : 'border border-[#E0D8CF] text-[#555] hover:border-[#FF6A00] hover:text-[#FF6A00]'}`}
+                  className={`ps-1.5 pe-5 py-1.5 rounded-full text-sm transition-colors flex items-center gap-2 ${active ? 'bg-[#F25E00] text-white border border-[#F25E00]' : 'border border-[#E0D8CF] text-[#555] hover:border-[#F25E00] hover:text-[#F25E00]'}`}
                 >
                   {chipImg
                     ? <img src={chipImg} alt="" className="w-7 h-7 rounded-full object-cover bg-black border border-white/40" />
@@ -223,7 +223,7 @@ const CollectionPage: React.FC = () => {
         ) : visible.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-[#8D8D8D] mb-4">{en ? 'New pieces for this collection are arriving soon.' : 'لوحات جديدة لهذه المجموعة قادمة قريباً.'}</p>
-            <Link to="/" className="text-[#FF6A00] text-sm tracking-[0.15em] uppercase">{en ? 'Explore the gallery' : 'اكتشف المعرض'}</Link>
+            <Link to="/" className="text-[#F25E00] text-sm tracking-[0.15em] uppercase">{en ? 'Explore the gallery' : 'اكتشف المعرض'}</Link>
           </div>
         ) : (
           <>

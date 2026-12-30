@@ -105,10 +105,10 @@ const ChallengeBoard: React.FC<{
   return (
     <div className="bg-white border border-[#eee] rounded-xl p-4 mb-4">
       <div className="flex items-center gap-2 mb-3">
-        <Trophy size={16} className="text-[#C9A23F]" />
+        <Trophy size={16} className="text-[#D4A017]" />
         <h3 className="font-serif text-lg">Team Challenges</h3>
         {owner && (
-          <button onClick={() => setEditing(emptyChallenge())} className="ml-auto text-xs bg-[#C9A23F] text-black font-medium px-3 py-1.5 rounded-lg flex items-center gap-1 hover:bg-[#E8C766]">
+          <button onClick={() => setEditing(emptyChallenge())} className="ml-auto text-xs bg-[#D4A017] text-black font-medium px-3 py-1.5 rounded-lg flex items-center gap-1 hover:bg-[#E8C766]">
             <Plus size={13} /> New
           </button>
         )}
@@ -124,7 +124,7 @@ const ChallengeBoard: React.FC<{
           const done = c.progress >= c.goal_target;
           const daysLeft = c.ends_at ? Math.ceil((new Date(c.ends_at).getTime() - Date.now()) / 86400000) : null;
           return (
-            <div key={c.id} className={`rounded-xl border p-3.5 ${done ? 'border-emerald-300 bg-emerald-50' : 'border-[#f0ece2] bg-[#FAF8F5]'}`}>
+            <div key={c.id} className={`rounded-xl border p-3.5 ${done ? 'border-emerald-300 bg-emerald-50' : 'border-[#f0ece2] bg-[#FAF7F2]'}`}>
               <div className="flex items-start gap-2">
                 <div className="flex-1">
                   <p className="font-medium text-[#222] flex items-center gap-1.5">
@@ -144,12 +144,12 @@ const ChallengeBoard: React.FC<{
               <div className="mt-2.5">
                 <div className="flex items-center justify-between text-xs mb-1">
                   <span className="text-[#888]">{goalLabel[c.goal_type] || 'Goal'}</span>
-                  <span className="font-semibold" style={{ color: done ? '#059669' : '#C9A23F' }}>
+                  <span className="font-semibold" style={{ color: done ? '#059669' : '#D4A017' }}>
                     {fmtMetric(c.goal_type, c.progress)} / {fmtMetric(c.goal_type, c.goal_target)}
                   </span>
                 </div>
                 <div className="h-2.5 rounded-full bg-[#ece6da] overflow-hidden">
-                  <div className="h-full rounded-full transition-all duration-700" style={{ width: pct + '%', background: done ? 'linear-gradient(90deg,#34d399,#059669)' : 'linear-gradient(90deg,#E8C766,#C9A23F)' }} />
+                  <div className="h-full rounded-full transition-all duration-700" style={{ width: pct + '%', background: done ? 'linear-gradient(90deg,#34d399,#059669)' : 'linear-gradient(90deg,#E8C766,#D4A017)' }} />
                 </div>
                 <div className="flex items-center justify-between mt-1.5 text-[11px] text-[#aaa]">
                   <span>{pct}% complete · auto-counted live</span>
@@ -171,7 +171,7 @@ const ChallengeBoard: React.FC<{
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setEditing(null)}>
           <div className="bg-white w-full max-w-md p-6 rounded-xl max-h-[90vh] overflow-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-serif text-xl flex items-center gap-2"><Trophy size={18} className="text-[#C9A23F]" /> {editing.id ? 'Edit' : 'New'} Challenge</h3>
+              <h3 className="font-serif text-xl flex items-center gap-2"><Trophy size={18} className="text-[#D4A017]" /> {editing.id ? 'Edit' : 'New'} Challenge</h3>
               <button onClick={() => setEditing(null)}><X size={18} /></button>
             </div>
             <div className="space-y-3">
@@ -194,7 +194,7 @@ const ChallengeBoard: React.FC<{
             </div>
             <div className="flex justify-end gap-3 mt-5">
               <button onClick={() => setEditing(null)} className="px-4 py-2 text-sm text-[#8D8D8D]">Cancel</button>
-              <button disabled={busy || !editing.title?.trim()} onClick={save} className="bg-[#C9A23F] text-black font-medium px-5 py-2 text-sm rounded-lg disabled:opacity-50 hover:bg-[#E8C766]">{busy ? 'Saving…' : 'Share with team'}</button>
+              <button disabled={busy || !editing.title?.trim()} onClick={save} className="bg-[#D4A017] text-black font-medium px-5 py-2 text-sm rounded-lg disabled:opacity-50 hover:bg-[#E8C766]">{busy ? 'Saving…' : 'Share with team'}</button>
             </div>
           </div>
         </div>
@@ -401,7 +401,7 @@ const ChatPanel: React.FC = () => {
 
 
 
-          <div ref={scrollRef} onScroll={onScroll} className="flex-1 overflow-y-auto px-5 py-4 space-y-3 bg-[#FAF8F5]">
+          <div ref={scrollRef} onScroll={onScroll} className="flex-1 overflow-y-auto px-5 py-4 space-y-3 bg-[#FAF7F2]">
             {messages.length === 0 && <p className="text-center text-[#bbb] text-sm mt-10">No messages yet. Say hello to your team.</p>}
             {messages.map((m) => {
               const mine = m.admin_id === meId;
@@ -480,7 +480,7 @@ const ChatPanel: React.FC = () => {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Message your team…"
-              className="flex-1 border border-[#ddd] rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#7C3AED]"
+              className="flex-1 border border-[#ddd] rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#F25E00]"
             />
             <button type="submit" disabled={sending || !text.trim()} className="btn-aurora px-5 py-2.5 text-sm flex items-center gap-1.5 disabled:opacity-50">
               <Send size={15} /> Send

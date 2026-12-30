@@ -1,0 +1,119 @@
+/* PITSIKY space portal. Brand only: cream, orange, black, gold. */
+:root { --pk-cream:#FAF7F2; --pk-gold:#D4A017; }
+
+.pt-planet-img, .pt-room { display:block; width:100%; height:100%; object-fit:cover; }
+
+/* Deep space backdrop */
+.pt-space { background:
+  radial-gradient(60% 55% at 28% 45%, rgba(242,94,0,.20), transparent 70%),
+  radial-gradient(40% 40% at 85% 10%, rgba(212,160,23,.12), transparent 70%),
+  radial-gradient(50% 45% at 70% 100%, rgba(242,94,0,.10), transparent 70%), #0B0B0B; }
+.pt-title-glow { text-shadow:0 0 34px rgba(242,94,0,.75); }
+.pt-comet { position:absolute; top:8%; left:100%; width:170px; height:1.5px; rotate:-28deg; pointer-events:none;
+  background:linear-gradient(90deg,#FFE3A3,transparent); animation:ptComet 9s linear infinite; opacity:0; }
+.pt-comet-2 { top:38%; animation-delay:4.5s; width:110px; }
+@keyframes ptComet { 0% { transform:translateX(0); opacity:0; } 2% { opacity:1; } 18% { transform:translateX(-120vw); opacity:0; } 100% { opacity:0; } }
+
+/* Galaxy portal: the room sits in the eye of the vortex */
+.pt-portal { position:relative; aspect-ratio:1; width:100%; max-width:44rem; margin-inline:auto; perspective:1100px; }
+.pt-disc { position:absolute; top:0; left:-12%; width:124%; height:100%; pointer-events:none; }
+.pt-disc-front { z-index:12; }
+/* the window itself is turned in space; rims behind it give it thickness */
+.pt-tilt { position:absolute; inset:0; z-index:5; transform-style:preserve-3d;
+  transform:rotateY(calc(-22deg + var(--mx, 0) * 24deg)) rotateX(calc(10deg - var(--my, 0) * 18deg));
+  transition:transform .35s ease-out; animation:ptSway 9s ease-in-out infinite; }
+@keyframes ptSway { 50% { translate:0 -10px; rotate:y 7deg; } }
+.pt-depth { position:absolute; inset:19.5%; border-radius:50%; border:6px solid #7a3300; transform:translateZ(-30px); }
+.pt-depth-2 { border-color:#3a1a02; transform:translateZ(-60px); box-shadow:0 0 50px rgba(242,94,0,.5); }
+.pt-portal-view { position:absolute; inset:20%; border-radius:50%; overflow:hidden; background:#0B0B0B; }
+.pt-portal-view img { animation:ptBreathe 12s ease-in-out infinite; }
+@keyframes ptBreathe { 0%,100% { transform:scale(1.04); } 50% { transform:scale(1.14); } }
+.pt-horizon { position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 45px 18px #0B0B0B, inset 0 0 90px 20px rgba(242,94,0,.35); }
+.pt-ring { position:absolute; inset:18.6%; z-index:11; border-radius:50%; pointer-events:none;
+  background:conic-gradient(from var(--pt-a,0deg), #F25E00, #FFE3A3, #D4A017 25%, transparent 45%, #F25E00 60%, transparent 85%, #F25E00);
+  -webkit-mask:radial-gradient(closest-side, transparent 93%, #000 96%, #000 98%, transparent 100%);
+          mask:radial-gradient(closest-side, transparent 93%, #000 96%, #000 98%, transparent 100%);
+  animation:ptRing 3.5s linear infinite reverse; }
+.pt-glow { position:absolute; inset:20%; border-radius:50%; box-shadow:0 0 70px 22px rgba(242,94,0,.55); animation:ptGlow 4s ease-in-out infinite; pointer-events:none; }
+@property --pt-a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+@keyframes ptRing { to { --pt-a:360deg; } }
+@keyframes ptGlow { 50% { opacity:.55; } }
+
+/* Swallow transition */
+.pt-warp { position:fixed; inset:0; z-index:90; overflow:hidden; animation:ptFade .25s ease both; background:rgba(11,11,11,.9); }
+.pt-warp-galaxy { position:absolute; left:50%; top:50%; width:150vmax; height:150vmax; translate:-50% -50%; animation:ptSwallow 1.15s cubic-bezier(.6,0,.9,.4) both; }
+.pt-warp-hole { position:absolute; left:50%; top:50%; width:20vmax; height:20vmax; translate:-50% -50%; border-radius:50%; background:#0B0B0B; box-shadow:0 0 80px 40px #0B0B0B; animation:ptHole 1.15s cubic-bezier(.7,0,.85,.3) both; }
+@keyframes ptFade { from { opacity:0; } }
+@keyframes ptSwallow { from { scale:.35; rotate:0deg; } to { scale:1.5; rotate:-200deg; } }
+@keyframes ptHole { from { scale:0; } to { scale:8; } }
+.pt-beam { position:absolute; z-index:1; left:38%; top:19%; width:26%; height:38%; pointer-events:none; mix-blend-mode:screen;
+  background:linear-gradient(rgba(255,170,60,.55), transparent); clip-path:polygon(38% 0, 62% 0, 100% 100%, 0 100%); animation:ptBeam 3s ease-in-out infinite; }
+@keyframes ptBeam { 0%,100% { opacity:.25; } 50% { opacity:.8; } }
+
+/* Floating cards and asteroids */
+.pt-float { animation:ptFloat 6s ease-in-out infinite; }
+@keyframes ptFloat { 0%,100% { translate:0 0; } 50% { translate:0 -14px; } }
+.pt-rock { position:absolute; border-radius:42% 58% 63% 37%/45% 40% 60% 55%; background:radial-gradient(circle at 30% 28%, #6a564a, #1b1512 65%); box-shadow:inset -4px -5px 10px rgba(242,94,0,.45); animation:ptFloat 7s ease-in-out infinite; pointer-events:none; }
+.pt-twinkle { color:#F25E00; animation:ptTwinkle 2.6s ease-in-out infinite; }
+@keyframes ptTwinkle { 50% { opacity:.2; scale:.7; } }
+
+/* Planets */
+.pt-planet { position:relative; aspect-ratio:1; }
+.pt-planet-body { position:absolute; inset:8%; border-radius:50%; overflow:hidden; box-shadow:0 0 34px -6px rgba(242,94,0,.65); transition:scale .4s ease; }
+.pt-planet-body img { scale:1.04; }
+.pt-planet-body::after { content:''; position:absolute; inset:0; border-radius:50%; box-shadow:inset -12px -14px 30px rgba(0,0,0,.35), inset 8px 8px 20px rgba(255,255,255,.18); }
+.pt-orbit { position:absolute; inset:-2% -6%; border:1px solid rgba(242,94,0,.55); border-radius:50%; rotate:-18deg; scale:1 .42; pointer-events:none; }
+.pt-moon { position:absolute; width:11px; height:11px; border-radius:50%; background:#F25E00; offset-path:ellipse(56% 21% at 50% 50%); rotate:0deg; animation:ptOrbit 14s linear infinite; }
+.pt-orbit-wrap { position:absolute; inset:0; rotate:-18deg; pointer-events:none; }
+@keyframes ptOrbit { from { offset-distance:0%; } to { offset-distance:100%; } }
+a:hover .pt-planet-body { scale:1.07; }
+
+/* Meteor product cards on black */
+.pt-meteor { animation:ptFloat 7s ease-in-out infinite; }
+.pt-meteor:hover, .pt-meteor:focus-within { animation-play-state:paused; }
+.pt-meteor .card3d-inner { background:linear-gradient(180deg,#171310,#0B0B0B); border-color:rgba(212,160,23,.28); }
+.pt-meteor:hover .card3d-inner { border-color:#F25E00; box-shadow:0 0 44px -8px rgba(242,94,0,.7); }
+.pt-meteor h3 { color:#F4F1E9 !important; }
+.pt-meteor .pt-price { color:#FF8A3D !important; }
+
+/* AR scan */
+.pt-scan { position:absolute; inset-inline:6%; height:2px; background:linear-gradient(90deg,transparent,#F25E00,transparent); box-shadow:0 0 18px 4px rgba(242,94,0,.55); animation:ptScan 3.2s ease-in-out infinite; }
+@keyframes ptScan { 0%,100% { top:8%; } 50% { top:90%; } }
+.pt-glyph { color:#F25E00; animation:ptTwinkle 3.4s ease-in-out infinite; }
+
+/* Rocket */
+.pt-rocket { animation:ptRocket 3.4s ease-in-out infinite; }
+@keyframes ptRocket { 0%,100% { transform:translate(0,4px) rotate(45deg); } 50% { transform:translate(-6px,-8px) rotate(45deg); } }
+.pt-tick { animation:ptTick .45s ease; }
+@keyframes ptTick { from { transform:translateY(-8px); opacity:0; } }
+
+/* Saucer cart */
+.pt-flyer { position:fixed; z-index:80; width:64px; height:64px; border-radius:14px; object-fit:cover; pointer-events:none; box-shadow:0 0 30px rgba(242,94,0,.8); }
+.pt-catch { animation:ptCatch .6s ease; }
+@keyframes ptCatch { 30% { transform:scale(1.35) rotate(-12deg); filter:drop-shadow(0 0 10px #F25E00); } 60% { transform:scale(.92) rotate(8deg); } }
+
+/* Scroll reveal */
+.pt-reveal { opacity:0; transform:translateY(36px); transition:opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+.pt-reveal.in { opacity:1; transform:none; }
+
+/* Dashboards */
+.ops-enter > * { animation:opsIn .55s cubic-bezier(.22,1,.36,1) both; }
+.ops-enter > *:nth-child(2) { animation-delay:.08s; }
+.ops-enter > *:nth-child(3) { animation-delay:.16s; }
+.ops-enter > *:nth-child(n+4) { animation-delay:.24s; }
+.ops-card { animation:opsIn .55s cubic-bezier(.22,1,.36,1) both; transition:translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ops-card:hover { translate:0 -4px; border-color:rgba(242,94,0,.5); box-shadow:0 18px 34px -22px rgba(242,94,0,.8); }
+@keyframes opsIn { from { opacity:0; transform:translateY(18px); } }
+.ops-nav { animation:opsSlide .45s ease both; }
+@keyframes opsSlide { from { opacity:0; translate:-12px 0; } }
+.ops-bar { transform-origin:bottom; animation:opsBar .8s cubic-bezier(.22,1,.36,1) both; }
+@keyframes opsBar { from { transform:scaleY(0); } }
+.ops-badge { animation:dotLive 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; transition-duration:.01ms !important; }
+  .pt-reveal { opacity:1; transform:none; }
+}
+
+/* No hover on touch screens to pause the drift, so keep buy buttons still */
+@media (hover: none) { .pt-meteor { animation: none; } }

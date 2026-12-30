@@ -25,12 +25,12 @@ const NewsTicker: React.FC = () => {
       {settings.news_image ? (
         <img src={settings.news_image} alt="" className="h-6 w-auto object-contain rounded-sm" />
       ) : (
-        <Sparkles size={15} className="text-[#FF6A00]" />
+        <Sparkles size={15} className="text-[#F25E00]" />
       )}
       <span className="text-[13px] tracking-[0.14em] uppercase text-[#F4F1E9] font-medium whitespace-nowrap">
         {text}
       </span>
-      <span className="text-[#FF6A00]">◆</span>
+      <span className="text-[#F25E00]">◆</span>
     </span>
   );
 
@@ -38,7 +38,7 @@ const NewsTicker: React.FC = () => {
   const segments = Array.from({ length: 8 });
 
   return (
-    <div className="relative bg-[#0B0B0B] border-y border-[#FF6A00]/25 overflow-hidden py-2.5">
+    <div className="relative bg-[#0B0B0B] border-y border-[#F25E00]/25 overflow-hidden py-2.5">
       <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#0B0B0B] to-transparent z-10" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#0B0B0B] to-transparent z-10" />
       <div className="flex w-max animate-news-scroll" dir="ltr">

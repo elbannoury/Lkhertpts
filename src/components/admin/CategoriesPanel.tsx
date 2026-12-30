@@ -81,8 +81,8 @@ const ProductManager: React.FC<{ cat: Cat; onClose: () => void }> = ({ cat, onCl
               const on = selected.has(p.id);
               const img = Array.isArray(p.images) && p.images[0];
               return (
-                <button key={p.id} onClick={() => toggle(p.id)} className={`w-full flex items-center gap-3 p-2 rounded-lg text-left transition-colors ${on ? 'bg-[#FBF6EA] border border-[#C9A23F]' : 'border border-transparent hover:bg-[#FAF8F5]'}`}>
-                  <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 ${on ? 'bg-[#C9A23F] text-black' : 'border border-[#ccc]'}`}>{on && <Check size={13} />}</div>
+                <button key={p.id} onClick={() => toggle(p.id)} className={`w-full flex items-center gap-3 p-2 rounded-lg text-left transition-colors ${on ? 'bg-[#FBF6EA] border border-[#D4A017]' : 'border border-transparent hover:bg-[#FAF7F2]'}`}>
+                  <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 ${on ? 'bg-[#D4A017] text-black' : 'border border-[#ccc]'}`}>{on && <Check size={13} />}</div>
                   {img ? <img src={img} className="w-10 h-10 rounded object-cover bg-[#f3f3f3]" /> : <div className="w-10 h-10 rounded bg-[#F2ECE6]" />}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm truncate">{p.name}</p>
@@ -94,7 +94,7 @@ const ProductManager: React.FC<{ cat: Cat; onClose: () => void }> = ({ cat, onCl
         </div>
         <div className="flex justify-end gap-3 p-4 border-t border-[#eee]">
           <button onClick={onClose} className="px-4 py-2 text-sm text-[#8D8D8D]">Cancel</button>
-          <button disabled={busy} onClick={save} className="bg-[#C9A23F] text-black font-medium px-5 py-2 text-sm rounded-lg disabled:opacity-50 hover:bg-[#E8C766]">{busy ? 'Saving…' : 'Save products'}</button>
+          <button disabled={busy} onClick={save} className="bg-[#D4A017] text-black font-medium px-5 py-2 text-sm rounded-lg disabled:opacity-50 hover:bg-[#E8C766]">{busy ? 'Saving…' : 'Save products'}</button>
         </div>
       </div>
     </div>
@@ -218,13 +218,13 @@ const CategoriesPanel: React.FC = () => {
     const feat = c.is_featured === true;
     return (
       <div className="flex items-center gap-3">
-        <button onClick={() => toggleFeatured(c)} title={feat ? 'Featured — click to unfeature' : 'Mark as featured'} className={feat ? 'text-[#C9A23F]' : 'text-[#ccc] hover:text-[#C9A23F]'}>
-          <Star size={sz} fill={feat ? '#C9A23F' : 'none'} />
+        <button onClick={() => toggleFeatured(c)} title={feat ? 'Featured — click to unfeature' : 'Mark as featured'} className={feat ? 'text-[#D4A017]' : 'text-[#ccc] hover:text-[#D4A017]'}>
+          <Star size={sz} fill={feat ? '#D4A017' : 'none'} />
         </button>
-        <button onClick={() => toggleVisible(c)} title={hidden ? 'Hidden — click to show' : 'Visible — click to hide'} className={hidden ? 'text-[#ccc] hover:text-[#1D1D1D]' : 'text-[#6E44FF] hover:text-[#5333d6]'}>
+        <button onClick={() => toggleVisible(c)} title={hidden ? 'Hidden — click to show' : 'Visible — click to hide'} className={hidden ? 'text-[#ccc] hover:text-[#1D1D1D]' : 'text-[#F25E00] hover:text-[#5333d6]'}>
           {hidden ? <EyeOff size={sz} /> : <Eye size={sz} />}
         </button>
-        <button onClick={() => setManaging(c)} title="Manage products in this collection" className="text-[#C9A23F] hover:text-[#9c7a1e]"><Boxes size={sz} /></button>
+        <button onClick={() => setManaging(c)} title="Manage products in this collection" className="text-[#D4A017] hover:text-[#9c7a1e]"><Boxes size={sz} /></button>
         <button onClick={() => { setEditing({ ...c }); setUploadErr(null); }} title="Edit collection" className="text-[#999] hover:text-[#1D1D1D]"><Pencil size={sz} /></button>
         <button onClick={() => toggleArchive(c)} title={arch ? 'Restore from archive' : 'Archive (hide & shelve)'} className={arch ? 'text-emerald-500 hover:text-emerald-600' : 'text-[#bbb] hover:text-amber-600'}>
           {arch ? <ArchiveRestore size={sz} /> : <Archive size={sz} />}
@@ -245,14 +245,14 @@ const CategoriesPanel: React.FC = () => {
               <Archive size={14} /> {showArchived ? 'Hide archived' : `Archived (${archivedCount})`}
             </button>
           )}
-          {owner && <button onClick={() => { setEditing({ ...empty }); setUploadErr(null); }} className="bg-[#C9A23F] text-black font-medium px-4 py-2 flex items-center gap-1 text-sm hover:bg-[#E8C766] rounded-lg"><Plus size={15} /> New Collection</button>}
+          {owner && <button onClick={() => { setEditing({ ...empty }); setUploadErr(null); }} className="bg-[#D4A017] text-black font-medium px-4 py-2 flex items-center gap-1 text-sm hover:bg-[#E8C766] rounded-lg"><Plus size={15} /> New Collection</button>}
         </div>
       </div>
 
       {/* search */}
       <div className="relative mb-4 max-w-sm">
         <SearchIcon size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#bbb]" />
-        <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter collections…" className="w-full border border-[#e6e6e6] rounded-lg pl-9 pr-3 py-2 text-sm focus:border-[#C9A23F] outline-none" />
+        <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter collections…" className="w-full border border-[#e6e6e6] rounded-lg pl-9 pr-3 py-2 text-sm focus:border-[#D4A017] outline-none" />
       </div>
 
       <div className="space-y-2">
@@ -272,7 +272,7 @@ const CategoriesPanel: React.FC = () => {
               onDragOver={(e) => { e.preventDefault(); }}
               onDrop={() => onDrop(c.id)}
               onDragEnd={() => setDragId(null)}
-              className={`bg-white border rounded-lg overflow-hidden transition-shadow ${dragging ? 'opacity-40 ring-2 ring-[#C9A23F]' : ''} ${arch ? 'border-dashed border-amber-300 bg-amber-50/40' : hidden ? 'border-dashed border-[#ddd] opacity-70' : 'border-[#eee]'}`}
+              className={`bg-white border rounded-lg overflow-hidden transition-shadow ${dragging ? 'opacity-40 ring-2 ring-[#D4A017]' : ''} ${arch ? 'border-dashed border-amber-300 bg-amber-50/40' : hidden ? 'border-dashed border-[#ddd] opacity-70' : 'border-[#eee]'}`}
             >
               <div className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -283,7 +283,7 @@ const CategoriesPanel: React.FC = () => {
                     <div className="min-w-0">
                       <p className="font-medium flex items-center gap-2 flex-wrap">
                         <span className="truncate">{c.title}</span>
-                        {c.is_featured && <span className="text-[10px] uppercase tracking-wide bg-[#FBF1D6] text-[#9c7a1e] px-1.5 py-0.5 rounded inline-flex items-center gap-0.5"><Star size={9} fill="#C9A23F" />Featured</span>}
+                        {c.is_featured && <span className="text-[10px] uppercase tracking-wide bg-[#FBF1D6] text-[#9c7a1e] px-1.5 py-0.5 rounded inline-flex items-center gap-0.5"><Star size={9} fill="#D4A017" />Featured</span>}
                         {arch && <span className="text-[10px] uppercase tracking-wide bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">Archived</span>}
                         {!arch && hidden && <span className="text-[10px] uppercase tracking-wide bg-[#f3f3f3] text-[#999] px-1.5 py-0.5 rounded">Hidden</span>}
                       </p>
@@ -301,7 +301,7 @@ const CategoriesPanel: React.FC = () => {
                         {k.icon && <img src={k.icon} className="w-7 h-7 rounded-full object-cover bg-black border border-[#eee] shrink-0" />}
                         <span className="text-sm truncate">{k.title}</span><span className="text-xs text-[#bbb]">/{k.slug}</span>
                         <span className="text-[10px] text-[#bbb]">· {counts[k.id!] || 0} prod</span>
-                        {k.is_featured && <Star size={11} fill="#C9A23F" className="text-[#C9A23F] shrink-0" />}
+                        {k.is_featured && <Star size={11} fill="#D4A017" className="text-[#D4A017] shrink-0" />}
                         {k.archived && <span className="text-[9px] uppercase tracking-wide bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">Archived</span>}
                       </div>
                       {renderActions(k, true)}
@@ -311,7 +311,7 @@ const CategoriesPanel: React.FC = () => {
               )}
               {open && owner && (
                 <div className="border-t border-[#f3f3f3] px-14 py-2">
-                  <button onClick={() => { setEditing({ ...empty, parent_id: c.id, position: kids.length }); setUploadErr(null); }} className="text-[#C9A23F] text-xs flex items-center gap-1 hover:text-[#9c7a1e]"><Plus size={13} /> Add subcollection</button>
+                  <button onClick={() => { setEditing({ ...empty, parent_id: c.id, position: kids.length }); setUploadErr(null); }} className="text-[#D4A017] text-xs flex items-center gap-1 hover:text-[#9c7a1e]"><Plus size={13} /> Add subcollection</button>
                 </div>
               )}
             </div>
@@ -330,8 +330,8 @@ const CategoriesPanel: React.FC = () => {
             )}
 
             {/* Circular brand logo uploader */}
-            <div className="flex items-center gap-5 mb-6 p-4 bg-[#FAF8F5] rounded-xl border border-[#eee]">
-              <div className="relative h-24 w-24 shrink-0 rounded-full overflow-hidden border-2 border-[#C9A23F] bg-black flex items-center justify-center shadow-md">
+            <div className="flex items-center gap-5 mb-6 p-4 bg-[#FAF7F2] rounded-xl border border-[#eee]">
+              <div className="relative h-24 w-24 shrink-0 rounded-full overflow-hidden border-2 border-[#D4A017] bg-black flex items-center justify-center shadow-md">
                 {editing.icon
                   ? <img src={editing.icon} className="w-full h-full object-cover" />
                   : <ImageIcon size={22} className="text-[#555]" />}
@@ -367,7 +367,7 @@ const CategoriesPanel: React.FC = () => {
                   <div key={f} className="border border-[#eee] rounded-lg overflow-hidden">
                     {editing[f] && <img src={editing[f]} className="h-24 w-full object-cover" />}
                     <div className="p-2 flex items-center justify-between gap-2">
-                      <label className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#FAF8F5] text-[#555] text-xs px-2 py-2 rounded cursor-pointer hover:bg-[#F2ECE6]">
+                      <label className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#FAF7F2] text-[#555] text-xs px-2 py-2 rounded cursor-pointer hover:bg-[#F2ECE6]">
                         <Upload size={12} /> {uploading === f ? 'Uploading…' : (editing[f] ? 'Replace' : 'Upload')} {f === 'cover_image' ? 'cover' : 'banner'}
                         <input type="file" accept="image/*" className="hidden" onChange={(e) => upload(f, e.target.files?.[0])} />
                       </label>
@@ -386,19 +386,19 @@ const CategoriesPanel: React.FC = () => {
               </div>
 
               {/* Featured toggle */}
-              <label className="col-span-2 flex items-center justify-between bg-[#FAF8F5] border border-[#eee] rounded-lg px-4 py-3 cursor-pointer">
-                <span className="text-sm flex items-center gap-2"><Star size={15} className={editing.is_featured ? 'text-[#C9A23F]' : 'text-[#bbb]'} fill={editing.is_featured ? '#C9A23F' : 'none'} /> Featured category (highlighted on storefront)</span>
-                <input type="checkbox" checked={editing.is_featured === true} onChange={(e) => setEditing({ ...editing, is_featured: e.target.checked })} className="w-4 h-4 accent-[#C9A23F]" />
+              <label className="col-span-2 flex items-center justify-between bg-[#FAF7F2] border border-[#eee] rounded-lg px-4 py-3 cursor-pointer">
+                <span className="text-sm flex items-center gap-2"><Star size={15} className={editing.is_featured ? 'text-[#D4A017]' : 'text-[#bbb]'} fill={editing.is_featured ? '#D4A017' : 'none'} /> Featured category (highlighted on storefront)</span>
+                <input type="checkbox" checked={editing.is_featured === true} onChange={(e) => setEditing({ ...editing, is_featured: e.target.checked })} className="w-4 h-4 accent-[#D4A017]" />
               </label>
 
               {/* Visibility toggle */}
-              <label className="col-span-2 flex items-center justify-between bg-[#FAF8F5] border border-[#eee] rounded-lg px-4 py-3 cursor-pointer">
-                <span className="text-sm flex items-center gap-2">{editing.is_visible !== false ? <Eye size={15} className="text-[#6E44FF]" /> : <EyeOff size={15} className="text-[#bbb]" />} Visible on the storefront</span>
-                <input type="checkbox" checked={editing.is_visible !== false} onChange={(e) => setEditing({ ...editing, is_visible: e.target.checked })} className="w-4 h-4 accent-[#6E44FF]" />
+              <label className="col-span-2 flex items-center justify-between bg-[#FAF7F2] border border-[#eee] rounded-lg px-4 py-3 cursor-pointer">
+                <span className="text-sm flex items-center gap-2">{editing.is_visible !== false ? <Eye size={15} className="text-[#F25E00]" /> : <EyeOff size={15} className="text-[#bbb]" />} Visible on the storefront</span>
+                <input type="checkbox" checked={editing.is_visible !== false} onChange={(e) => setEditing({ ...editing, is_visible: e.target.checked })} className="w-4 h-4 accent-[#F25E00]" />
               </label>
 
               {/* Archive toggle */}
-              <label className="col-span-2 flex items-center justify-between bg-[#FAF8F5] border border-[#eee] rounded-lg px-4 py-3 cursor-pointer">
+              <label className="col-span-2 flex items-center justify-between bg-[#FAF7F2] border border-[#eee] rounded-lg px-4 py-3 cursor-pointer">
                 <span className="text-sm flex items-center gap-2"><Archive size={15} className={editing.archived ? 'text-amber-600' : 'text-[#bbb]'} /> Archived (shelved, hidden from store)</span>
                 <input type="checkbox" checked={editing.archived === true} onChange={(e) => setEditing({ ...editing, archived: e.target.checked })} className="w-4 h-4 accent-amber-500" />
               </label>
@@ -406,11 +406,11 @@ const CategoriesPanel: React.FC = () => {
 
             <div className="flex justify-between items-center mt-5">
               {editing.id ? (
-                <button onClick={() => { const c = editing; setEditing(null); setManaging(c); }} className="text-sm text-[#C9A23F] flex items-center gap-1.5 hover:text-[#9c7a1e]"><Boxes size={15} /> Manage products</button>
+                <button onClick={() => { const c = editing; setEditing(null); setManaging(c); }} className="text-sm text-[#D4A017] flex items-center gap-1.5 hover:text-[#9c7a1e]"><Boxes size={15} /> Manage products</button>
               ) : <span className="text-xs text-[#bbb]">Save first, then assign products</span>}
               <div className="flex gap-3">
                 <button onClick={() => { setEditing(null); setUploadErr(null); }} className="px-4 py-2 text-sm text-[#8D8D8D]">Cancel</button>
-                <button disabled={busy} onClick={save} className="bg-[#C9A23F] text-black font-medium px-5 py-2 text-sm rounded-lg disabled:opacity-50 hover:bg-[#E8C766]">{busy ? 'Saving…' : 'Save'}</button>
+                <button disabled={busy} onClick={save} className="bg-[#D4A017] text-black font-medium px-5 py-2 text-sm rounded-lg disabled:opacity-50 hover:bg-[#E8C766]">{busy ? 'Saving…' : 'Save'}</button>
               </div>
             </div>
           </div>

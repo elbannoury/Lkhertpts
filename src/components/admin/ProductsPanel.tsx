@@ -163,9 +163,9 @@ const ProductsPanel: React.FC = () => {
       <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
         <div className="relative flex-1 min-w-48">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#bbb]" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" className="w-full border border-[#e6e6e6] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:border-[#FF6A00] outline-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" className="w-full border border-[#e6e6e6] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:border-[#F25E00] outline-none" />
         </div>
-        <button onClick={() => open()} className="bg-[#FF6A00] text-white px-5 py-2.5 rounded-lg flex items-center gap-1.5 text-sm font-medium hover:bg-[#e85f00] shadow-sm"><Plus size={16} /> New Product</button>
+        <button onClick={() => open()} className="bg-[#F25E00] text-white px-5 py-2.5 rounded-lg flex items-center gap-1.5 text-sm font-medium hover:bg-[#e85f00] shadow-sm"><Plus size={16} /> New Product</button>
       </div>
 
       {/* status filter */}
@@ -193,7 +193,7 @@ const ProductsPanel: React.FC = () => {
               {p.images?.[0] ? <img src={p.images[0]} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><ImageIcon size={22} className="text-[#ddd]" /></div>}
               <span className={`absolute top-2 left-2 text-[10px] px-2 py-0.5 rounded-full font-medium ${p.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>{p.status}</span>
               <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button onClick={() => open(p)} title="Edit" className="bg-white/95 rounded-md p-1.5 shadow hover:text-[#FF6A00]"><Pencil size={14} /></button>
+                <button onClick={() => open(p)} title="Edit" className="bg-white/95 rounded-md p-1.5 shadow hover:text-[#F25E00]"><Pencil size={14} /></button>
                 <button onClick={() => dup(p.id)} title="Duplicate" className="bg-white/95 rounded-md p-1.5 shadow"><Copy size={14} /></button>
                 <button onClick={() => archive(p)} title={p.status === 'archived' ? 'Restore from archive' : 'Archive'} className={`bg-white/95 rounded-md p-1.5 shadow ${p.status === 'archived' ? 'hover:text-emerald-600' : 'hover:text-amber-600'}`}>{p.status === 'archived' ? <ArchiveRestore size={14} /> : <Archive size={14} />}</button>
                 {owner && <button onClick={() => setConfirming(p)} title="Delete permanently" className="bg-white/95 rounded-md p-1.5 shadow hover:text-red-500"><Trash2 size={14} /></button>}
@@ -201,7 +201,7 @@ const ProductsPanel: React.FC = () => {
             </div>
             <div className="p-3">
               <p className="font-medium truncate text-[#1D1D1D]">{p.name}</p>
-              <p className="text-sm text-[#FF6A00] font-semibold">{formatMAD(p.price)}</p>
+              <p className="text-sm text-[#F25E00] font-semibold">{formatMAD(p.price)}</p>
               <p className="text-[11px] text-[#aaa] truncate mt-0.5">{(p.metadata?.categories || []).map(catName).filter(Boolean).join(', ') || p.product_type || 'Uncategorized'}</p>
               {p.metadata?.created_by?.name && (
                 <span className="inline-flex items-center gap-1 mt-2 text-[10px] font-medium px-2 py-0.5 rounded-full"
@@ -236,19 +236,19 @@ const ProductsPanel: React.FC = () => {
             <div className="p-6 space-y-7">
               {/* basics */}
               <div className="grid grid-cols-2 gap-3">
-                <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Product title" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 col-span-2 focus:border-[#FF6A00] outline-none" />
-                <input value={editing.product_type || ''} onChange={(e) => setEditing({ ...editing, product_type: e.target.value })} placeholder="Type (e.g. Poster)" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 focus:border-[#FF6A00] outline-none" />
-                <input value={editing.tags as string || ''} onChange={(e) => setEditing({ ...editing, tags: e.target.value })} placeholder="tags, comma separated" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 focus:border-[#FF6A00] outline-none" />
-                <input type="number" value={editing.price ? editing.price / 100 : ''} onChange={(e) => setEditing({ ...editing, price: Math.round(Number(e.target.value) * 100) })} placeholder="Base price (MAD)" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 focus:border-[#FF6A00] outline-none" />
+                <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Product title" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 col-span-2 focus:border-[#F25E00] outline-none" />
+                <input value={editing.product_type || ''} onChange={(e) => setEditing({ ...editing, product_type: e.target.value })} placeholder="Type (e.g. Poster)" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 focus:border-[#F25E00] outline-none" />
+                <input value={editing.tags as string || ''} onChange={(e) => setEditing({ ...editing, tags: e.target.value })} placeholder="tags, comma separated" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 focus:border-[#F25E00] outline-none" />
+                <input type="number" value={editing.price ? editing.price / 100 : ''} onChange={(e) => setEditing({ ...editing, price: Math.round(Number(e.target.value) * 100) })} placeholder="Base price (MAD)" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 focus:border-[#F25E00] outline-none" />
                 <select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })} className="border border-[#e6e6e6] rounded-lg px-3 py-2.5">
                   {['active', 'draft', 'archived'].map((s) => <option key={s}>{s}</option>)}
                 </select>
-                <textarea value={editing.description || ''} onChange={(e) => setEditing({ ...editing, description: e.target.value })} placeholder="Description" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 col-span-2 h-20 focus:border-[#FF6A00] outline-none" />
+                <textarea value={editing.description || ''} onChange={(e) => setEditing({ ...editing, description: e.target.value })} placeholder="Description" className="border border-[#e6e6e6] rounded-lg px-3 py-2.5 col-span-2 h-20 focus:border-[#F25E00] outline-none" />
               </div>
 
               {/* CATEGORIES multi-select */}
               <section>
-                <div className="flex items-center gap-2 mb-3"><Tag size={15} className="text-[#FF6A00]" /><h4 className="font-medium text-sm">Categories <span className="text-[#aaa] font-normal">(select one or more)</span></h4></div>
+                <div className="flex items-center gap-2 mb-3"><Tag size={15} className="text-[#F25E00]" /><h4 className="font-medium text-sm">Categories <span className="text-[#aaa] font-normal">(select one or more)</span></h4></div>
                 {tops.length === 0 ? <p className="text-xs text-[#aaa]">No categories yet — create them in the Categories tab.</p> : (
                   <div className="space-y-3">
                     {tops.map((t) => {
@@ -257,14 +257,14 @@ const ProductsPanel: React.FC = () => {
                       return (
                         <div key={t.id} className="border border-[#f0f0f0] rounded-lg p-3">
                           <button type="button" onClick={() => toggleCat(t.id)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium mb-1 ${sel.includes(t.id) ? 'bg-[#FF6A00] text-white' : 'bg-[#f5f5f5] text-[#555] hover:bg-[#ececec]'}`}>
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium mb-1 ${sel.includes(t.id) ? 'bg-[#F25E00] text-white' : 'bg-[#f5f5f5] text-[#555] hover:bg-[#ececec]'}`}>
                             {sel.includes(t.id) && <Check size={12} />}{t.title}
                           </button>
                           {kids.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mt-2 pl-2">
                               {kids.map((k) => (
                                 <button key={k.id} type="button" onClick={() => toggleCat(k.id)}
-                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] ${sel.includes(k.id) ? 'bg-[#1D1D1D] text-white' : 'bg-[#fafafa] border border-[#eee] text-[#777] hover:border-[#FF6A00]'}`}>
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] ${sel.includes(k.id) ? 'bg-[#1D1D1D] text-white' : 'bg-[#fafafa] border border-[#eee] text-[#777] hover:border-[#F25E00]'}`}>
                                   {sel.includes(k.id) && <Check size={10} />}{k.title}
                                 </button>
                               ))}
@@ -280,9 +280,9 @@ const ProductsPanel: React.FC = () => {
               {/* IMAGES — multi upload + media picker */}
               <section>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2"><ImageIcon size={15} className="text-[#FF6A00]" /><h4 className="font-medium text-sm">Images</h4></div>
+                  <div className="flex items-center gap-2"><ImageIcon size={15} className="text-[#F25E00]" /><h4 className="font-medium text-sm">Images</h4></div>
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => setPicker(true)} className="text-xs inline-flex items-center gap-1 border border-[#e6e6e6] rounded-lg px-3 py-1.5 hover:border-[#FF6A00]"><FolderOpen size={13} /> From media</button>
+                    <button type="button" onClick={() => setPicker(true)} className="text-xs inline-flex items-center gap-1 border border-[#e6e6e6] rounded-lg px-3 py-1.5 hover:border-[#F25E00]"><FolderOpen size={13} /> From media</button>
                     <label className="text-xs inline-flex items-center gap-1 bg-[#1D1D1D] text-white rounded-lg px-3 py-1.5 cursor-pointer hover:bg-black">
                       <Upload size={13} /> {uploading ? 'Uploading…' : 'Upload multiple'}
                       <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => addImages(e.target.files)} />
@@ -293,7 +293,7 @@ const ProductsPanel: React.FC = () => {
                   {editing.images?.map((img, i) => (
                     <div key={i} className="relative group">
                       <img src={img} className="w-20 h-20 object-cover rounded-lg border border-[#eee]" />
-                      {i === 0 && <span className="absolute bottom-1 left-1 bg-[#FF6A00] text-white text-[9px] px-1.5 rounded">Cover</span>}
+                      {i === 0 && <span className="absolute bottom-1 left-1 bg-[#F25E00] text-white text-[9px] px-1.5 rounded">Cover</span>}
                       <button onClick={() => removeImage(i)} className="absolute -top-2 -right-2 bg-white border rounded-full p-0.5 shadow opacity-0 group-hover:opacity-100"><X size={12} /></button>
                     </div>
                   ))}
@@ -303,29 +303,29 @@ const ProductsPanel: React.FC = () => {
 
               {/* SIZES multi-select */}
               <section>
-                <div className="flex items-center gap-2 mb-3"><Ruler size={15} className="text-[#FF6A00]" /><h4 className="font-medium text-sm">Available Sizes</h4></div>
+                <div className="flex items-center gap-2 mb-3"><Ruler size={15} className="text-[#F25E00]" /><h4 className="font-medium text-sm">Available Sizes</h4></div>
                 <div className="flex flex-wrap gap-2 mb-2">
                   {[...new Set([...PRESET_SIZES, ...(editing.metadata.sizes || [])])].map((s) => {
                     const active = (editing.metadata.sizes || []).includes(s);
                     return (
                       <button key={s} type="button" onClick={() => toggleSize(s)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border ${active ? 'bg-[#FF6A00] text-white border-[#FF6A00]' : 'border-[#e6e6e6] text-[#666] hover:border-[#FF6A00]'}`}>{s}</button>
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border ${active ? 'bg-[#F25E00] text-white border-[#F25E00]' : 'border-[#e6e6e6] text-[#666] hover:border-[#F25E00]'}`}>{s}</button>
                     );
                   })}
                 </div>
                 <div className="flex gap-2">
-                  <input value={customSize} onChange={(e) => setCustomSize(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomSize())} placeholder="Custom size e.g. 120x180" className="border border-[#e6e6e6] rounded-lg px-3 py-2 text-sm flex-1 focus:border-[#FF6A00] outline-none" />
+                  <input value={customSize} onChange={(e) => setCustomSize(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomSize())} placeholder="Custom size e.g. 120x180" className="border border-[#e6e6e6] rounded-lg px-3 py-2 text-sm flex-1 focus:border-[#F25E00] outline-none" />
                   <button type="button" onClick={addCustomSize} className="bg-[#1D1D1D] text-white px-4 rounded-lg text-sm">Add</button>
                 </div>
               </section>
 
               {/* ADD-ONS */}
               <section>
-                <div className="flex items-center gap-2 mb-3"><Sparkles size={15} className="text-[#FF6A00]" /><h4 className="font-medium text-sm">Add-ons & Extras <span className="text-[#aaa] font-normal">(toggle + set extra price)</span></h4></div>
+                <div className="flex items-center gap-2 mb-3"><Sparkles size={15} className="text-[#F25E00]" /><h4 className="font-medium text-sm">Add-ons & Extras <span className="text-[#aaa] font-normal">(toggle + set extra price)</span></h4></div>
                 <div className="space-y-2">
                   {(editing.metadata.addons || []).map((a: AddOn, i: number) => (
-                    <div key={i} className={`flex items-center gap-3 border rounded-lg px-3 py-2 ${a.enabled ? 'border-[#FF6A00] bg-[#FFF6F0]' : 'border-[#eee]'}`}>
-                      <button type="button" onClick={() => toggleAddon(i)} className={`w-9 h-5 rounded-full relative transition-colors ${a.enabled ? 'bg-[#FF6A00]' : 'bg-[#ddd]'}`}>
+                    <div key={i} className={`flex items-center gap-3 border rounded-lg px-3 py-2 ${a.enabled ? 'border-[#F25E00] bg-[#FFF6F0]' : 'border-[#eee]'}`}>
+                      <button type="button" onClick={() => toggleAddon(i)} className={`w-9 h-5 rounded-full relative transition-colors ${a.enabled ? 'bg-[#F25E00]' : 'bg-[#ddd]'}`}>
                         <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${a.enabled ? 'left-4' : 'left-0.5'}`} />
                       </button>
                       <span className="flex-1 text-sm">{a.label}</span>
@@ -339,15 +339,15 @@ const ProductsPanel: React.FC = () => {
                   ))}
                 </div>
                 <div className="flex gap-2 mt-3">
-                  <input value={newAddon.label} onChange={(e) => setNewAddon({ ...newAddon, label: e.target.value })} placeholder="New add-on name" className="border border-[#e6e6e6] rounded-lg px-3 py-2 text-sm flex-1 focus:border-[#FF6A00] outline-none" />
-                  <input type="number" value={newAddon.price || ''} onChange={(e) => setNewAddon({ ...newAddon, price: Number(e.target.value) })} placeholder="MAD" className="border border-[#e6e6e6] rounded-lg px-3 py-2 text-sm w-24 focus:border-[#FF6A00] outline-none" />
-                  <button type="button" onClick={addAddon} className="bg-[#FF6A00] text-white px-4 rounded-lg text-sm flex items-center gap-1"><Plus size={14} /> Add</button>
+                  <input value={newAddon.label} onChange={(e) => setNewAddon({ ...newAddon, label: e.target.value })} placeholder="New add-on name" className="border border-[#e6e6e6] rounded-lg px-3 py-2 text-sm flex-1 focus:border-[#F25E00] outline-none" />
+                  <input type="number" value={newAddon.price || ''} onChange={(e) => setNewAddon({ ...newAddon, price: Number(e.target.value) })} placeholder="MAD" className="border border-[#e6e6e6] rounded-lg px-3 py-2 text-sm w-24 focus:border-[#F25E00] outline-none" />
+                  <button type="button" onClick={addAddon} className="bg-[#F25E00] text-white px-4 rounded-lg text-sm flex items-center gap-1"><Plus size={14} /> Add</button>
                 </div>
               </section>
 
               {/* VARIANTS */}
               <section>
-                <div className="flex items-center gap-2 mb-3"><Layers size={15} className="text-[#FF6A00]" /><h4 className="font-medium text-sm">Variants — Material × Size <span className="text-[#aaa] font-normal">(optional, priced separately)</span></h4></div>
+                <div className="flex items-center gap-2 mb-3"><Layers size={15} className="text-[#F25E00]" /><h4 className="font-medium text-sm">Variants — Material × Size <span className="text-[#aaa] font-normal">(optional, priced separately)</span></h4></div>
                 <div className="space-y-2">
                   {MATERIALS.map((m) => (
                     <div key={m} className="flex flex-wrap items-center gap-2">
@@ -355,7 +355,7 @@ const ProductsPanel: React.FC = () => {
                       {PRESET_SIZES.map((s) => {
                         const title = `${m} · ${s}`;
                         const active = editing.variants!.find((v) => v.title === title);
-                        return <button key={s} type="button" onClick={() => toggleVariant(m, s)} className={`px-2 py-1 text-[11px] rounded border ${active ? 'bg-[#1D1D1D] text-white border-[#1D1D1D]' : 'border-[#e6e6e6] text-[#888] hover:border-[#FF6A00]'}`}>{s}</button>;
+                        return <button key={s} type="button" onClick={() => toggleVariant(m, s)} className={`px-2 py-1 text-[11px] rounded border ${active ? 'bg-[#1D1D1D] text-white border-[#1D1D1D]' : 'border-[#e6e6e6] text-[#888] hover:border-[#F25E00]'}`}>{s}</button>;
                       })}
                     </div>
                   ))}
@@ -375,7 +375,7 @@ const ProductsPanel: React.FC = () => {
 
             <div className="sticky bottom-0 bg-white border-t border-[#eee] px-6 py-4 flex justify-end gap-3">
               <button onClick={() => setEditing(null)} className="px-4 py-2 text-sm text-[#8D8D8D]">Cancel</button>
-              <button disabled={busy} onClick={save} className="bg-[#FF6A00] text-white px-6 py-2.5 rounded-lg text-sm font-medium disabled:opacity-50 hover:bg-[#e85f00]">{busy ? 'Saving…' : 'Save Product'}</button>
+              <button disabled={busy} onClick={save} className="bg-[#F25E00] text-white px-6 py-2.5 rounded-lg text-sm font-medium disabled:opacity-50 hover:bg-[#e85f00]">{busy ? 'Saving…' : 'Save Product'}</button>
             </div>
           </div>
         </div>
@@ -394,16 +394,16 @@ const ProductsPanel: React.FC = () => {
                 {media.map((m) => {
                   const sel = (editing.images || []).includes(m.url);
                   return (
-                    <button key={m.id} onClick={() => toggleFromMedia(m.url)} className={`relative aspect-square rounded-lg overflow-hidden border-2 ${sel ? 'border-[#FF6A00]' : 'border-transparent'}`}>
+                    <button key={m.id} onClick={() => toggleFromMedia(m.url)} className={`relative aspect-square rounded-lg overflow-hidden border-2 ${sel ? 'border-[#F25E00]' : 'border-transparent'}`}>
                       <img src={m.url} className="w-full h-full object-cover" />
-                      {sel && <span className="absolute inset-0 bg-[#FF6A00]/25 flex items-center justify-center"><Check size={22} className="text-white drop-shadow" /></span>}
+                      {sel && <span className="absolute inset-0 bg-[#F25E00]/25 flex items-center justify-center"><Check size={22} className="text-white drop-shadow" /></span>}
                     </button>
                   );
                 })}
               </div>
             )}
             <div className="flex justify-end mt-5">
-              <button onClick={() => setPicker(false)} className="bg-[#FF6A00] text-white px-6 py-2.5 rounded-lg text-sm font-medium">Done ({(editing.images || []).length} selected)</button>
+              <button onClick={() => setPicker(false)} className="bg-[#F25E00] text-white px-6 py-2.5 rounded-lg text-sm font-medium">Done ({(editing.images || []).length} selected)</button>
             </div>
           </div>
         </div>

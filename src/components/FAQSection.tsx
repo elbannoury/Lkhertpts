@@ -18,13 +18,13 @@ const FAQSection: React.FC<{ items: QA[]; title: string; eyebrow?: string; class
         <script type="application/ld+json">{JSON.stringify(faqSchema(items))}</script>
       </Helmet>
       <div className="text-center mb-8">
-        {eyebrow && <p className="text-xs tracking-[0.3em] uppercase text-[#FF6A00] mb-3">{eyebrow}</p>}
+        {eyebrow && <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-3">{eyebrow}</p>}
         <h2 id="faq-title" className="font-serif text-3xl md:text-4xl text-[#1D1D1D] dark:text-[#F4F1E9]">{title}</h2>
       </div>
       <Accordion type="single" collapsible className="rounded-2xl border border-[#eadfce] dark:border-[#262626] bg-white dark:bg-[#121212] px-5 md:px-7">
         {items.map((it, i) => (
           <AccordionItem key={i} value={`faq-${i}`} className="border-[#efe6d8] dark:border-[#232323]">
-            <AccordionTrigger className="text-start text-[15px] md:text-base font-medium text-[#1D1D1D] dark:text-[#F4F1E9] hover:no-underline hover:text-[#FF6A00]">
+            <AccordionTrigger className="text-start text-[15px] md:text-base font-medium text-[#1D1D1D] dark:text-[#F4F1E9] hover:no-underline hover:text-[#F25E00]">
               {it.q}
             </AccordionTrigger>
             <AccordionContent className="text-sm md:text-[15px] leading-7 text-[#5f5a52] dark:text-[#bdb9ad]">

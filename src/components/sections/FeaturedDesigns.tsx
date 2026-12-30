@@ -19,11 +19,11 @@ const FeaturedDesigns: React.FC = () => {
     : (settings.featured_title || 'Featured Designs');
 
   return (
-    <section className="relative overflow-hidden bg-[#0B0B0B] py-24 px-6 lg:px-10 border-t border-[#FF6A00]/15">
-      <div className="absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#FF6A00]/20 blur-[120px]" />
+    <section className="relative overflow-hidden bg-[#0B0B0B] py-24 px-6 lg:px-10 border-t border-[#F25E00]/15">
+      <div className="absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#F25E00]/20 blur-[120px]" />
       <div className="relative max-w-[1300px] mx-auto">
         <div className="text-center mb-16">
-          <p className="text-xs tracking-[0.3em] uppercase text-[#FF6A00] mb-3">PITSIKY · GALLERY</p>
+          <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-3">PITSIKY · GALLERY</p>
           <h2 className="font-serif text-4xl md:text-5xl pk-grad-text">{title}</h2>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">

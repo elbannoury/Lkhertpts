@@ -16,8 +16,8 @@ const TrustStrip: React.FC = () => {
     <section aria-label={en ? 'Why shop with PITSIKY' : 'لماذا بيتسيكي'} className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {items.map(({ icon: Icon, t, s }) => (
-          <li key={t} className="flex items-center gap-3 rounded-2xl border border-[#eadfce] dark:border-[#262626] bg-white dark:bg-[#121212] p-3.5 md:p-4 transition-all hover:-translate-y-0.5 hover:border-[#FF6A00]/50 hover:shadow-[0_14px_30px_-18px_rgba(255,106,0,0.5)]">
-            <span className="shrink-0 w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#FF6A00]/10 text-[#FF6A00] flex items-center justify-center"><Icon size={19} /></span>
+          <li key={t} className="flex items-center gap-3 rounded-2xl border border-[#eadfce] dark:border-[#262626] bg-white dark:bg-[#121212] p-3.5 md:p-4 transition-all hover:-translate-y-0.5 hover:border-[#F25E00]/50 hover:shadow-[0_14px_30px_-18px_rgba(242,94,0,0.5)]">
+            <span className="shrink-0 w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#F25E00]/10 text-[#F25E00] flex items-center justify-center"><Icon size={19} /></span>
             <span className="min-w-0">
               <span className="block text-[13px] md:text-sm font-semibold text-[#1D1D1D] dark:text-[#F4F1E9] leading-snug">{t}</span>
               <span className="block text-[11px] md:text-xs text-[#8D8D8D] leading-snug mt-0.5">{s}</span>

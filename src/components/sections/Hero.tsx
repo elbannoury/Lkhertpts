@@ -14,12 +14,12 @@ const Hero: React.FC = () => {
       {/* warm ember wash */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/55 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-transparent" />
-      <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-[#FF6A00]/30 blur-[120px]" />
+      <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-[#F25E00]/30 blur-[120px]" />
       <div className="absolute top-10 right-0 h-96 w-96 rounded-full bg-[#E04E00]/25 blur-[120px]" />
       <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#FF9438]/20 blur-[120px]" />
 
       <div className="relative h-full max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-col justify-center">
-        <p className="text-[#FF6A00] text-xs tracking-[0.35em] uppercase mb-5 flex items-center gap-2">
+        <p className="text-[#F25E00] text-xs tracking-[0.35em] uppercase mb-5 flex items-center gap-2">
 
           <span className="deer-bob">🦌</span> {t('hero.eyebrow')}
         </p>
@@ -39,7 +39,7 @@ const Hero: React.FC = () => {
         {/* trust chips */}
         <div className="flex flex-wrap gap-3 mt-10 reveal-up d3">
           {['جودة عالية', 'توصيل 3-10 أيام', 'تخصيص كامل', 'دفع آمن'].map((c) => (
-            <span key={c} className="text-xs text-white/80 bg-white/5 border border-[#FF6A00]/30 rounded-full px-4 py-2 backdrop-blur">
+            <span key={c} className="text-xs text-white/80 bg-white/5 border border-[#F25E00]/30 rounded-full px-4 py-2 backdrop-blur">
 
               {c}
             </span>

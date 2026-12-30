@@ -98,7 +98,7 @@ const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, onStats }) =
         </h2>
         {reviews && reviews.length > 0 && (
           <span className="flex items-center gap-1 text-sm text-[#8D8D8D]">
-            <Star size={14} className="text-[#FF6A00]" fill="currentColor" />
+            <Star size={14} className="text-[#F25E00]" fill="currentColor" />
             {avg.toFixed(1)} · {reviews.length} {en ? 'reviews' : 'تقييم'}
           </span>
         )}
@@ -110,7 +110,7 @@ const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, onStats }) =
             <div key={r.id} className="p-4 rounded-lg border border-[#eee] dark:border-[#222]">
               <div className="flex items-center justify-between">
                 <p className="font-medium text-sm text-[#1D1D1D] dark:text-[#F4F1E9]">{r.customer_name}</p>
-                <div className="flex text-[#FF6A00]">
+                <div className="flex text-[#F25E00]">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} size={13} fill={i < r.rating ? 'currentColor' : 'none'} />
                   ))}
@@ -149,7 +149,7 @@ const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, onStats }) =
               >
                 <Star
                   size={22}
-                  className="text-[#FF6A00]"
+                  className="text-[#F25E00]"
                   fill={n <= (hoverStar || rating) ? 'currentColor' : 'none'}
                 />
               </button>
@@ -160,18 +160,18 @@ const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, onStats }) =
             onChange={(e) => setName(e.target.value)}
             required
             placeholder={en ? 'Your name' : 'اسمك'}
-            className="w-full px-4 py-2.5 rounded-lg border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-sm outline-none focus:border-[#FF6A00]"
+            className="w-full px-4 py-2.5 rounded-lg border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-sm outline-none focus:border-[#F25E00]"
           />
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             rows={3}
             placeholder={en ? 'Share your experience (optional)' : 'شارك تجربتك (اختياري)'}
-            className="w-full px-4 py-2.5 rounded-lg border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-sm outline-none focus:border-[#FF6A00]"
+            className="w-full px-4 py-2.5 rounded-lg border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-sm outline-none focus:border-[#F25E00]"
           />
           <button
             disabled={submitting}
-            className="px-6 py-2.5 text-xs tracking-[0.2em] uppercase bg-[#1D1D1D] text-white rounded-lg hover:bg-[#FF6A00] transition-colors disabled:opacity-50"
+            className="px-6 py-2.5 text-xs tracking-[0.2em] uppercase bg-[#1D1D1D] text-white rounded-lg hover:bg-[#F25E00] transition-colors disabled:opacity-50"
           >
             {submitting ? (en ? 'Posting…' : 'جارٍ النشر…') : (en ? 'Submit Review' : 'إرسال التقييم')}
           </button>

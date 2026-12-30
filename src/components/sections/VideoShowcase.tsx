@@ -50,7 +50,7 @@ const VideoTile: React.FC<{ video: SiteVideo; featured?: boolean }> = ({ video, 
   return (
     <div
       ref={wrapRef}
-      className={`group relative overflow-hidden rounded-2xl bg-black border border-[#FF6A00]/15 shadow-[0_30px_60px_-30px_rgba(255,106,0,0.4)] sr ${reveal ? 'in' : ''} ${
+      className={`group relative overflow-hidden rounded-2xl bg-black border border-[#F25E00]/15 shadow-[0_30px_60px_-30px_rgba(242,94,0,0.4)] sr ${reveal ? 'in' : ''} ${
         featured ? 'aspect-video' : 'aspect-[9/13]'
       }`}
     >
@@ -66,14 +66,14 @@ const VideoTile: React.FC<{ video: SiteVideo; featured?: boolean }> = ({ video, 
         onClick={toggle}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#FF6A00] via-[#FF9438] to-[#E04E00]" />
+      <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#F25E00] via-[#FF9438] to-[#E04E00]" />
 
       {/* controls */}
       <div className="absolute top-3 right-3 flex gap-2">
-        <button onClick={toggleMute} className="h-9 w-9 rounded-full bg-black/55 backdrop-blur text-white flex items-center justify-center hover:bg-[#FF6A00] transition-colors">
+        <button onClick={toggleMute} className="h-9 w-9 rounded-full bg-black/55 backdrop-blur text-white flex items-center justify-center hover:bg-[#F25E00] transition-colors">
           {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
         </button>
-        <button onClick={toggle} className="h-9 w-9 rounded-full bg-black/55 backdrop-blur text-white flex items-center justify-center hover:bg-[#FF6A00] transition-colors">
+        <button onClick={toggle} className="h-9 w-9 rounded-full bg-black/55 backdrop-blur text-white flex items-center justify-center hover:bg-[#F25E00] transition-colors">
           {playing ? <Pause size={15} /> : <Play size={15} />}
         </button>
       </div>
@@ -99,12 +99,12 @@ const VideoShowcase: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-[#0B0B0B] py-24 px-6">
       {/* ember glows */}
-      <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#FF6A00]/20 blur-[130px]" />
+      <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#F25E00]/20 blur-[130px]" />
       <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#E04E00]/15 blur-[130px]" />
 
       <div className="relative max-w-[1400px] mx-auto">
         <div className="text-center mb-14">
-          <p className="text-xs tracking-[0.34em] uppercase text-[#FF6A00] mb-4">
+          <p className="text-xs tracking-[0.34em] uppercase text-[#F25E00] mb-4">
             {lang === 'en' ? 'In Motion' : 'فيديوهات'}
           </p>
           <h2 className="font-serif text-4xl md:text-6xl pk-grad-text">
@@ -126,7 +126,7 @@ const VideoShowcase: React.FC = () => {
               <VideoTile key={v.id} video={v} />
             ))}
             {rest.length === 0 && (
-              <div className="hidden lg:flex flex-col justify-center rounded-2xl border border-[#FF6A00]/20 p-8 text-center">
+              <div className="hidden lg:flex flex-col justify-center rounded-2xl border border-[#F25E00]/20 p-8 text-center">
                 <span className="deer-bob text-4xl mb-3">🦌</span>
                 <p className="text-white/70 text-sm">{lang === 'en' ? 'More videos coming soon.' : 'فيديوهات أخرى قريباً.'}</p>
               </div>

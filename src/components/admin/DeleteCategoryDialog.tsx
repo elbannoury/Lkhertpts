@@ -98,7 +98,7 @@ const DeleteCategoryDialog: React.FC<Props> = ({
           {productCount > 0 && (
             <div>
               <label className="text-xs font-medium text-[#555] flex items-center gap-1.5 mb-1.5">
-                <ArrowRightLeft size={13} className="text-[#6E44FF]" /> Move its products to
+                <ArrowRightLeft size={13} className="text-[#F25E00]" /> Move its products to
               </label>
               <select
                 value={moveToId}
@@ -116,13 +116,13 @@ const DeleteCategoryDialog: React.FC<Props> = ({
           {subCount > 0 && (
             <div>
               <p className="text-xs font-medium text-[#555] flex items-center gap-1.5 mb-1.5">
-                <FolderTree size={13} className="text-[#6E44FF]" /> Its {subCount} subcategor{subCount === 1 ? 'y' : 'ies'}
+                <FolderTree size={13} className="text-[#F25E00]" /> Its {subCount} subcategor{subCount === 1 ? 'y' : 'ies'}
               </p>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setSubBehavior('promote')}
-                  className={`text-xs px-3 py-2 rounded-lg border text-left ${subBehavior === 'promote' ? 'border-[#6E44FF] bg-[#F3EFFF] text-[#5333d6]' : 'border-[#e6e6e6] text-[#666] hover:border-[#bbb]'}`}
+                  className={`text-xs px-3 py-2 rounded-lg border text-left ${subBehavior === 'promote' ? 'border-[#F25E00] bg-[#F3EFFF] text-[#5333d6]' : 'border-[#e6e6e6] text-[#666] hover:border-[#bbb]'}`}
                 >
                   Keep them<br /><span className="text-[10px] opacity-70">promote to top level</span>
                 </button>

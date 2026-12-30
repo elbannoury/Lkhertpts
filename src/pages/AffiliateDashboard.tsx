@@ -47,13 +47,13 @@ const AffiliateDashboard: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#0F0F0F] flex items-center justify-center px-6">
         <form onSubmit={login} className="w-full max-w-sm text-center">
-          <div className="w-12 h-12 mx-auto rounded-full bg-[#FF6A00] flex items-center justify-center mb-6"><Lock className="text-white" size={20} /></div>
+          <div className="w-12 h-12 mx-auto rounded-full bg-[#F25E00] flex items-center justify-center mb-6"><Lock className="text-white" size={20} /></div>
           <h1 className="font-serif text-2xl text-white mb-2">Affiliator Dashboard</h1>
           <p className="text-[#777] text-sm mb-8">Sign in with your phone number &amp; password.</p>
-          <input value={creds.username} onChange={(e) => setCreds({ ...creds, username: e.target.value })} placeholder="Phone number" className="w-full bg-[#1a1a1a] border border-[#333] text-white px-4 py-3 mb-3 outline-none focus:border-[#FF6A00] rounded-lg" />
-          <input type="password" value={creds.password} onChange={(e) => setCreds({ ...creds, password: e.target.value })} placeholder="Password" className="w-full bg-[#1a1a1a] border border-[#333] text-white px-4 py-3 mb-4 outline-none focus:border-[#FF6A00] rounded-lg" />
+          <input value={creds.username} onChange={(e) => setCreds({ ...creds, username: e.target.value })} placeholder="Phone number" className="w-full bg-[#1a1a1a] border border-[#333] text-white px-4 py-3 mb-3 outline-none focus:border-[#F25E00] rounded-lg" />
+          <input type="password" value={creds.password} onChange={(e) => setCreds({ ...creds, password: e.target.value })} placeholder="Password" className="w-full bg-[#1a1a1a] border border-[#333] text-white px-4 py-3 mb-4 outline-none focus:border-[#F25E00] rounded-lg" />
           {err && <p className="text-red-400 text-sm mb-4">{err}</p>}
-          <button disabled={loading} className="w-full bg-gradient-to-r from-[#FF6A00] to-[#E04E00] text-white py-3 text-xs tracking-[0.2em] uppercase disabled:opacity-50 rounded-lg">{loading ? 'Verifying…' : 'Enter'}</button>
+          <button disabled={loading} className="w-full bg-gradient-to-r from-[#F25E00] to-[#E04E00] text-white py-3 text-xs tracking-[0.2em] uppercase disabled:opacity-50 rounded-lg">{loading ? 'Verifying…' : 'Enter'}</button>
         </form>
       </div>
     );
@@ -64,10 +64,10 @@ const AffiliateDashboard: React.FC = () => {
   const orders = data?.orders || [];
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5]">
+    <div className="min-h-screen bg-[#FAF7F2]">
       <header className="bg-[#1D1D1D] text-white px-6 lg:px-10 py-5 flex items-center justify-between">
         <div>
-          <h1 className="font-serif text-xl">PITSIKY <span className="text-[#FF6A00]">Affiliates</span></h1>
+          <h1 className="font-serif text-xl">PITSIKY <span className="text-[#F25E00]">Affiliates</span></h1>
           <p className="text-xs text-[#999]">Welcome, {data?.affiliate?.name} · default {data?.affiliate?.commission_rate}%</p>
         </div>
         <button onClick={logout} className="text-xs uppercase tracking-wide text-[#aaa] hover:text-white flex items-center gap-1"><LogOut size={14} /> Sign out</button>
@@ -79,7 +79,7 @@ const AffiliateDashboard: React.FC = () => {
           <p className="text-xs uppercase tracking-wide text-[#9b8a5a] mb-2">Your referral link</p>
           <div className="flex flex-wrap gap-2 items-center">
             <code className="flex-1 min-w-0 truncate bg-[#F2ECE6] px-3 py-2.5 rounded-lg text-sm">{refLink}</code>
-            <button onClick={copy} className="bg-[#6E44FF] text-white px-4 py-2.5 rounded-lg text-sm flex items-center gap-1.5">{copied ? <><Check size={15} /> Copied</> : <><Copy size={15} /> Copy</>}</button>
+            <button onClick={copy} className="bg-[#F25E00] text-white px-4 py-2.5 rounded-lg text-sm flex items-center gap-1.5">{copied ? <><Check size={15} /> Copied</> : <><Copy size={15} /> Copy</>}</button>
           </div>
           <p className="text-xs text-[#8D8D8D] mt-2">Share this link — or any product link with <span className="font-mono">?ref={data?.affiliate?.code}</span> — and earn when buyers order.</p>
         </div>
@@ -101,7 +101,7 @@ const AffiliateDashboard: React.FC = () => {
                     </div>
                     <button
                       onClick={() => { navigator.clipboard?.writeText(link); setCopiedId(p.id); setTimeout(() => setCopiedId(null), 1500); }}
-                      className="bg-[#6E44FF] text-white px-3 py-2 rounded-lg text-xs flex items-center gap-1.5 flex-shrink-0"
+                      className="bg-[#F25E00] text-white px-3 py-2 rounded-lg text-xs flex items-center gap-1.5 flex-shrink-0"
                     >
                       {done ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy</>}
                     </button>
@@ -116,9 +116,9 @@ const AffiliateDashboard: React.FC = () => {
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-4 mb-8">
-          <div className="bg-white border border-[#eee] rounded-xl p-5"><ShoppingBag className="text-[#6E44FF] mb-2" size={20} /><p className="text-2xl font-bold">{t.sales}</p><p className="text-xs uppercase tracking-wide text-[#aaa]">Sales</p></div>
-          <div className="bg-white border border-[#eee] rounded-xl p-5"><TrendingUp className="text-[#6E44FF] mb-2" size={20} /><p className="text-2xl font-bold">{formatMAD(t.revenue)}</p><p className="text-xs uppercase tracking-wide text-[#aaa]">Revenue driven</p></div>
-          <div className="bg-gradient-to-br from-[#FF6A00] to-[#E04E00] text-white rounded-xl p-5"><Wallet className="mb-2" size={20} /><p className="text-2xl font-bold">{formatMAD(t.commission)}</p><p className="text-xs uppercase tracking-wide opacity-90">Your earnings</p></div>
+          <div className="bg-white border border-[#eee] rounded-xl p-5"><ShoppingBag className="text-[#F25E00] mb-2" size={20} /><p className="text-2xl font-bold">{t.sales}</p><p className="text-xs uppercase tracking-wide text-[#aaa]">Sales</p></div>
+          <div className="bg-white border border-[#eee] rounded-xl p-5"><TrendingUp className="text-[#F25E00] mb-2" size={20} /><p className="text-2xl font-bold">{formatMAD(t.revenue)}</p><p className="text-xs uppercase tracking-wide text-[#aaa]">Revenue driven</p></div>
+          <div className="bg-gradient-to-br from-[#F25E00] to-[#E04E00] text-white rounded-xl p-5"><Wallet className="mb-2" size={20} /><p className="text-2xl font-bold">{formatMAD(t.commission)}</p><p className="text-xs uppercase tracking-wide opacity-90">Your earnings</p></div>
         </div>
 
         {/* Per product */}

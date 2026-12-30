@@ -13,7 +13,7 @@ const Inspiration: React.FC = () => {
     <section className="py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="text-center mb-14">
-          <p className="text-xs tracking-[0.3em] uppercase text-[#C9A23F] mb-3">A Living Moodboard</p>
+          <p className="text-xs tracking-[0.3em] uppercase text-[#D4A017] mb-3">A Living Moodboard</p>
           <h2 className="font-serif text-4xl md:text-5xl text-[#141414] dark:text-[#F4F1E9]">Inspiration Gallery</h2>
           <p className="text-[#8D8D8D] dark:text-[#9a9a9a] mt-4 max-w-md mx-auto">Real decorated spaces. Save what moves you, build moodboards, share the feeling.</p>
         </div>
@@ -21,7 +21,7 @@ const Inspiration: React.FC = () => {
           {images.map((img, i) => (
             <div key={i} className="break-inside-avoid overflow-hidden rounded-sm group relative">
               <img src={img} alt="Inspiration" loading="lazy" className="w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-[#C9A23F]/0 group-hover:bg-[#C9A23F]/15 transition-colors" />
+              <div className="absolute inset-0 bg-[#D4A017]/0 group-hover:bg-[#D4A017]/15 transition-colors" />
             </div>
           ))}
         </div>

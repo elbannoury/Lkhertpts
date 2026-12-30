@@ -14,7 +14,7 @@ const OrderConfirmed: React.FC = () => {
     <Shell>
       <SEO title={en ? 'Order Received' : 'تم استلام طلبك'} path={`/order-confirmed/${id || ''}`} noindex />
       <div className="max-w-xl mx-auto px-6 py-32 text-center">
-        <div className="w-16 h-16 mx-auto rounded-full bg-[#6E44FF] flex items-center justify-center mb-8">
+        <div className="w-16 h-16 mx-auto rounded-full bg-[#F25E00] flex items-center justify-center mb-8">
           <Check className="text-white" size={30} />
         </div>
         <h1 className="font-serif text-4xl mb-4">{en ? 'Order Received' : 'تم استلام طلبك'}</h1>
@@ -36,10 +36,10 @@ const OrderConfirmed: React.FC = () => {
             : 'سيتواصل معك فريقنا قريباً لتأكيد التوصيل وتحصيل العربون (50%).'}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link to="/track" className="inline-block bg-[#6E44FF] text-white px-8 py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#5a37d6] transition-colors">
+          <Link to="/track" className="inline-block bg-[#F25E00] text-white px-8 py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#5a37d6] transition-colors">
             {en ? 'Track This Order' : 'تتبّع هذا الطلب'}
           </Link>
-          <Link to="/" className="inline-block bg-[#1D1D1D] text-white px-8 py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#6E44FF] transition-colors">
+          <Link to="/" className="inline-block bg-[#1D1D1D] text-white px-8 py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#F25E00] transition-colors">
             {en ? 'Continue Exploring' : 'واصل التصفح'}
           </Link>
         </div>

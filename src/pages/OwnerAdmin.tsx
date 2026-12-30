@@ -14,6 +14,9 @@ import AffiliatesPanel from '@/components/admin/AffiliatesPanel';
 import ActivityPanel from '@/components/admin/ActivityPanel';
 import MessagesPanel from '@/components/admin/MessagesPanel';
 import { cms } from '@/components/admin/cms';
+import AdminHome from '@/components/admin/AdminHome';
+import Starfield from '@/components/portal/Starfield';
+import { SaucerIcon } from '@/components/portal/Saucer';
 
 
 const CHAT_COLORS = ['#7C3AED', '#06B6D4', '#F59E0B', '#EF4444', '#10B981', '#EC4899', '#3B82F6', '#8B5CF6'];
@@ -31,15 +34,9 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
   // into the admin page (and vice-versa).
   const AUTH_KEY = `pts_auth_${portal}`;
 
-  // Land on the first tab this admin actually has access to (owner always lands
-  // on the dashboard; an admin with zero granted permissions lands on chat).
-  const firstTabFor = (loginRole: string, perms: string[]) => {
-    if (loginRole === 'owner') return 'dashboard';
-    if (perms.includes('products')) return 'products';
-    if (perms.includes('orders')) return 'orders';
-    if (perms.includes('categories')) return 'categories';
-    if (perms.includes('media')) return 'media';
-    return 'chat';
+  // Owner lands on the dashboard, admins on their own mission-control home.
+  const firstTabFor = (loginRole: string, _perms: string[]) => {
+    return loginRole === 'owner' ? 'dashboard' : 'home';
   };
 
   const [identity, setIdentity] = useState<any>(null);
@@ -314,61 +311,43 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
   if (restoring && !authed) {
     return (
       <div className="min-h-screen bg-[#0F0F0F] flex items-center justify-center">
-        <div className="w-10 h-10 border-2 border-[#FF6A00] border-t-transparent rounded-full animate-spin" />
+        <SaucerIcon size={56} className="pt-float text-[#F4F1E9]" />
       </div>
     );
   }
 
   if (!authed) {
-    if (portal === 'admin') {
-      // ─── STAFF ADMIN PORTAL — cool indigo/teal identity, distinct from owner ───
-      return (
-        <div className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-[#0B1120] via-[#111C34] to-[#0B1120] relative overflow-hidden">
-          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#3B82F6]/20 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#06B6D4]/20 blur-3xl" />
-          <form onSubmit={login} className="relative w-full max-w-sm">
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 text-center shadow-2xl">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#06B6D4] flex items-center justify-center mb-5 shadow-lg shadow-[#3B82F6]/30">
-                <ShieldCheck className="text-white" size={26} />
-              </div>
-              <span className="inline-block text-[10px] tracking-[0.3em] uppercase text-[#5EE0E0] mb-2">Staff Access</span>
-              <h1 className="font-serif text-2xl text-white mb-1">Admin Portal</h1>
-              <p className="text-[#9FB0CC] text-sm mb-7">Sign in with the username &amp; passphrase your owner created for you.</p>
-              <input value={creds.username} onChange={(e) => setCreds({ ...creds, username: e.target.value })} placeholder="Admin username" autoCapitalize="none" autoCorrect="off" className="w-full bg-[#0B1120]/60 border border-white/15 text-white px-4 py-3 mb-3 outline-none focus:border-[#06B6D4] rounded-lg placeholder:text-[#6B7B99]" />
-              <input type="password" value={creds.password} onChange={(e) => setCreds({ ...creds, password: e.target.value })} placeholder="Passphrase" className="w-full bg-[#0B1120]/60 border border-white/15 text-white px-4 py-3 mb-4 outline-none focus:border-[#06B6D4] rounded-lg placeholder:text-[#6B7B99]" />
-              {err && <p className="text-red-300 text-sm mb-4 bg-red-500/10 border border-red-500/20 rounded-lg py-2 px-3">{err}</p>}
-              <button disabled={loading} className="w-full bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white py-3 text-xs tracking-[0.25em] uppercase font-medium disabled:opacity-50 rounded-lg hover:opacity-90 transition">{loading ? 'Verifying…' : 'Sign in'}</button>
-              <p className="text-[#5B6B88] text-[11px] mt-5">Staff workspace · PITSIKY Maison</p>
-            </div>
-          </form>
-        </div>
-      );
-    }
-    // ─── OWNER CONSOLE — warm amber identity, private to the owner ───
+    const isAdmin = portal === 'admin';
+    const field = 'w-full bg-black/60 border border-white/15 text-white px-4 py-3 mb-3 outline-none focus:border-[#F25E00] rounded-lg placeholder:text-[#8a8178]';
     return (
-      <div className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-[#150A02] via-[#1E0F03] to-[#0F0F0F] relative overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#FF6A00]/20 blur-3xl" />
-        <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#E04E00]/20 blur-3xl" />
-        <form onSubmit={login} className="relative w-full max-w-sm">
-          <div className="bg-white/5 backdrop-blur-xl border border-[#FF6A00]/20 rounded-2xl p-8 text-center shadow-2xl">
-            <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-[#FF6A00] to-[#E04E00] flex items-center justify-center mb-5 shadow-lg shadow-[#FF6A00]/30">
-              <Lock className="text-white" size={24} />
+      <div dir="ltr" className="min-h-screen flex items-center justify-center px-6 bg-[#0B0B0B] relative overflow-hidden">
+        <Starfield density={140} />
+        <div className="pt-portal !absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 !w-[min(92vw,34rem)] opacity-60"><div className="pt-ring" /></div>
+        <form onSubmit={login} className="relative w-full max-w-sm reveal-up">
+          <div className={`bg-[#171310]/90 backdrop-blur-xl border rounded-2xl p-8 text-center shadow-2xl ${isAdmin ? 'border-[#D4A017]/40' : 'border-[#F25E00]/40'}`}>
+            <div className={`pt-float w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-5 ${isAdmin ? 'bg-[#D4A017] text-[#0B0B0B]' : 'bg-[#F25E00] text-white'}`}>
+              {isAdmin ? <ShieldCheck size={28} /> : <SaucerIcon size={36} />}
             </div>
-            <span className="inline-block text-[10px] tracking-[0.3em] uppercase text-[#FFB36B] mb-2">Private</span>
-            <h1 className="font-serif text-2xl text-white mb-1">PITS<span className="text-[#FF6A00]">IKY</span> Owner Console</h1>
-            <p className="text-[#9c8a7a] text-sm mb-7">Owner-only access. You stay signed in until you sign out.</p>
-            <input value={creds.username} onChange={(e) => setCreds({ ...creds, username: e.target.value })} placeholder="Phone number" className="w-full bg-[#0F0F0F]/70 border border-white/15 text-white px-4 py-3 mb-3 outline-none focus:border-[#FF6A00] rounded-lg placeholder:text-[#7a6a5a]" />
-            <input type="password" value={creds.password} onChange={(e) => setCreds({ ...creds, password: e.target.value })} placeholder="Passphrase" className="w-full bg-[#0F0F0F]/70 border border-white/15 text-white px-4 py-3 mb-4 outline-none focus:border-[#FF6A00] rounded-lg placeholder:text-[#7a6a5a]" />
+            <span className="keep-tracking inline-block text-[10px] tracking-[0.3em] uppercase text-[#D4A017] mb-2">{isAdmin ? 'Staff access' : 'Private'}</span>
+            <h1 className="font-serif text-2xl font-bold text-white mb-1">{isAdmin ? 'Admin Portal' : 'Owner Console'}</h1>
+            <p className="text-[#a89c90] text-sm mb-7">{isAdmin ? 'Sign in with the username and passphrase your owner created for you.' : 'Owner-only access. You stay signed in until you sign out.'}</p>
+            <input value={creds.username} onChange={(e) => setCreds({ ...creds, username: e.target.value })} placeholder={isAdmin ? 'Admin username' : 'Phone number'} autoCapitalize="none" autoCorrect="off" className={field} />
+            <input type="password" value={creds.password} onChange={(e) => setCreds({ ...creds, password: e.target.value })} placeholder="Passphrase" className={field} />
             {err && <p className="text-red-300 text-sm mb-4 bg-red-500/10 border border-red-500/20 rounded-lg py-2 px-3">{err}</p>}
-            <button disabled={loading} className="w-full bg-gradient-to-r from-[#FF6A00] to-[#E04E00] text-white py-3 text-xs tracking-[0.25em] uppercase font-medium disabled:opacity-50 rounded-lg hover:opacity-90 transition">{loading ? 'Verifying…' : 'Enter console'}</button>
+            <button disabled={loading} className={`btn-pk w-full mt-1 py-3 text-xs uppercase disabled:opacity-50`}>{loading ? 'Verifying…' : isAdmin ? 'Sign in' : 'Enter console'}</button>
           </div>
         </form>
       </div>
     );
   }
 
+  const signOut = () => {
+    setAuthed(false); localStorage.removeItem(AUTH_KEY); localStorage.removeItem('pts_auth'); localStorage.removeItem('pts_role'); localStorage.removeItem('pts_identity'); setCreds({ username: '', password: '' });
+  };
+
   const allTabs = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, owner: true },
+    ...(role === 'owner' ? [] : [{ id: 'home', label: 'Mission Control', icon: LayoutDashboard, owner: false }]),
     { id: 'products', label: 'Products', icon: Package, owner: false, perm: 'products' },
     { id: 'categories', label: 'Categories', icon: FolderTree, owner: false, perm: 'categories' },
     { id: 'media', label: 'Media', icon: Image, owner: false, perm: 'media' },
@@ -388,9 +367,9 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
   const tabs = allTabs.filter((t) => role === 'owner' || (!t.owner && (!t.perm || myPerms.includes(t.perm))));
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex">
-      <aside className="w-56 bg-[#1D1D1D] text-white min-h-screen p-5 hidden md:block">
-        <div className="mb-6"><h1 className="font-serif text-xl">PITSIKY</h1><span className="text-[10px] tracking-[0.2em] uppercase text-[#6E44FF]">{role} console</span></div>
+    <div dir="ltr" className="min-h-screen bg-[#FAF7F2] text-[#141414] flex">
+      <aside className="w-60 shrink-0 bg-[#0B0B0B] text-white min-h-screen p-5 hidden md:block border-r border-[#D4A017]/20">
+        <div className="mb-6 flex items-center gap-3"><img src="/portal/deer.png" alt="" className="h-11" /><div><h1 className="font-serif text-xl font-bold">PITSIKY</h1><span className="text-[10px] tracking-[0.2em] uppercase text-[#D4A017]">{role} console</span></div></div>
         {identity && (
           <div className="flex items-center gap-2.5 mb-6 p-2.5 rounded-lg bg-white/5">
             <span className="w-9 h-9 rounded-full flex items-center justify-center text-lg" style={{ background: `${identity.color}22`, border: `1.5px solid ${identity.color}` }}>{identity.emoji}</span>
@@ -401,40 +380,54 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
           </div>
         )}
         <nav className="space-y-1">
-          {tabs.map((t) => {
+          {tabs.map((t, i) => {
             const badge = t.id === 'orders' ? pendingOrders : t.id === 'custom' ? pendingCustomOrders : t.id === 'chat' ? unreadChat : t.id === 'messages' ? messagesUnread : 0;
             return (
-              <button key={t.id} onClick={() => openTab(t.id)} className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded ${tab === t.id ? 'bg-[#6E44FF] text-white' : 'text-[#aaa] hover:text-white'}`}>
+              <button key={t.id} onClick={() => openTab(t.id)} style={{ animationDelay: `${i * 35}ms` }} aria-current={tab === t.id ? 'page' : undefined} className={`ops-nav w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg ${tab === t.id ? 'bg-[#F25E00] text-white shadow-[0_0_22px_-4px_#F25E00]' : 'text-[#aaa] hover:text-white hover:bg-white/5 hover:translate-x-1'}`}>
                 <t.icon size={16} /> {t.label}
-                {badge > 0 && <span className="ml-auto text-[10px] font-semibold bg-[#FF6A00] text-white rounded-full px-1.5 py-0.5 min-w-[18px] text-center">{badge > 99 ? '99+' : badge}</span>}
+                {badge > 0 && <span className="ops-badge ml-auto text-[10px] font-semibold bg-[#F25E00] text-white rounded-full px-1.5 py-0.5 min-w-[18px] text-center">{badge > 99 ? '99+' : badge}</span>}
               </button>
             );
           })}
         </nav>
         <button
           onClick={pushEnabled ? disablePush : enablePush}
-          className={`mt-4 w-full flex items-center gap-2 px-3 py-2.5 text-xs rounded border transition ${pushEnabled ? 'border-[#6E44FF] text-[#6E44FF] bg-[#6E44FF]/10' : 'border-white/15 text-[#aaa] hover:text-white'}`}
+          className={`mt-4 w-full flex items-center gap-2 px-3 py-2.5 text-xs rounded border transition ${pushEnabled ? 'border-[#F25E00] text-[#F25E00] bg-[#F25E00]/10' : 'border-white/15 text-[#aaa] hover:text-white'}`}
         >
           <Bell size={14} /> {pushEnabled ? 'Alerts on' : 'Enable alerts'}
         </button>
-        <button onClick={() => { setAuthed(false); localStorage.removeItem(AUTH_KEY); localStorage.removeItem('pts_auth'); localStorage.removeItem('pts_role'); localStorage.removeItem('pts_identity'); setCreds({ username: '', password: '' }); }} className="mt-8 text-xs tracking-[0.15em] uppercase text-[#666] hover:text-white">Sign Out</button>
+        <button onClick={signOut} className="mt-8 text-xs tracking-[0.15em] uppercase text-[#666] hover:text-white">Sign Out</button>
       </aside>
 
-      <main className="flex-1 p-6 lg:p-10 overflow-x-hidden">
+      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 overflow-x-hidden">
         <div className="md:hidden flex gap-2 mb-6 overflow-x-auto">
           {tabs.map((t) => {
             const badge = t.id === 'orders' ? pendingOrders : t.id === 'custom' ? pendingCustomOrders : t.id === 'chat' ? unreadChat : t.id === 'messages' ? messagesUnread : 0;
             return (
               <button key={t.id} onClick={() => openTab(t.id)} className={`relative px-4 py-2 text-xs uppercase whitespace-nowrap ${tab === t.id ? 'bg-[#1D1D1D] text-white' : 'bg-[#F2ECE6]'}`}>
                 {t.label}
-                {badge > 0 && <span className="absolute -top-1.5 -right-1.5 text-[9px] font-semibold bg-[#FF6A00] text-white rounded-full px-1 min-w-[16px] text-center">{badge > 99 ? '99+' : badge}</span>}
+                {badge > 0 && <span className="absolute -top-1.5 -right-1.5 text-[9px] font-semibold bg-[#F25E00] text-white rounded-full px-1 min-w-[16px] text-center">{badge > 99 ? '99+' : badge}</span>}
               </button>
             );
           })}
+          <button onClick={pushEnabled ? disablePush : enablePush} className="px-4 py-2 text-xs uppercase whitespace-nowrap bg-[#F2ECE6]">{pushEnabled ? 'Alerts on' : 'Enable alerts'}</button>
+          <button onClick={signOut} className="px-4 py-2 text-xs uppercase whitespace-nowrap border border-[#0B0B0B]/30">Sign out</button>
         </div>
-        <h2 className="font-serif text-3xl mb-8 capitalize">{tabs.find((t) => t.id === tab)?.label}</h2>
+        <h2 key={`h-${tab}`} className="reveal-up font-serif text-3xl font-bold mb-8 capitalize">{tabs.find((t) => t.id === tab)?.label}</h2>
+        <div key={tab} className="ops-enter">
 
         {tab === 'dashboard' && role === 'owner' && <AnalyticsPanel />}
+        {tab === 'home' && role !== 'owner' && (
+          <AdminHome
+            name={identity?.display_name || creds.username}
+            cards={tabs.filter((t) => t.id !== 'home').map((t) => ({
+              id: t.id, label: t.label, icon: t.icon,
+              count: t.id === 'orders' ? pendingOrders : t.id === 'custom' ? pendingCustomOrders : t.id === 'chat' ? unreadChat : undefined,
+              hint: t.id === 'orders' ? 'pending' : t.id === 'custom' ? 'new' : t.id === 'chat' ? 'unread' : 'Open',
+            }))}
+            onOpen={openTab}
+          />
+        )}
         {tab === 'products' && (role === 'owner' || myPerms.includes('products')) && <ProductsPanel />}
         {tab === 'categories' && (role === 'owner' || myPerms.includes('categories')) && <CategoriesPanel />}
         {tab === 'media' && (role === 'owner' || myPerms.includes('media')) && <MediaPanel />}
@@ -457,7 +450,7 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
                   <span className="w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-inner" style={{ background: `${idForm.color}22`, border: `2px solid ${idForm.color}` }}>{idForm.emoji}</span>
                   <div>
                     <label className="block text-[11px] uppercase tracking-wide text-[#9b8a5a] mb-1">Display name</label>
-                    <input value={idForm.display_name} onChange={(e) => setIdForm({ ...idForm, display_name: e.target.value })} placeholder="e.g. Yassine" className="border border-[#ddd] rounded-lg px-3 py-2 text-sm w-44 outline-none focus:border-[#7C3AED]" />
+                    <input value={idForm.display_name} onChange={(e) => setIdForm({ ...idForm, display_name: e.target.value })} placeholder="e.g. Yassine" className="border border-[#ddd] rounded-lg px-3 py-2 text-sm w-44 outline-none focus:border-[#F25E00]" />
                   </div>
                 </div>
                 <div>
@@ -472,7 +465,7 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
                   <label className="block text-[11px] uppercase tracking-wide text-[#9b8a5a] mb-1.5">Emoji</label>
                   <div className="flex flex-wrap gap-1 max-w-[260px]">
                     {CHAT_EMOJIS.map((em) => (
-                      <button key={em} onClick={() => setIdForm({ ...idForm, emoji: em })} className={`w-8 h-8 rounded-lg text-lg flex items-center justify-center transition ${idForm.emoji === em ? 'bg-[#F2ECE6] ring-2 ring-[#7C3AED]' : 'hover:bg-[#f5f5f5]'}`}>{em}</button>
+                      <button key={em} onClick={() => setIdForm({ ...idForm, emoji: em })} className={`w-8 h-8 rounded-lg text-lg flex items-center justify-center transition ${idForm.emoji === em ? 'bg-[#F2ECE6] ring-2 ring-[#F25E00]' : 'hover:bg-[#f5f5f5]'}`}>{em}</button>
                     ))}
                   </div>
                 </div>
@@ -498,11 +491,11 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
                 <input value={nValue} onChange={(e) => setNValue(e.target.value)} placeholder={nType === 'email' ? 'email@…' : '212600000000'} className="border border-[#ddd] px-3 py-2 flex-1 min-w-48" />
                 <input value={nLabel} onChange={(e) => setNLabel(e.target.value)} placeholder="Label" className="border border-[#ddd] px-3 py-2 w-32" />
                 {nType === 'whatsapp' && <input value={nKey} onChange={(e) => setNKey(e.target.value)} placeholder="CallMeBot API key" className="border border-[#ddd] px-3 py-2 w-44" />}
-                <button onClick={addRecipient} className="bg-[#6E44FF] text-white px-4 py-2 flex items-center gap-1 text-sm"><Plus size={15} /> Add</button>
+                <button onClick={addRecipient} className="bg-[#F25E00] text-white px-4 py-2 flex items-center gap-1 text-sm"><Plus size={15} /> Add</button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {['orders', 'consultation', 'subscription'].map((p) => (
-                  <button key={p} type="button" onClick={() => togglePurpose(p)} className={`px-4 py-1.5 rounded-full text-xs uppercase tracking-wide border ${nPurpose.includes(p) ? 'bg-[#6E44FF] text-white border-[#6E44FF]' : 'border-[#ddd] text-[#777]'}`}>{p}</button>
+                  <button key={p} type="button" onClick={() => togglePurpose(p)} className={`px-4 py-1.5 rounded-full text-xs uppercase tracking-wide border ${nPurpose.includes(p) ? 'bg-[#F25E00] text-white border-[#F25E00]' : 'border-[#ddd] text-[#777]'}`}>{p}</button>
                 ))}
               </div>
               {recErr && <p className="mt-3 text-sm text-red-500">{recErr}</p>}
@@ -511,20 +504,20 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
               {recipients.map((r) => (
                 <div key={r.id} className="bg-white border border-[#eee] p-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex-1 min-w-48">
-                    <span className="text-[10px] tracking-[0.15em] uppercase text-[#6E44FF] mr-3">{r.type}</span>
+                    <span className="text-[10px] tracking-[0.15em] uppercase text-[#F25E00] mr-3">{r.type}</span>
                     <span className="font-medium">{r.value}</span>
                     {r.label && <span className="text-sm text-[#8D8D8D] ml-2">({r.label})</span>}
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {['orders', 'consultation', 'subscription'].map((p) => {
                         const on = (r.purpose || ['orders']).includes(p);
                         return (
-                          <button key={p} onClick={() => setPurposeFor(r, on ? (r.purpose || []).filter((x: string) => x !== p) : [...(r.purpose || []), p])} className={`px-3 py-0.5 rounded-full text-[10px] uppercase tracking-wide border ${on ? 'bg-[#F2ECE6] border-[#6E44FF] text-[#6E44FF]' : 'border-[#eee] text-[#bbb]'}`}>{p}</button>
+                          <button key={p} onClick={() => setPurposeFor(r, on ? (r.purpose || []).filter((x: string) => x !== p) : [...(r.purpose || []), p])} className={`px-3 py-0.5 rounded-full text-[10px] uppercase tracking-wide border ${on ? 'bg-[#F2ECE6] border-[#F25E00] text-[#F25E00]' : 'border-[#eee] text-[#bbb]'}`}>{p}</button>
                         );
                       })}
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
-                    <button onClick={() => toggle(r)}>{r.enabled ? <ToggleRight className="text-[#6E44FF]" /> : <ToggleLeft className="text-[#bbb]" />}</button>
+                    <button onClick={() => toggle(r)}>{r.enabled ? <ToggleRight className="text-[#F25E00]" /> : <ToggleLeft className="text-[#bbb]" />}</button>
                     <button onClick={() => delRec(r.id)} className="text-[#ccc] hover:text-red-500"><Trash2 size={17} /></button>
                   </div>
                 </div>
@@ -556,13 +549,13 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
                 ].map((opt) => {
                   const active = adminPerms.length === opt.perms.length && opt.perms.every((p) => adminPerms.includes(p));
                   return (
-                    <button key={opt.label} type="button" onClick={() => setAdminPerms(opt.perms)} className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition ${active ? 'bg-[#6E44FF] text-white border-[#6E44FF]' : 'border-[#ddd] text-[#777] hover:border-[#6E44FF]'}`}>{opt.label}</button>
+                    <button key={opt.label} type="button" onClick={() => setAdminPerms(opt.perms)} className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition ${active ? 'bg-[#F25E00] text-white border-[#F25E00]' : 'border-[#ddd] text-[#777] hover:border-[#F25E00]'}`}>{opt.label}</button>
                   );
                 })}
               </div>
 
 
-              <button onClick={createAdmin} disabled={creatingAdmin || !newAdmin.username || !newAdmin.password || adminPerms.length === 0} className="bg-[#6E44FF] text-white px-5 py-2.5 rounded-lg flex items-center gap-1.5 text-sm disabled:opacity-50"><UserPlus size={15} /> {creatingAdmin ? 'Creating…' : 'Create admin'}</button>
+              <button onClick={createAdmin} disabled={creatingAdmin || !newAdmin.username || !newAdmin.password || adminPerms.length === 0} className="bg-[#F25E00] text-white px-5 py-2.5 rounded-lg flex items-center gap-1.5 text-sm disabled:opacity-50"><UserPlus size={15} /> {creatingAdmin ? 'Creating…' : 'Create admin'}</button>
               {adminMsg && (
                 <p className={`mt-3 text-sm ${adminMsg.type === 'ok' ? 'text-green-600' : 'text-red-500'}`}>{adminMsg.text}</p>
               )}
@@ -586,7 +579,7 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
                       {['products', 'orders', 'categories', 'media'].map((p) => {
                         const on = (a.permissions || []).includes(p);
                         return (
-                          <button key={p} onClick={() => togglePerm(a, p)} className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wide border transition ${on ? 'bg-[#F2ECE6] border-[#6E44FF] text-[#6E44FF]' : 'border-[#eee] text-[#bbb] hover:border-[#6E44FF]'}`}>{p}</button>
+                          <button key={p} onClick={() => togglePerm(a, p)} className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wide border transition ${on ? 'bg-[#F2ECE6] border-[#F25E00] text-[#F25E00]' : 'border-[#eee] text-[#bbb] hover:border-[#F25E00]'}`}>{p}</button>
                         );
                       })}
                     </div>
@@ -612,6 +605,7 @@ const OwnerAdmin: React.FC<{ portal?: 'owner' | 'admin' }> = ({ portal = 'owner'
             </div>
           </div>
         )}
+        </div>
       </main>
     </div>
   );

@@ -24,16 +24,16 @@ const SomePaintings: React.FC<Props> = ({ products }) => {
     <section className="max-w-[1400px] mx-auto px-6 lg:px-10 py-20">
       <div className="flex items-end justify-between mb-10">
         <div>
-          <p className="text-xs tracking-[0.3em] uppercase text-[#C9A23F] mb-3">PITSIKY · CANVAS</p>
+          <p className="text-xs tracking-[0.3em] uppercase text-[#D4A017] mb-3">PITSIKY · CANVAS</p>
           <h2 className="font-serif text-4xl md:text-5xl text-[#141414] dark:text-[#F4F1E9]">
             {lang === 'ar' ? 'بعض اللوحات' : 'Some Paintings'}
           </h2>
         </div>
         <div className="hidden sm:flex gap-2">
-          <button onClick={() => scroll(-1)} aria-label="Previous" className="h-11 w-11 rounded-full border border-[#FF6A00]/40 flex items-center justify-center text-[#E04E00] dark:text-[#FF9438] hover:bg-[#FF6A00] hover:text-white transition-colors">
+          <button onClick={() => scroll(-1)} aria-label="Previous" className="h-11 w-11 rounded-full border border-[#F25E00]/40 flex items-center justify-center text-[#E04E00] dark:text-[#FF9438] hover:bg-[#F25E00] hover:text-white transition-colors">
             <ChevronLeft size={20} />
           </button>
-          <button onClick={() => scroll(1)} aria-label="Next" className="h-11 w-11 rounded-full border border-[#FF6A00]/40 flex items-center justify-center text-[#E04E00] dark:text-[#FF9438] hover:bg-[#FF6A00] hover:text-white transition-colors">
+          <button onClick={() => scroll(1)} aria-label="Next" className="h-11 w-11 rounded-full border border-[#F25E00]/40 flex items-center justify-center text-[#E04E00] dark:text-[#FF9438] hover:bg-[#F25E00] hover:text-white transition-colors">
             <ChevronRight size={20} />
           </button>
         </div>

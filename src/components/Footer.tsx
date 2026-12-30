@@ -30,17 +30,20 @@ const Footer: React.FC = () => {
   };
 
 
-  const link = 'hover:text-[#C9A23F] transition-colors';
+  const link = 'hover:text-[#D4A017] transition-colors';
 
   return (
-    <footer className="bg-[#0C0C0C] text-[#cfcfcf] mt-32 border-t border-[#1c1c1c]">
+    <footer className="bg-[#0B0B0B] text-[#cfcfcf] mt-32 border-t border-[#1c1c1c]">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-20">
         <div className="grid md:grid-cols-4 gap-12">
           <div className="md:col-span-1">
             {settings.footer_logo ? (
               <img src={settings.footer_logo} alt="PITSIKY" className="h-12 w-auto object-contain" />
             ) : (
-              <span className="keep-tracking font-serif text-2xl tracking-[0.25em] text-white">PITS<span className="text-[#C9A23F]">IKY</span></span>
+              <span className="flex items-center gap-3" dir="ltr">
+                <img src="/portal/deer.png" alt="" className="h-14" />
+                <span className="keep-tracking font-serif text-2xl font-bold tracking-[0.2em] text-white">PITSIKY</span>
+              </span>
             )}
             <p className="mt-5 text-sm leading-relaxed text-[#9a9a9a] max-w-xs">{t('footer.tagline')}</p>
           </div>
@@ -68,18 +71,18 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-5">{t('footer.join')}</h4>
             {done ? (
-              <p className="text-sm text-[#C9A23F]">{t('footer.welcome')}</p>
+              <p className="text-sm text-[#D4A017]">{t('footer.welcome')}</p>
             ) : (
               <form onSubmit={subscribe} className="space-y-3">
                 <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('footer.email')}
-                  className="w-full bg-transparent border-b border-[#444] py-2 text-sm text-white placeholder-[#777] focus:border-[#C9A23F] outline-none" />
+                  className="w-full bg-transparent border-b border-[#444] py-2 text-sm text-white placeholder-[#777] focus:border-[#D4A017] outline-none" />
                 <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t('footer.phone')}
-                  className="w-full bg-transparent border-b border-[#444] py-2 text-sm text-white placeholder-[#777] focus:border-[#C9A23F] outline-none" />
+                  className="w-full bg-transparent border-b border-[#444] py-2 text-sm text-white placeholder-[#777] focus:border-[#D4A017] outline-none" />
                 <label className="flex items-start gap-2 text-[11px] text-[#888] leading-snug">
                   <input type="checkbox" checked={sms} onChange={(e) => setSms(e.target.checked)} className="mt-0.5" />
                   <span>Text me inspiration. Msg &amp; data rates may apply. Reply STOP to unsubscribe.</span>
                 </label>
-                <button className="text-xs tracking-[0.2em] uppercase text-white border-b border-[#C9A23F] pb-1 hover:text-[#C9A23F] transition-colors">
+                <button className="text-xs tracking-[0.2em] uppercase text-white border-b border-[#D4A017] pb-1 hover:text-[#D4A017] transition-colors">
                   {t('footer.subscribe')}
                 </button>
               </form>
@@ -95,7 +98,7 @@ const Footer: React.FC = () => {
           </div>
           <div className="flex flex-col sm:flex-row justify-between gap-4 text-xs text-[#777]">
             <span>© {new Date().getFullYear()} PITSIKY — Casablanca, Morocco</span>
-            <span className="text-[#C9A23F]">Gold · Black · Inspiring</span>
+            <span className="text-[#D4A017]">Gold · Black · Inspiring</span>
           </div>
         </div>
       </div>

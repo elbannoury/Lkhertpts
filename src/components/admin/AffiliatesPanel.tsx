@@ -63,8 +63,8 @@ const AffiliatesPanel: React.FC<{ canManageRates?: boolean }> = ({ canManageRate
   return (
     <div>
       <div className="flex gap-2 mb-6">
-        <button onClick={() => setView('team')} className={`px-4 py-2 rounded-lg text-sm flex items-center gap-2 ${view === 'team' ? 'bg-[#6E44FF] text-white' : 'bg-white border border-[#eee]'}`}><Users size={15} /> Affiliators</button>
-        {canManageRates && <button onClick={() => setView('rates')} className={`px-4 py-2 rounded-lg text-sm flex items-center gap-2 ${view === 'rates' ? 'bg-[#6E44FF] text-white' : 'bg-white border border-[#eee]'}`}><Package size={15} /> Per-product commission</button>}
+        <button onClick={() => setView('team')} className={`px-4 py-2 rounded-lg text-sm flex items-center gap-2 ${view === 'team' ? 'bg-[#F25E00] text-white' : 'bg-white border border-[#eee]'}`}><Users size={15} /> Affiliators</button>
+        {canManageRates && <button onClick={() => setView('rates')} className={`px-4 py-2 rounded-lg text-sm flex items-center gap-2 ${view === 'rates' ? 'bg-[#F25E00] text-white' : 'bg-white border border-[#eee]'}`}><Package size={15} /> Per-product commission</button>}
       </div>
 
       {view === 'team' && (
@@ -77,7 +77,7 @@ const AffiliatesPanel: React.FC<{ canManageRates?: boolean }> = ({ canManageRate
               <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Phone (login)" className="border border-[#ddd] rounded-lg px-3 py-2.5 text-sm" />
               <input value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Password" className="border border-[#ddd] rounded-lg px-3 py-2.5 text-sm" />
               <div className="flex items-center border border-[#ddd] rounded-lg px-3"><input type="number" value={form.commission_rate} onChange={(e) => setForm({ ...form, commission_rate: e.target.value })} placeholder="10" className="w-full py-2.5 text-sm outline-none" /><Percent size={14} className="text-[#aaa]" /></div>
-              <button onClick={create} disabled={creating} className="bg-[#6E44FF] text-white rounded-lg px-4 py-2.5 text-sm flex items-center justify-center gap-1 disabled:opacity-50"><Plus size={15} /> {creating ? 'Adding…' : 'Add'}</button>
+              <button onClick={create} disabled={creating} className="bg-[#F25E00] text-white rounded-lg px-4 py-2.5 text-sm flex items-center justify-center gap-1 disabled:opacity-50"><Plus size={15} /> {creating ? 'Adding…' : 'Add'}</button>
             </div>
           </div>
 
@@ -102,9 +102,9 @@ const AffiliatesPanel: React.FC<{ canManageRates?: boolean }> = ({ canManageRate
                         <input type="number" defaultValue={a.commission_rate} onBlur={(e) => updateRate(a, e.target.value)} className="w-12 py-1.5 text-sm outline-none text-center" />
                         <Percent size={13} className="text-[#aaa]" />
                       </div>
-                      <button onClick={() => copyLink(a.code)} title="Copy referral link" className="text-[#6E44FF] hover:opacity-70">{copied === a.code ? <Check size={17} /> : <Copy size={17} />}</button>
-                      <button onClick={() => setResetFor(resetFor === a.id ? null : a.id)} title="Reset password" className="text-[#888] hover:text-[#6E44FF]"><KeyRound size={17} /></button>
-                      <button onClick={() => toggleStatus(a)}>{a.status === 'active' ? <ToggleRight className="text-[#6E44FF]" /> : <ToggleLeft className="text-[#bbb]" />}</button>
+                      <button onClick={() => copyLink(a.code)} title="Copy referral link" className="text-[#F25E00] hover:opacity-70">{copied === a.code ? <Check size={17} /> : <Copy size={17} />}</button>
+                      <button onClick={() => setResetFor(resetFor === a.id ? null : a.id)} title="Reset password" className="text-[#888] hover:text-[#F25E00]"><KeyRound size={17} /></button>
+                      <button onClick={() => toggleStatus(a)}>{a.status === 'active' ? <ToggleRight className="text-[#F25E00]" /> : <ToggleLeft className="text-[#bbb]" />}</button>
                       <button onClick={() => del(a)} className="text-[#ccc] hover:text-red-500"><Trash2 size={17} /></button>
                     </div>
                   </div>
@@ -125,7 +125,7 @@ const AffiliatesPanel: React.FC<{ canManageRates?: boolean }> = ({ canManageRate
               <div className="bg-white border border-[#eee] rounded-xl overflow-hidden">
                 {orders.slice(0, 25).map((o) => (
                   <div key={o.id} className="flex items-center justify-between px-4 py-3 border-b border-[#f3f3f3] text-sm last:border-0">
-                    <span className="font-mono text-[#6E44FF]">{o.affiliate_code}</span>
+                    <span className="font-mono text-[#F25E00]">{o.affiliate_code}</span>
                     <span className="flex-1 px-4 truncate text-[#555]">{o.product_name || '—'}{o.customer_name ? ` · ${o.customer_name}` : ''}</span>
                     <span className="text-[#888] mr-4">{formatMAD(o.order_total)}</span>
                     <span className="font-bold text-[#E04E00]">+{formatMAD(o.commission)}</span>
@@ -152,7 +152,7 @@ const AffiliatesPanel: React.FC<{ canManageRates?: boolean }> = ({ canManageRate
                   <input type="number" value={rateDraft[p.id] ?? ''} onChange={(e) => setRateDraft((d) => ({ ...d, [p.id]: e.target.value }))} placeholder="—" className="w-12 py-1.5 text-sm outline-none text-center" />
                   <Percent size={12} className="text-[#aaa]" />
                 </div>
-                <button onClick={() => setProductRate(p.id)} className="text-[#6E44FF]">{savedId === p.id ? <Check size={17} /> : <Plus size={17} className="rotate-45" style={{ display: 'none' }} />}{savedId === p.id ? null : <span className="text-xs font-medium">Save</span>}</button>
+                <button onClick={() => setProductRate(p.id)} className="text-[#F25E00]">{savedId === p.id ? <Check size={17} /> : <Plus size={17} className="rotate-45" style={{ display: 'none' }} />}{savedId === p.id ? null : <span className="text-xs font-medium">Save</span>}</button>
               </div>
             ))}
           </div>

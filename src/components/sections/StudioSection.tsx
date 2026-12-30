@@ -32,10 +32,10 @@ const StudioSection: React.FC = () => {
   const onUp = () => { dragRef.current = null; };
 
   return (
-    <section className="relative overflow-hidden bg-[#0B0B0B] py-28 px-6 border-t border-[#FF6A00]/15">
+    <section className="relative overflow-hidden bg-[#0B0B0B] py-28 px-6 border-t border-[#F25E00]/15">
       <div className="absolute top-10 right-1/4 h-80 w-80 rounded-full bg-[#E04E00]/20 blur-[130px]" />
       <div className="relative max-w-[1100px] mx-auto text-center">
-        <p className="text-xs tracking-[0.3em] uppercase text-[#FF6A00] mb-3">PITSIKY · STUDIO</p>
+        <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-3">PITSIKY · STUDIO</p>
         <h2 className="font-serif text-4xl md:text-5xl pk-grad-text mb-3">{title}</h2>
         <p className="text-white/60 mb-14 max-w-md mx-auto">
           {lang === 'ar' ? 'لقطات من داخل الأستوديو — اسحب أو دع الدائرة تدور تلقائيًا.' : 'Behind the scenes — drag to spin, or let it rotate automatically.'}

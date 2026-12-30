@@ -20,7 +20,7 @@ const CustomersPanel: React.FC = () => {
               <td className="p-4 text-[#777]">{c.phone || '—'}</td>
               <td className="p-4 text-[#777]">{c.city || '—'}</td>
               <td className="p-4">{c.orders}</td>
-              <td className="p-4 text-right text-[#6E44FF] font-medium">{formatMAD(c.spent)}</td>
+              <td className="p-4 text-right text-[#F25E00] font-medium">{formatMAD(c.spent)}</td>
             </tr>
           ))}
         </tbody>

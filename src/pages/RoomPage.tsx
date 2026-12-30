@@ -21,7 +21,7 @@ const RoomPage: React.FC = () => {
   return (
     <Shell>
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-16 pb-10 text-center">
-        <p className="text-xs tracking-[0.3em] uppercase text-[#6E44FF] mb-3">Shop the Space</p>
+        <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-3">Shop the Space</p>
         <h1 className="font-serif text-4xl md:text-6xl">{room}</h1>
       </div>
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pb-24">

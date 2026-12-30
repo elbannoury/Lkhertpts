@@ -92,7 +92,7 @@ const ShopPage: React.FC = () => {
         path="/shop"
       />
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
-        <p className="text-xs tracking-[0.3em] uppercase text-[#FF6A00] mb-3">PITSIKY · {lang === 'en' ? 'Full Gallery' : 'المعرض الكامل'}</p>
+        <p className="text-xs tracking-[0.3em] uppercase text-[#F25E00] mb-3">PITSIKY · {lang === 'en' ? 'Full Gallery' : 'المعرض الكامل'}</p>
         <h1 className="font-serif text-4xl md:text-6xl text-[#1D1D1D] dark:text-[#F4F1E9]">{lang === 'en' ? 'Shop All' : 'كل المنتجات'}</h1>
       </div>
 
@@ -104,15 +104,15 @@ const ShopPage: React.FC = () => {
               value={q}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={lang === 'en' ? 'Search artwork…' : 'ابحث عن لوحة…'}
-              className="w-full ps-10 pe-4 py-2.5 rounded-full border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-[#141414] dark:text-[#F4F1E9] outline-none focus:border-[#FF6A00] text-sm"
+              className="w-full ps-10 pe-4 py-2.5 rounded-full border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-[#141414] dark:text-[#F4F1E9] outline-none focus:border-[#F25E00] text-sm"
             />
           </div>
           <div className="flex flex-wrap gap-2 items-center">
-            <button onClick={() => setType('all')} className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition-colors ${type === 'all' ? 'bg-[#FF6A00] text-white border-[#FF6A00]' : 'border-[#e0d8cf] dark:border-[#222] text-[#555] dark:text-[#bbb] hover:border-[#FF6A00]'}`}>{lang === 'en' ? 'All' : 'الكل'}</button>
+            <button onClick={() => setType('all')} className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition-colors ${type === 'all' ? 'bg-[#F25E00] text-white border-[#F25E00]' : 'border-[#e0d8cf] dark:border-[#222] text-[#555] dark:text-[#bbb] hover:border-[#F25E00]'}`}>{lang === 'en' ? 'All' : 'الكل'}</button>
             {types.slice(0, 6).map((tp) => (
-              <button key={tp} onClick={() => setType(tp)} className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition-colors ${type === tp ? 'bg-[#FF6A00] text-white border-[#FF6A00]' : 'border-[#e0d8cf] dark:border-[#222] text-[#555] dark:text-[#bbb] hover:border-[#FF6A00]'}`}>{tp}</button>
+              <button key={tp} onClick={() => setType(tp)} className={`px-4 py-2 rounded-full text-xs uppercase tracking-wide border transition-colors ${type === tp ? 'bg-[#F25E00] text-white border-[#F25E00]' : 'border-[#e0d8cf] dark:border-[#222] text-[#555] dark:text-[#bbb] hover:border-[#F25E00]'}`}>{tp}</button>
             ))}
-            <select value={sort} onChange={(e) => setSort(e.target.value)} className="px-3 py-2 rounded-full text-xs border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-[#141414] dark:text-[#F4F1E9] outline-none focus:border-[#FF6A00]">
+            <select value={sort} onChange={(e) => setSort(e.target.value)} className="px-3 py-2 rounded-full text-xs border border-[#e0d8cf] dark:border-[#222] bg-white dark:bg-[#121212] text-[#141414] dark:text-[#F4F1E9] outline-none focus:border-[#F25E00]">
               <option value="random">{lang === 'en' ? 'Shuffle' : 'عشوائي'}</option>
               <option value="new">{lang === 'en' ? 'Newest' : 'الأحدث'}</option>
               <option value="price-asc">{lang === 'en' ? 'Price ↑' : 'السعر ↑'}</option>

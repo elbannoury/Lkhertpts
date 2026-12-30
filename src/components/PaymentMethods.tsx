@@ -15,7 +15,7 @@ const PaymentMethods: React.FC = () => {
   const en = lang === 'en';
 
   return (
-    <div className="mt-6 rounded-xl border border-[#e5ded3] dark:border-[#242424] bg-[#FBF8F2] dark:bg-[#141414] p-4">
+    <div className="mt-6 rounded-xl border border-[#e5ded3] dark:border-[#242424] bg-[#FAF7F2] dark:bg-[#141414] p-4">
       <p className="text-xs tracking-[0.15em] uppercase text-[#8D8D8D] mb-3">
         {en ? 'Payment Options' : 'طرق الدفع'}
       </p>
@@ -25,11 +25,11 @@ const PaymentMethods: React.FC = () => {
           {en ? '50% Deposit + 50% on Delivery' : '50% مقدماً و50% عند الاستلام'}
         </span>
         <span className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-[#1c1c1c] border border-[#eee] dark:border-[#2a2a2a] text-sm text-[#1D1D1D] dark:text-[#F4F1E9]">
-          <CreditCard size={16} className="text-[#FF6A00]" />
+          <CreditCard size={16} className="text-[#F25E00]" />
           Visa / Mastercard
         </span>
         <span className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-[#1c1c1c] border border-[#eee] dark:border-[#2a2a2a] text-sm text-[#1D1D1D] dark:text-[#F4F1E9]">
-          <ShieldCheck size={16} className="text-[#6E44FF]" />
+          <ShieldCheck size={16} className="text-[#F25E00]" />
           CMI
         </span>
       </div>

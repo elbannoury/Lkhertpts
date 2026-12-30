@@ -15,11 +15,11 @@ const ProductRow: React.FC<Props> = ({ eyebrow, title, products, link }) => {
     <section className="max-w-[1400px] mx-auto px-6 lg:px-10 py-20">
       <div className="flex items-end justify-between mb-12">
         <div>
-          <p className="text-xs tracking-[0.3em] uppercase text-[#C9A23F] mb-3">{eyebrow}</p>
+          <p className="text-xs tracking-[0.3em] uppercase text-[#D4A017] mb-3">{eyebrow}</p>
           <h2 className="font-serif text-4xl md:text-5xl text-[#141414] dark:text-[#F4F1E9]">{title}</h2>
         </div>
         {link && (
-          <Link to={link} className="hidden sm:block text-xs tracking-[0.2em] uppercase text-[#141414] dark:text-[#F4F1E9] border-b border-[#C9A23F] pb-1 hover:text-[#C9A23F]">
+          <Link to={link} className="hidden sm:block text-xs tracking-[0.2em] uppercase text-[#141414] dark:text-[#F4F1E9] border-b border-[#D4A017] pb-1 hover:text-[#D4A017]">
             View All
           </Link>
         )}

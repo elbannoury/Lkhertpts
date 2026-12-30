@@ -34,7 +34,7 @@ const ConfirmDialog: React.FC<Props> = ({
         <div className="px-6 pt-6 pb-2 flex items-start gap-3.5">
           <span
             className={`shrink-0 w-11 h-11 grid place-items-center rounded-full ${
-              danger ? 'bg-red-50 text-red-500' : 'bg-[#F3EFFF] text-[#6E44FF]'
+              danger ? 'bg-red-50 text-red-500' : 'bg-[#F3EFFF] text-[#F25E00]'
             }`}
           >
             <AlertTriangle size={20} />
@@ -59,7 +59,7 @@ const ConfirmDialog: React.FC<Props> = ({
             onClick={onConfirm}
             disabled={busy}
             className={`flex-1 px-4 py-2.5 text-sm font-medium rounded-lg text-white flex items-center justify-center gap-2 disabled:opacity-60 ${
-              danger ? 'bg-red-500 hover:bg-red-600' : 'bg-[#6E44FF] hover:bg-[#5a35e0]'
+              danger ? 'bg-red-500 hover:bg-red-600' : 'bg-[#F25E00] hover:bg-[#5a35e0]'
             }`}
           >
             {busy ? <><Loader2 size={15} className="animate-spin" /> Working…</> : confirmLabel}

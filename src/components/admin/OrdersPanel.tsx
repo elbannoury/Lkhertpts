@@ -101,7 +101,7 @@ const OrdersPanel: React.FC = () => {
                   <select value={o.status} onChange={(e) => setOrderStatus(o.id, e.target.value)} disabled={saving === o.id} className="border border-[#ddd] px-3 py-2 text-sm rounded-lg disabled:opacity-50">
                     {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
                   </select>
-                  {saving === o.id && <span className="text-[11px] text-[#6E44FF]">Saving…</span>}
+                  {saving === o.id && <span className="text-[11px] text-[#F25E00]">Saving…</span>}
                   {owner && <button onClick={() => del(o.id)} className="text-[#ccc] hover:text-red-500"><Trash2 size={16} /></button>}
                 </div>
 
