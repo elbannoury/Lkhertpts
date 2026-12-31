@@ -15,6 +15,8 @@ const Sky: React.FC = () => {
     const stars = Array.from({ length: count }, (_, i) => ({ x: Math.random(), y: Math.random(), z: Math.random() * 0.9 + 0.1, c: i % 4 === 0 ? '#F25E00' : i % 4 === 1 ? '#D4A017' : '' }));
     let frame = 0, last = window.scrollY, speed = 0, craft = { x: -0.2, y: 0.25 };
     const draw = (t: number) => {
+      // hidden behind the wormhole: skip the work
+      if (document.documentElement.hasAttribute('data-in-worm')) { last = window.scrollY; speed = 0; if (!still) frame = requestAnimationFrame(draw); return; }
       const w = window.innerWidth, h = window.innerHeight;
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       const dark = document.documentElement.classList.contains('dark');

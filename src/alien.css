@@ -56,20 +56,17 @@ body { background-color:#FAF7F2; }
 /* wormhole */
 .al-worm { position:relative; color:#F4F1E9; }
 .al-worm-view { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:radial-gradient(circle at 50% 50%, #3a1a05 0, #140b05 28%, #050403 68%); }
-.al-worm-space { position:absolute; inset:0; perspective:900px; transform-style:preserve-3d; }
-.al-ring { position:absolute; left:50%; top:50%; width:min(1100px,150vw); aspect-ratio:1; border-radius:50%; border:2px dashed rgba(242,94,0,.55); box-shadow:0 0 30px rgba(242,94,0,.25), inset 0 0 40px rgba(212,160,23,.18); }
-.al-ring:nth-child(3n) { border-style:solid; border-color:rgba(212,160,23,.4); }
-.al-ring:nth-child(3n+1) { border-style:dotted; border-width:5px; }
-.al-art { position:absolute; left:50%; top:50%; width:min(62vw,340px,44svh); aspect-ratio:1; padding:6px; background:linear-gradient(135deg,#D4A017,#F25E00,#D4A017); box-shadow:0 0 70px rgba(242,94,0,.55); }
+.al-art { position:absolute; left:50%; top:50%; width:min(62vw,340px,44svh); aspect-ratio:1; padding:6px; background:linear-gradient(135deg,#D4A017,#F25E00,#D4A017); box-shadow:0 0 36px rgba(242,94,0,.45); will-change:transform,opacity; visibility:hidden; }
 .al-art img { width:100%; height:100%; object-fit:cover; display:block; }
 .al-worm-head { position:absolute; top:84px; inset-inline:0; z-index:5; text-align:center; pointer-events:none; }
 .al-worm-head p { font-size:11px; letter-spacing:.4em; color:#D4A017; }
 .al-worm-head h2 { font-size:clamp(1.6rem,4.5vw,3rem); font-weight:800; line-height:1.6; }
 .al-worm-head span { font-size:12px; opacity:.65; }
-.al-worm-hud { position:absolute; z-index:6; bottom:18px; left:50%; transform:translateX(-50%); width:min(94vw,620px); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:rgba(11,11,11,.82); border:1px solid rgba(212,160,23,.45); backdrop-filter:blur(8px); clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); }
+.al-worm-hud { position:absolute; z-index:6; bottom:18px; left:50%; transform:translateX(-50%); width:min(94vw,620px); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:rgba(11,11,11,.92); border:1px solid rgba(212,160,23,.45); clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); }
 
 @media (hover:none) { .al-orb { display:none; } }
 @media (prefers-reduced-motion: reduce) {
   .al-nebula, .al-world .card3d-inner::after { animation:none; }
   .al-world .card3d-inner::after { display:none; }
 }
+html[data-in-worm] .al-nebula { visibility:hidden; animation-play-state:paused; }
