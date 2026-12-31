@@ -1,0 +1,75 @@
+/* ===== Alien layer: store pages only (scoped to .al-world). Brand colours only. ===== */
+body { background-color:#FAF7F2; }
+.dark body { background-color:#070605; }
+.al-world { isolation:auto; }
+.al-nebula { position:fixed; inset:-20%; z-index:-11; pointer-events:none; opacity:.55; animation:al-drift 38s ease-in-out infinite alternate;
+  background:radial-gradient(35% 30% at 20% 25%, rgba(242,94,0,.28), transparent 70%), radial-gradient(40% 35% at 82% 60%, rgba(212,160,23,.24), transparent 70%), radial-gradient(30% 30% at 50% 90%, rgba(242,94,0,.18), transparent 70%); }
+.dark .al-nebula { opacity:1; }
+@keyframes al-drift { to { transform:translate3d(6%,-5%,0) rotate(9deg) scale(1.12); } }
+
+/* let the sky through the page sections */
+:root:not(.dark) .al-world section.bg-white, :root:not(.dark) .al-world section.bg-\[\#FAF7F2\], :root:not(.dark) .al-world div.bg-\[\#FAF7F2\] { background-color:rgba(250,247,242,.55); }
+.dark .al-world section.bg-white, .dark .al-world section[class*="bg-[#"], .dark .al-world div[class*="dark:bg-[#0B0B0B]"] { background-color:rgba(9,7,6,.42); }
+
+/* orb + ripple */
+.al-orb { position:fixed; left:0; top:0; z-index:120; pointer-events:none; opacity:0; }
+.al-orb i { position:absolute; width:34px; height:34px; margin:-17px; border-radius:50%; border:1px solid rgba(242,94,0,.8); box-shadow:0 0 18px rgba(242,94,0,.55), inset 0 0 12px rgba(212,160,23,.5); transition:width .25s, height .25s, margin .25s; }
+.al-orb[data-hot="1"] i { width:58px; height:58px; margin:-29px; border-style:dashed; animation:al-spin 3s linear infinite; }
+.al-ripple { position:fixed; z-index:119; width:12px; height:12px; margin:-6px; border-radius:50%; border:2px solid #F25E00; pointer-events:none; animation:al-ripple .6s ease-out forwards; }
+@keyframes al-ripple { to { transform:scale(8); opacity:0; border-color:#D4A017; } }
+@keyframes al-spin { to { transform:rotate(360deg); } }
+
+/* gate between pages (never blocks clicks) */
+.al-jump { position:fixed; inset:0; z-index:110; pointer-events:none; overflow:hidden; animation:al-veil .75s ease-out forwards; background:radial-gradient(circle, transparent 0, rgba(7,6,5,.92) 70%); }
+.al-jump i { position:absolute; left:50%; top:50%; width:20vmax; height:20vmax; margin:-10vmax; border-radius:50%; border:3px solid #F25E00; box-shadow:0 0 40px #F25E00, inset 0 0 40px #D4A017; animation:al-gate .75s cubic-bezier(.3,0,.2,1) forwards; }
+.al-jump i:nth-child(2) { animation-delay:.07s; border-color:#D4A017; }
+.al-jump i:nth-child(3) { animation-delay:.14s; }
+@keyframes al-gate { from { transform:scale(0) rotate(0); } to { transform:scale(7) rotate(120deg); opacity:0; } }
+@keyframes al-veil { to { opacity:0; } }
+
+/* headings arrive as a signal */
+.al-world h1[data-signal="wait"], .al-world h2[data-signal="wait"] { opacity:0; }
+.al-world h1[data-signal="in"], .al-world h2[data-signal="in"] { animation:al-signal .9s steps(14,end) both; }
+@keyframes al-signal {
+  0% { opacity:0; clip-path:inset(0 0 100% 0); filter:blur(8px); text-shadow:14px 0 #F25E00, -14px 0 #D4A017; }
+  40% { opacity:1; clip-path:inset(20% 0 30% 0); filter:blur(0); transform:translateX(-7px) skewX(9deg); }
+  65% { clip-path:inset(0 0 8% 0); transform:translateX(5px) skewX(-6deg); text-shadow:-6px 0 #F25E00, 6px 0 #D4A017; }
+  100% { opacity:1; clip-path:inset(-20% -5% -20% -5%); transform:none; text-shadow:0 0 transparent; }
+}
+
+/* hologram paintings */
+.al-world .card3d-inner { position:relative; clip-path:polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.al-world .card3d-inner::before { content:""; position:absolute; inset:0; z-index:20; pointer-events:none;
+  --c:#F25E00; background:
+  linear-gradient(var(--c),var(--c)) 100% 0/26px 2px, linear-gradient(var(--c),var(--c)) 100% 0/2px 26px,
+  linear-gradient(var(--c),var(--c)) 0 100%/26px 2px, linear-gradient(var(--c),var(--c)) 0 100%/2px 26px,
+  linear-gradient(135deg, transparent 11.5px, var(--c) 12px, var(--c) 14px, transparent 14.5px) 0 0/22px 22px,
+  linear-gradient(315deg, transparent 11.5px, var(--c) 12px, var(--c) 14px, transparent 14.5px) 100% 100%/22px 22px;
+  background-repeat:no-repeat; }
+.al-world .card3d-inner::after { content:""; position:absolute; left:0; right:0; top:0; height:28%; z-index:19; pointer-events:none; opacity:.55; mix-blend-mode:screen;
+  background:linear-gradient(transparent, rgba(212,160,23,.35) 85%, rgba(242,94,0,.9) 97%, transparent); transform:translateY(-110%); animation:al-scan 4.5s linear infinite; }
+@keyframes al-scan { 0% { transform:translateY(-110%); } 55%,100% { transform:translateY(400%); } }
+
+/* craft-hull buttons */
+.al-world .btn-pk, .al-world .btn-wa { clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); border-radius:4px; }
+
+/* wormhole */
+.al-worm { position:relative; color:#F4F1E9; }
+.al-worm-view { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:radial-gradient(circle at 50% 50%, #3a1a05 0, #140b05 28%, #050403 68%); }
+.al-worm-space { position:absolute; inset:0; perspective:900px; transform-style:preserve-3d; }
+.al-ring { position:absolute; left:50%; top:50%; width:min(1100px,150vw); aspect-ratio:1; border-radius:50%; border:2px dashed rgba(242,94,0,.55); box-shadow:0 0 30px rgba(242,94,0,.25), inset 0 0 40px rgba(212,160,23,.18); }
+.al-ring:nth-child(3n) { border-style:solid; border-color:rgba(212,160,23,.4); }
+.al-ring:nth-child(3n+1) { border-style:dotted; border-width:5px; }
+.al-art { position:absolute; left:50%; top:50%; width:min(62vw,340px,44svh); aspect-ratio:1; padding:6px; background:linear-gradient(135deg,#D4A017,#F25E00,#D4A017); box-shadow:0 0 70px rgba(242,94,0,.55); }
+.al-art img { width:100%; height:100%; object-fit:cover; display:block; }
+.al-worm-head { position:absolute; top:84px; inset-inline:0; z-index:5; text-align:center; pointer-events:none; }
+.al-worm-head p { font-size:11px; letter-spacing:.4em; color:#D4A017; }
+.al-worm-head h2 { font-size:clamp(1.6rem,4.5vw,3rem); font-weight:800; line-height:1.6; }
+.al-worm-head span { font-size:12px; opacity:.65; }
+.al-worm-hud { position:absolute; z-index:6; bottom:18px; left:50%; transform:translateX(-50%); width:min(94vw,620px); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:rgba(11,11,11,.82); border:1px solid rgba(212,160,23,.45); backdrop-filter:blur(8px); clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); }
+
+@media (hover:none) { .al-orb { display:none; } }
+@media (prefers-reduced-motion: reduce) {
+  .al-nebula, .al-world .card3d-inner::after { animation:none; }
+  .al-world .card3d-inner::after { display:none; }
+}

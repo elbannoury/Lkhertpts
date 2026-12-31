@@ -3,6 +3,7 @@ import App from './App.tsx'
 import './index.css'
 import './portal.css'
 import './theme.css'
+import './alien.css'
 
 // Remove dark mode class addition
 createRoot(document.getElementById("root")!).render(<App />);

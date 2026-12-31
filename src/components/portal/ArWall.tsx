@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Camera, X, Ruler, Move, ImagePlus } from 'lucide-react';
 import { useI18n } from '@/contexts/I18nContext';
 import { formatMAD } from '@/data/catalog';
 import Reveal from './Reveal';
 import { parseSize } from './product';
+
+const ArViewer = lazy(() => import('@/components/ar/ArViewer'));
 
 const Glyph = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 40 40" className={`pt-glyph absolute h-9 w-9 ${className}`} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -106,7 +108,7 @@ const Preview: React.FC<{ products: any[]; onClose: () => void }> = ({ products,
 const ArWall: React.FC<{ products: any[] }> = ({ products }) => {
   const { lang } = useI18n();
   const en = lang === 'en';
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<false | 'ar' | 'photo'>(false);
   const usable = products.filter((p) => p.images?.[0]);
   if (!usable.length) return null;
   const art = usable[0];
@@ -120,14 +122,14 @@ const ArWall: React.FC<{ products: any[] }> = ({ products }) => {
             {en ? <>See the art <span className="text-[#F25E00]">on your wall</span> before you buy</> : <>شوف اللوحة <span className="text-[#F25E00]">على حيطك</span> قبل ما تشريها</>}
           </h2>
           <p className="mx-auto mt-4 max-w-md leading-loose text-[#57524a] dark:text-[#bdb9ad] lg:mx-0">
-            {en ? 'Photograph your wall, pick a size, and place the painting. No app to install.' : 'صوّر الحيط بالتيليفون، اختار المقاس، وحط اللوحة فبلاصتها. بلا ما تنزّل حتى تطبيق.'}
+            {en ? 'Open your camera and hang the painting on your wall at its real size. No app to install.' : 'حلّ الكاميرا وعلّق اللوحة على حيطك بالمقاس الحقيقي ديالها. بلا ما تنزّل حتى تطبيق.'}
           </p>
-          <button onClick={() => setOpen(true)} className="btn-pk mt-7 inline-flex items-center gap-3 px-10 py-4">
+          <button onClick={() => setOpen('ar')} className="btn-pk mt-7 inline-flex items-center gap-3 px-10 py-4">
             <Camera size={18} /> {en ? 'Try it now' : 'جرّب دابا'}
           </button>
         </Reveal>
         <Reveal>
-          <button onClick={() => setOpen(true)} aria-label={en ? 'Open wall preview' : 'فتح المعاينة'}
+          <button onClick={() => setOpen('ar')} aria-label={en ? 'Open wall preview' : 'فتح المعاينة'}
             className="relative block aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#D4A017]/40 bg-gradient-to-b from-[#f6efe4] to-[#e6d8c4]">
             <span className="absolute left-1/2 top-[16%] w-[34%] -translate-x-1/2">
               <img src={art.images[0]} alt={art.name} className="pt-float aspect-[5/7] w-full border-4 border-[#D4A017] object-cover shadow-2xl" />
@@ -138,7 +140,12 @@ const ArWall: React.FC<{ products: any[] }> = ({ products }) => {
           </button>
         </Reveal>
       </div>
-      {open && <Preview products={usable} onClose={() => setOpen(false)} />}
+      {open === 'photo' && <Preview products={usable} onClose={() => setOpen(false)} />}
+      {open === 'ar' && (
+        <Suspense fallback={null}>
+          <ArViewer products={usable} onClose={() => setOpen(false)} onPhotoMode={() => setOpen('photo')} />
+        </Suspense>
+      )}
     </section>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import Wormhole from '@/components/alien/Wormhole';
 import Categories from '@/components/sections/Categories';
 import PortalHero from '@/components/portal/PortalHero';
 import ArWall from '@/components/portal/ArWall';
@@ -54,6 +55,7 @@ const AppLayout: React.FC = () => {
     <div>
       <PortalHero products={lovedProducts} />
       <div className="bg-[#FAF7F2] dark:bg-[#0B0B0B] border-y border-[#D4A017]/20"><TrustStrip /></div>
+      <Wormhole products={lovedProducts} />
       <Categories products={products} />
       <ArWall products={lovedProducts} />
       <MeteorProducts products={lovedProducts} />

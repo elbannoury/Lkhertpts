@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { Truck, Wallet, RotateCcw, ShieldCheck, AlertCircle } from 'lucide-react';
@@ -14,7 +14,11 @@ import { useCart } from '@/contexts/CartContext';
 import { useI18n } from '@/contexts/I18nContext';
 import { formatMAD } from '@/data/catalog';
 import { buildProductJsonLd } from '@/lib/jsonld';
+import { Camera } from 'lucide-react';
 import { FAQ_ITEMS, resolveFaq, productFaq, productDescription, productMetaDescription, formatSize, lowestPrice } from '@/lib/seoShared';
+
+// 3D and AR code is only downloaded when a customer opens it
+const ArViewer = lazy(() => import('@/components/ar/ArViewer'));
 
 // صورة احتياطية تُعرض إذا لم يتوفر للمنتج أي صورة في قاعدة البيانات
 // Fallback image shown when a product has no images in the database
@@ -32,6 +36,8 @@ const ProductPage: React.FC = () => {
   const [product, setProduct] = useState<any>(null);
   const [loadState, setLoadState] = useState<LoadState>('loading');
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
+  // ?ar=1 comes from the QR code shown on computers
+  const [arOpen, setArOpen] = useState(() => new URLSearchParams(window.location.search).get('ar') === '1');
   const [size, setSize] = useState('');
   const [material, setMaterial] = useState('');
   const [qty, setQty] = useState(1);
@@ -274,6 +280,15 @@ const ProductPage: React.FC = () => {
               className="w-full h-auto block"
             />
           </div>
+          <button onClick={() => setArOpen(true)} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#F25E00] py-3.5 text-sm font-bold text-[#F25E00] transition-colors hover:bg-[#F25E00] hover:text-white">
+            <Camera size={18} /> {en ? 'See it on your wall (real size)' : 'شوفها على حيطك بالمقاس الحقيقي'}
+          </button>
+          {arOpen && (
+            <Suspense fallback={null}>
+              <ArViewer products={[product]} productId={product.id} variantId={selectedVariant?.id} onClose={() => setArOpen(false)} />
+            </Suspense>
+          )}
+
           {images.length > 1 && (
             <div className="mt-3 md:mt-4 grid grid-cols-4 sm:grid-cols-5 gap-2 md:gap-3">
               {images.map((img: string, i: number) => (
