@@ -6,6 +6,8 @@ import {
   Plus, Trash2, Pencil, Copy, Archive, ArchiveRestore, X, Image as ImageIcon, Search,
   Upload, Layers, Ruler, Sparkles, Check, FolderOpen, Tag,
 } from 'lucide-react';
+import CornerEditor from '@/components/ar/CornerEditor';
+import { Quad, quadFromTags, quadToTag } from '@/components/ar/artwork';
 
 interface Variant { title: string; option1?: string; option2?: string; price: number; inventory_qty: number; sku?: string }
 interface AddOn { label: string; price: number; enabled?: boolean }
@@ -90,6 +92,9 @@ const ProductsPanel: React.FC = () => {
       loadMedia();
     } finally { setUploading(false); }
   };
+  const [cropping, setCropping] = useState(false);
+  const tagList = () => String(editing?.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
+  const saveCrop = (q: Quad) => editing && setEditing({ ...editing, tags: [...tagList().filter((t) => !t.startsWith('ar-crop:')), quadToTag(q)].join(', ') });
   const removeImage = (i: number) => editing && setEditing({ ...editing, images: editing.images!.filter((_, x) => x !== i) });
   const toggleFromMedia = (url: string) => {
     if (!editing) return;
@@ -299,6 +304,20 @@ const ProductsPanel: React.FC = () => {
                   ))}
                   {(!editing.images || editing.images.length === 0) && <p className="text-xs text-[#bbb] py-6">No images selected yet.</p>}
                 </div>
+                {editing.images?.[0] && (
+                  <div className="mt-3">
+                    <button type="button" onClick={() => setCropping((v) => !v)} className="text-xs border border-[#F25E00] text-[#F25E00] rounded-lg px-3 py-1.5">
+                      AR: حدد اللوحة فالتصويرة {quadFromTags(editing.tags) ? '✓' : ''}
+                    </button>
+                    {cropping && (
+                      <div className="mt-3">
+                        <CornerEditor image={editing.images[0]} value={quadFromTags(editing.tags)}
+                          onCancel={() => setCropping(false)} onSave={(q) => { saveCrop(q); setCropping(false); }} />
+                        <p className="mt-2 text-center text-xs text-[#888]">من بعد «تأكيد» ضغط على حفظ المنتوج.</p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </section>
 
               {/* SIZES multi-select */}

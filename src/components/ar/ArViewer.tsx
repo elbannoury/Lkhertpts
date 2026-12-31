@@ -7,6 +7,8 @@ import { useI18n } from '@/contexts/I18nContext';
 import { formatMAD } from '@/data/catalog';
 import { parseSize } from '@/components/portal/product';
 import { buildArt, ArtModel } from './buildArt';
+import CornerEditor from './CornerEditor';
+import { Quad, quadFromTags } from './artwork';
 
 const ModelViewer = 'model-viewer' as unknown as React.FC<any>;
 
@@ -45,11 +47,15 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
   const [qr, setQr] = useState('');
   const [copied, setCopied] = useState(false);
   const viewer = useRef<any>(null);
+  // corners the visitor set by hand, per product
+  const [manual, setManual] = useState<Record<string, Quad>>({});
+  const [editingCrop, setEditingCrop] = useState(false);
 
   const product = products.find((p) => p.id === pid) || products[0];
   const choices = choicesOf(product);
   const choice = choices.find((c) => c.key === choiceKey) || choices[0];
   const image = product?.images?.[0];
+  const saved = manual[product?.id] || quadFromTags(product?.tags);
   const link = `${window.location.origin}/products/${product?.handle}?ar=1`;
   const touch = window.matchMedia('(pointer: coarse)').matches;
 
@@ -66,15 +72,17 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
     let url = '';
     setModel(null); setError(false); setSupport('checking');
     if (!image || !choice) return;
-    buildArt(image, choice.size, choice.finish)
+    buildArt(image, choice.size, choice.finish, { quad: saved, sizes: choices.map((c) => c.size) })
       .then((m) => { url = m.url; if (live) setModel(m); else URL.revokeObjectURL(m.url); })
       .catch(() => live && setError(true));
     return () => { live = false; if (url) URL.revokeObjectURL(url); };
-  }, [image, choice?.key]);
+  }, [image, choice?.key, manual[product?.id]]);
 
   useEffect(() => {
     const el = viewer.current;
     if (!el || !model) return;
+    // hand iPhones our wall-anchored file instead of the automatic one
+    el.prepareUSDZ = async () => URL.createObjectURL(model.usdz);
     // AR detection is asynchronous, so poll for a moment instead of trusting one event
     let tries = 0;
     const timer = window.setInterval(() => {
@@ -98,6 +106,11 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
           <button onClick={onClose} aria-label={en ? 'Close' : 'إغلاق'} className="p-2"><X /></button>
         </div>
 
+        {editingCrop && image ? (
+          <CornerEditor image={image} en={en} value={model?.quad || saved}
+            onCancel={() => setEditingCrop(false)}
+            onSave={(q) => { setManual((m) => ({ ...m, [product.id]: q })); setEditingCrop(false); }} />
+        ) : (<>
         {products.length > 1 && (
           <select value={pid} onChange={(e) => { setPid(e.target.value); setChoiceKey(undefined); }} className="mb-3 w-full rounded-xl border border-white/20 bg-[#171310] p-3 text-sm">
             {products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -131,6 +144,13 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
         {model && (
           <p className="mt-2 text-center text-sm font-semibold text-[#D4A017]" dir="ltr">{model.widthCm} × {model.heightCm} cm</p>
         )}
+        {model && (
+          <div className="mt-2 flex items-center justify-center gap-3 rounded-xl border border-white/10 p-2 text-xs">
+            <img src={model.preview} alt="" className="h-14 w-auto rounded" />
+            <span className="text-[#bdb4a8]">{en ? 'This goes on your wall' : 'هادي اللي غادي تبان على الحيط'}</span>
+            <button type="button" onClick={() => setEditingCrop(true)} className="rounded-lg border border-[#F25E00] px-3 py-1.5 font-bold text-[#FF8A3D]">{en ? 'Adjust crop' : 'صلّح القص'}</button>
+          </div>
+        )}
         <div className="mt-2 flex flex-wrap justify-center gap-2">
           {choices.map((c) => (
             <button key={c.key} onClick={() => setChoiceKey(c.key)} aria-pressed={c.key === choice?.key}
@@ -142,8 +162,8 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
 
         {support === 'yes' && (
           <p className="mt-4 text-center text-xs leading-relaxed text-[#bdb4a8]">
-            {en ? 'Point at the wall from about 2 m and move the phone slowly. Good light and a wall with some detail help. If the art lands on the floor, drag it onto the wall.'
-              : 'وقف على بعد تقريباً 2 متر، وجّه الكاميرا للحيط وحرّك التيليفون بشوية. الضو مزيان والحيط اللي فيه تفاصيل كيعاونو. إلا بانت فالأرض، جرّها للحيط.'}
+            {en ? 'Point at the wall from about 2 m and move the phone slowly left and right until the painting sticks to it. Good light helps. On a plain white wall, include a socket, door frame or furniture edge in view.'
+              : 'وقف على بعد تقريباً 2 متر، وجّه الكاميرا للحيط وحرّك التيليفون بشوية يمين ويسار حتى تلصق اللوحة. الضو مزيان كيعاون. إلا كان الحيط أبيض خاوي، خلّي معاه فالكادر شي بريز، باب ولا طرف ديال الأثاث.'}
           </p>
         )}
 
@@ -164,6 +184,7 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
             </div>
           </div>
         )}
+        </>)}
       </div>
     </div>,
     document.body,

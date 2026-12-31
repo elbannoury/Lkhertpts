@@ -1,18 +1,11 @@
 import { BoxGeometry, Color, Group, Mesh, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, Texture } from 'three';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';
+import { findPainting, flatten, loadImage, Quad, FULL } from './artwork';
 
 const DEPTH = 0.03; // canvas thickness in metres
 const FRAME = 0.025;
 const MAX_PX = 2048;
-
-const loadImage = (src: string) =>
-  new Promise<HTMLImageElement>((ok, fail) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => ok(img);
-    img.onerror = () => fail(new Error('image'));
-    img.src = src;
-  });
 
 /** Frame colour named in the finish label. Unframed finishes return null. */
 export const frameColor = (finish = ''): string | null => {
@@ -23,16 +16,55 @@ export const frameColor = (finish = ''): string | null => {
   return '#111111';
 };
 
-export interface ArtModel { url: string; widthCm: number; heightCm: number }
+export interface ArtModel {
+  url: string;
+  /** iPhone file, anchored to vertical surfaces */
+  usdz: Blob;
+  widthCm: number;
+  heightCm: number;
+  /** what was cut out of the photo, and a small picture of it */
+  quad: Quad;
+  preview: string;
+}
+
+/**
+ * Quick Look turns content anchored to a wall by 90 degrees, so the painting is exported lying
+ * on its back (rotated -90 about X) with its back face on the anchor plane.
+ */
+async function wallUsdz(art: Group): Promise<Blob> {
+  const painting = art.clone();
+  painting.position.z = DEPTH / 2;
+  const anchor = new Group();
+  anchor.rotation.x = -Math.PI / 2;
+  anchor.add(painting);
+  const root = new Group();
+  root.add(anchor);
+  root.updateMatrixWorld(true);
+  const data = await new USDZExporter().parseAsync(root, {
+    quickLookCompatible: true,
+    includeAnchoringProperties: true,
+    ar: { anchoring: { type: 'plane' }, planeAnchoring: { alignment: 'vertical' } },
+    maxTextureSize: MAX_PX,
+  });
+  return new Blob([data as unknown as BlobPart], { type: 'model/vnd.usdz+zip' });
+}
 
 /**
  * Builds the painting as a 3D object in real metres (glTF units), so AR shows it at true size.
  * The listed size is the outer size; a frame sits inside it.
  */
-export async function buildArt(image: string, size: { w: number; h: number }, finish?: string): Promise<ArtModel> {
+export async function buildArt(
+  image: string,
+  size: { w: number; h: number },
+  finish?: string,
+  opts: { quad?: Quad | null; sizes?: { w: number; h: number }[] } = {},
+): Promise<ArtModel> {
   const img = await loadImage(image);
+  // only the painting goes on the wall: saved corners first, otherwise look for it in the photo
+  const quad = opts.quad || findPainting(img, opts.sizes?.length ? opts.sizes : [size]) || FULL;
+  const picture = flatten(img, quad, MAX_PX);
   // match the listed size to the artwork's orientation
-  const landscape = img.naturalWidth > img.naturalHeight;
+  const landscape = picture.width > picture.height * 1.02;
   const widthCm = landscape ? Math.max(size.w, size.h) : Math.min(size.w, size.h);
   const heightCm = landscape ? Math.min(size.w, size.h) : Math.max(size.w, size.h);
   const w = widthCm / 100, h = heightCm / 100;
@@ -41,13 +73,13 @@ export async function buildArt(image: string, size: { w: number; h: number }, fi
 
   // crop like a print would (cover), keeping as much resolution as the source has
   const aspect = inner.w / inner.h;
-  let sw = img.naturalWidth, sh = img.naturalHeight;
+  let sw = picture.width, sh = picture.height;
   if (sw / sh > aspect) sw = sh * aspect; else sh = sw / aspect;
   const scale = Math.min(1, MAX_PX / Math.max(sw, sh));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(sw * scale);
   canvas.height = Math.round(sh * scale);
-  canvas.getContext('2d')!.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, canvas.width, canvas.height);
+  canvas.getContext('2d')!.drawImage(picture, (picture.width - sw) / 2, (picture.height - sh) / 2, sw, sh, 0, 0, canvas.width, canvas.height);
 
   const texture = new Texture(canvas);
   texture.colorSpace = SRGBColorSpace;
@@ -75,5 +107,13 @@ export async function buildArt(image: string, size: { w: number; h: number }, fi
   }
 
   const glb = (await new GLTFExporter().parseAsync(art, { binary: true, maxTextureSize: MAX_PX })) as ArrayBuffer;
-  return { url: URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' })), widthCm, heightCm };
+  const usdz = await wallUsdz(art);
+  const thumb = document.createElement('canvas');
+  const t = 160 / Math.max(canvas.width, canvas.height);
+  thumb.width = Math.round(canvas.width * t); thumb.height = Math.round(canvas.height * t);
+  thumb.getContext('2d')!.drawImage(canvas, 0, 0, thumb.width, thumb.height);
+  return {
+    url: URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' })),
+    usdz, widthCm, heightCm, quad, preview: thumb.toDataURL('image/jpeg', 0.85),
+  };
 }
