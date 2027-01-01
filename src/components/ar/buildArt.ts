@@ -20,6 +20,10 @@ export interface ArtModel {
   url: string;
   /** iPhone file, anchored to vertical surfaces */
   usdz: Blob;
+  /** the 3D painting itself, for the Android wall scanner */
+  art: Group;
+  /** distance from its centre to its back face, metres */
+  backM: number;
   widthCm: number;
   heightCm: number;
   /** what was cut out of the photo, and a small picture of it */
@@ -114,6 +118,6 @@ export async function buildArt(
   thumb.getContext('2d')!.drawImage(canvas, 0, 0, thumb.width, thumb.height);
   return {
     url: URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' })),
-    usdz, widthCm, heightCm, quad, preview: thumb.toDataURL('image/jpeg', 0.85),
+    usdz, art, backM: DEPTH / 2, widthCm, heightCm, quad, preview: thumb.toDataURL('image/jpeg', 0.85),
   };
 }

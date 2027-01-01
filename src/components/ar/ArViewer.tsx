@@ -7,6 +7,8 @@ import { useI18n } from '@/contexts/I18nContext';
 import { formatMAD } from '@/data/catalog';
 import { parseSize } from '@/components/portal/product';
 import { buildArt, ArtModel } from './buildArt';
+import WallScanner from './WallScanner';
+import { canScanWalls } from './xrWall';
 import CornerEditor from './CornerEditor';
 import { Quad, quadFromTags } from './artwork';
 
@@ -47,6 +49,9 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
   const [qr, setQr] = useState('');
   const [copied, setCopied] = useState(false);
   const viewer = useRef<any>(null);
+  // Android phones with WebXR use our own scanner; iPhones use Apple's viewer
+  const [scanner, setScanner] = useState<boolean | null>(null);
+  useEffect(() => { canScanWalls().then(setScanner); }, []);
   // corners the visitor set by hand, per product
   const [manual, setManual] = useState<Record<string, Quad>>({});
   const [editingCrop, setEditingCrop] = useState(false);
@@ -123,7 +128,7 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
               ref={viewer}
               src={model.url}
               alt={product?.name}
-              ar="" ar-modes="webxr quick-look" ar-placement="wall" ar-scale="fixed" xr-environment=""
+              ar="" ar-modes="quick-look" ar-placement="wall" ar-scale="fixed" xr-environment=""
               camera-controls="" camera-orbit="-20deg 85deg auto" shadow-intensity="0.6" touch-action="pan-y"
               style={{ width: '100%', height: '100%' }}
             >
@@ -140,6 +145,8 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
             </p>
           )}
         </div>
+
+        {model && scanner && <WallScanner model={model} en={en} />}
 
         {model && (
           <p className="mt-2 text-center text-sm font-semibold text-[#D4A017]" dir="ltr">{model.widthCm} × {model.heightCm} cm</p>
@@ -160,14 +167,15 @@ const ArViewer: React.FC<ArViewerProps> = ({ products, productId, variantId, onC
           ))}
         </div>
 
-        {support === 'yes' && (
+        {(scanner || support === 'yes') && (
           <p className="mt-4 text-center text-xs leading-relaxed text-[#bdb4a8]">
-            {en ? 'Point at the wall from about 2 m and move the phone slowly left and right until the painting sticks to it. Good light helps. On a plain white wall, include a socket, door frame or furniture edge in view.'
-              : 'وقف على بعد تقريباً 2 متر، وجّه الكاميرا للحيط وحرّك التيليفون بشوية يمين ويسار حتى تلصق اللوحة. الضو مزيان كيعاون. إلا كان الحيط أبيض خاوي، خلّي معاه فالكادر شي بريز، باب ولا طرف ديال الأثاث.'}
+            {scanner
+              ? (en ? 'The painting stays hidden until your wall is scanned. Then you choose the spot.' : 'اللوحة ما كتبانش حتى يتمسح الحيط بنجاح، ومن بعد كتختار البلاصة.')
+              : (en ? 'Point at the wall from about 2 m and move slowly left and right; the painting appears once the wall is found. On a plain white wall, keep a socket, door frame or furniture edge in view.' : 'وقف على بعد تقريباً 2 متر وحرّك التيليفون بشوية يمين ويسار، اللوحة كتبان منين كيتلقى الحيط. إلا كان الحيط أبيض خاوي، خلّي معاه فالكادر شي بريز، باب ولا طرف ديال الأثاث.')}
           </p>
         )}
 
-        {support === 'no' && (
+        {scanner === false && support === 'no' && (
           <div className="mt-4 rounded-2xl border border-white/15 p-4 text-center text-sm">
             {touch ? (
               <p>{en ? 'This browser cannot open AR. Copy the link and open it in Safari (iPhone) or Chrome (Android with AR support).'
